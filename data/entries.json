@@ -1,4 +1,86 @@
 {
   "schemaVersion": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": "count-on-you",
+      "term": "count on you",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To trust you to help or do what is needed.",
+      "examples": [
+        "I know I can count on you.",
+        "Can I count on you to finish the report by Friday?"
+      ],
+      "notes": [
+        "Base pattern: count on someone; count on + someone + to + verb.",
+        "Keep “on”: say “I can count on you,” not “I can count you.”",
+        "Natural in everyday and work conversations; expresses trust and can suggest responsibility."
+      ],
+      "tags": [
+        "work",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "proactively",
+        "casually"
+      ],
+      "createdAt": "2026-11-27T08:24:36.375Z",
+      "updatedAt": "2026-11-27T08:24:36.375Z"
+    },
+    {
+      "id": "proactively",
+      "term": "proactively",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "definition": "By taking action early, without waiting to be asked or for a problem to happen.",
+      "examples": [
+        "She proactively contacted the client before the deadline.",
+        "We should address potential problems proactively."
+      ],
+      "notes": [
+        "Common in workplace English.",
+        "Describes how someone acts; can appear before the main verb or at the end of the clause."
+      ],
+      "tags": [
+        "work",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "count-on-you",
+        "casually"
+      ],
+      "createdAt": "2026-11-27T08:24:36.375Z",
+      "updatedAt": "2026-11-27T08:24:36.375Z",
+      "pronunciation": "/proʊˈæk.tɪv.li/"
+    },
+    {
+      "id": "casually",
+      "term": "casually",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "definition": "In a relaxed or informal way; in speech, without much emphasis.",
+      "examples": [
+        "He was casually dressed in jeans and a T-shirt.",
+        "She casually mentioned that she was moving abroad."
+      ],
+      "notes": [
+        "Does not necessarily mean that someone is careless.",
+        "In “casually mentioned,” information may be important even though the speaker presents it lightly."
+      ],
+      "tags": [
+        "work",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "count-on-you",
+        "proactively"
+      ],
+      "createdAt": "2026-11-27T08:24:36.375Z",
+      "updatedAt": "2026-11-27T08:24:36.375Z",
+      "pronunciation": "/ˈkæʒ.u.ə.li/"
+    }
+  ]
 }

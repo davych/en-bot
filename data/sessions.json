@@ -1,4 +1,26 @@
 {
   "schemaVersion": 1,
-  "sessions": []
+  "sessions": [
+    {
+      "id": "2026-11-27-count-on-you-proactively-casually",
+      "date": "2026-11-27",
+      "title": "Trust, initiative, and a relaxed tone",
+      "summary": "Learned count on you, proactively, and casually, with usage patterns and connected examples.",
+      "entryIds": [
+        "count-on-you",
+        "proactively",
+        "casually"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "Today's vocabulary study: count on you, proactively, casually."
+        },
+        {
+          "role": "assistant",
+          "text": "Today's vocabulary — November 27, 2026\n\n1. count on you — phrasal verb: count on someone\nMeaning: to trust you to help or do what is needed.\nExamples:\n• I know I can count on you.\n• Can I count on you to finish the report by Friday?\nPattern: count on + someone + to + verb. Keep “on”: say “I can count on you,” not “I can count you.”\nTone: natural in both everyday and work conversations; it expresses trust and can also suggest responsibility.\n\n2. proactively /proʊˈæk.tɪv.li/ — adverb\nMeaning: by taking action early, without waiting to be asked or for a problem to happen.\nExamples:\n• She proactively contacted the client before the deadline.\n• We should address potential problems proactively.\nUsage: common in workplace English. It describes how someone acts; place it before the main verb or at the end of the clause.\n\n3. casually /ˈkæʒ.u.ə.li/ — adverb\nMeaning: in a relaxed or informal way; when speaking, it can suggest that something is mentioned without much emphasis.\nExamples:\n• He was casually dressed in jeans and a T-shirt.\n• She casually mentioned that she was moving abroad.\nUsage: it does not necessarily mean that someone is careless. In “casually mentioned,” the information may be important even though the speaker presents it lightly.\n\nTogether: “I know I can count on you to handle this proactively,” she said casually.\nHere, “count on you” expresses trust, “proactively” describes how to handle the task, and “casually” describes how she spoke."
+        }
+      ]
+    }
+  ]
 }
