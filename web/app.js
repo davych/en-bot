@@ -2,6 +2,7 @@ import { STORAGE_KEY, intervals, validateProgress, latestReviews, isDue, makeExp
 import { initMotion, animateIn, celebrateReview } from './motion.js';
 import { playPageEntrance, cancelPageEntrance } from './entrance.js';
 import { selectControl, dateControl, initControls, closeControls } from './controls.js';
+import { filterButton, initFilters, closeFilters, isFilterOpen } from './filters.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -69,7 +70,7 @@ async function refresh(manual = false) {
     updateCounters();
     if (!loaded) { loaded = true; render(); }
     else if (changed) {
-      const reading = document.querySelector('.session[open]') || $('#entry-dialog').open;
+      const reading = document.querySelector('.session[open]') || $('#entry-dialog').open || isFilterOpen();
       notify('New published notes are ready. Open a section to see them.');
       if (currentView() !== 'practice' && (manual || !reading)) render();
     }
@@ -80,13 +81,49 @@ async function refresh(manual = false) {
     else {
       cancelPageEntrance();
       closeControls();
+      closeFilters();
       $('#view').innerHTML = `<section class="load-error"><h1>Your notebook could not load.</h1><p>Check your connection and try again. If you are running locally, start the preview with <code>npm run dev</code>.</p><button class="button primary" data-action="retry">Try again</button></section>`;
       playPageEntrance();
     }
   } finally { loading = false; $('#refresh').disabled = false; }
 }
 
-function heading(title, subtitle, action = '') { return `<div class="page-heading"><div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`; }
+function activeFilterCount(view) {
+  if (view === 'practice') return practiceMode === 'all' ? 1 : 0;
+  return Object.values(filters[view]).filter(value => String(value).trim()).length;
+}
+
+function filterToggle(view) {
+  if ((view === 'notebook' ? sessions : entries).length === 0) return '';
+  return filterButton({ view, count: activeFilterCount(view) });
+}
+
+function syncFilterBadge(view) {
+  const button = document.querySelector(`[data-filter-view="${view}"]`);
+  if (!button) return;
+  const count = activeFilterCount(view), badge = button.querySelector('.filter-count');
+  button.classList.toggle('has-filters', count > 0);
+  button.setAttribute('aria-label', `Filters${count ? `, ${count} active` : ''}`);
+  if (badge) { badge.textContent = count; badge.hidden = count === 0; }
+}
+
+function applyMobileFilters(view, values) {
+  if (view !== currentView()) return;
+  if (view === 'practice') {
+    const mode = values.mode === 'all' ? 'all' : 'due';
+    if (mode === practiceMode) return;
+    practiceMode = mode; startPractice(); render('card');
+    return;
+  }
+  const query = String(values.query || '').trim();
+  const next = view === 'notebook' ? { query, date: values.date || '' } : { query, kind: values.kind || '' };
+  if (JSON.stringify(filters[view]) === JSON.stringify(next)) return;
+  filters[view] = next; visibleSessionCount = SESSION_BATCH_SIZE; render();
+}
+
+function heading(title, subtitle, action = '', view = '') {
+  return `<div class="page-heading"><div><h1>${title}</h1><p>${subtitle}</p></div><div class="heading-actions">${action}${view ? filterToggle(view) : ''}</div></div>`;
+}
 function noResults(noun) { return `<div class="no-results"><h2>No matching ${noun}.</h2><p>Try another search or clear your filters.</p><button class="button quiet" data-action="clear">Clear filters</button></div>`; }
 
 function render(motion = '') {
@@ -100,6 +137,7 @@ function render(motion = '') {
   const entering = view !== renderedView;
   cancelPageEntrance();
   closeControls();
+  closeFilters();
   if (entering && !firstPage) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   $('#view').innerHTML = `<div class="view-content">${view === 'notebook' ? notebook() : view === 'vocabulary' ? vocabulary() : practice()}</div>`;
   if (view === 'notebook') renderSessions({ followLink: true });
@@ -111,7 +149,7 @@ function render(motion = '') {
 
 function notebook() {
   return `<section class="notebook-page" aria-labelledby="notebook-title">
-    <div class="notebook-heading"><h1 id="notebook-title">My notebook</h1><a href="#practice" class="button secondary">Practice flashcards</a></div>
+    <div class="notebook-heading"><h1 id="notebook-title">My notebook</h1><div class="heading-actions"><a href="#practice" class="button secondary">Practice flashcards</a>${filterToggle('notebook')}</div></div>
     ${sessions.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning sessions" placeholder="Search your notes…" value="${escape(filters.notebook.query)}"></label>${dateControl({ id: 'session-date', label: 'Date', value: filters.notebook.date })}</div><p id="session-status" class="sr-only" role="status"></p><div id="session-results"></div>` : `<div class="empty-notebook"><h3>No notes yet.</h3><p>Bring a word or phrase to an AI conversation in this repository. Your saved lesson will appear here.</p></div>`}
   </section>`;
 }
@@ -139,6 +177,7 @@ function renderSessions({ followLink = false } = {}) {
   if (!$('#session-results')) return;
   cancelPageEntrance();
   closeControls();
+  syncFilterBadge('notebook');
   const { query, date } = filters.notebook;
   const search = query.trim().toLowerCase();
   const matching = sessions.filter(session => (!date || session.date === date) && (!search || JSON.stringify([session.title, session.summary, session.exchanges, session.entryIds.map(id => entryById(id)?.term || '')]).toLowerCase().includes(search)));
@@ -173,7 +212,7 @@ function renderSessions({ followLink = false } = {}) {
 
 function vocabulary() {
   const kinds = [...new Set(entries.map(entry => entry.kind))].sort();
-  return heading('Vocabulary', 'Your saved words, phrases, and examples.', '<a href="#practice" class="button primary">Practice with flashcards</a>')
+  return heading('Vocabulary', 'Your saved words, phrases, and examples.', '<a href="#practice" class="button primary">Practice with flashcards</a>', 'vocabulary')
     + (entries.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="vocab-search" type="search" aria-label="Search vocabulary" placeholder="Search words, definitions, tags…" value="${escape(filters.vocabulary.query)}"></label>${selectControl({ id: 'kind-filter', label: 'Type', value: filters.vocabulary.kind, options: [{ value: '', label: 'All types' }, ...kinds.map(kind => ({ value: kind, label: kind.replaceAll('-', ' ') }))] })}</div><div id="vocabulary-results" aria-live="polite"></div>` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>Make room for a new word.</h3><p>Words, phrases, grammar, and useful discoveries from your AI sessions will collect here, with examples and connections.</p><a class="button quiet" href="#notebook">Back to your notebook</a></div>`);
 }
 
@@ -181,13 +220,16 @@ function renderVocabulary() {
   if (!$('#vocabulary-results')) return;
   cancelPageEntrance();
   closeControls();
+  syncFilterBadge('vocabulary');
   const { query, kind } = filters.vocabulary;
-  const matching = entries.filter(entry => (!kind || entry.kind === kind) && JSON.stringify([entry.term, entry.definition, entry.tags, entry.notes, entry.examples, entry.partOfSpeech]).toLowerCase().includes(query.toLowerCase())).toSorted((a, b) => a.term.localeCompare(b.term));
+  const search = query.trim().toLowerCase();
+  const matching = entries.filter(entry => (!kind || entry.kind === kind) && JSON.stringify([entry.term, entry.definition, entry.tags, entry.notes, entry.examples, entry.partOfSpeech]).toLowerCase().includes(search)).toSorted((a, b) => a.term.localeCompare(b.term));
   $('#vocabulary-results').innerHTML = `<p class="muted">${matching.length} of ${entries.length} learning points</p><div class="vocab-list">${matching.map(entry => `<button class="vocab-row" data-entry="${escape(entry.id)}"><span><strong>${escape(entry.term)}</strong><small>${escape(entry.kind.replaceAll('-', ' '))}${entry.partOfSpeech ? ' · ' + escape(entry.partOfSpeech) : ''}</small></span><p>${escape(entry.definition)}</p><span class="origin">${entry.origin === 'user' ? 'From you' : 'An extra discovery'}</span></button>`).join('') || noResults('learning points')}</div>`;
 }
 
 function openEntry(id) {
   closeControls();
+  closeFilters();
   const entry = entryById(id);
   if (!entry) return;
   const history = sessions.filter(session => session.entryIds.includes(entry.id));
@@ -206,7 +248,7 @@ function practice() {
   if (!practiceStarted) startPractice();
   const entry = deck[deckIndex];
   const actions = `<div class="practice-actions"><button class="button quiet" data-action="export" ${progress.events.length ? '' : 'disabled'}>Export review history (${progress.events.length})</button><a class="button quiet" href="#notebook">Read your notes</a></div><p class="review-note">Ratings stay in this browser. Export your review history and give the file to an AI session in this repository to save it permanently. Review intervals are simple reminders: Again now, Hard in 1 day, Good in 3 days, Easy in 7 days.</p>`;
-  return heading('Flashcards', 'Recall the meaning, then reveal the note.')
+  return heading('Flashcards', 'Recall the meaning, then reveal the note.', '', 'practice')
     + `<div class="practice-shell"><div class="practice-top"><span>${entry ? `Card ${deckIndex + 1} of ${deck.length}` : `${dueEntries().length} ready to revisit`}</span>${selectControl({ id: 'practice-mode', label: 'Practice', value: practiceMode, options: [{ value: 'due', label: 'Due & new cards' }, { value: 'all', label: 'All cards' }] })}</div>${entry ? `<section class="flashcard" aria-live="polite"><span class="muted">${escape(entry.kind.replaceAll('-', ' '))}</span><h2 class="term">${escape(entry.term)}</h2>${entry.pronunciation ? `<p class="pronunciation">${escape(entry.pronunciation)}</p>` : ''}${revealed ? `<div class="answer"><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples[0] ? `<blockquote>${escape(entry.examples[0])}</blockquote>` : ''}<button class="button quiet" data-entry="${escape(entry.id)}">Read the full note</button></div>` : '<p class="muted">What does it mean? Try using it in a sentence.</p><button class="button primary" data-action="reveal" style="margin-top:24px">Reveal the note</button>'}</section>${revealed ? '<div class="ratings" aria-label="How well did you remember?"><button data-rating="again">Again<small>Revisit now</small></button><button data-rating="hard">Hard<small>1 day</small></button><button data-rating="good">Good<small>3 days</small></button><button data-rating="easy">Easy<small>7 days</small></button></div>' : ''}` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>${!entries.length ? 'Your cards will grow with you.' : deck.length ? 'A little more familiar.' : 'All caught up for now.'}</h3><p>${!entries.length ? 'Save your first learning point in an AI session. Your words and phrases will become cards here automatically.' : deck.length ? `You revisited ${deck.length} learning ${deck.length === 1 ? 'point' : 'points'} in this round. Your ratings are recorded in this browser.` : 'Come back when your next cards are due, or practice all your words again.'}</p>${entries.length ? '<button class="button quiet" data-action="restart">Start another round</button>' : '<a class="button quiet" href="#notebook">Back to your notebook</a>'}</div>`}${actions}</div>`;
 }
 
@@ -304,6 +346,10 @@ window.addEventListener('storage', event => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(() => { if (!document.hidden) refresh(); }, 60000);
 initControls();
+initFilters({
+  getState: view => view === 'practice' ? { mode: practiceMode } : { ...filters[view], kinds: [...new Set(entries.map(entry => entry.kind))].sort() },
+  onApply: applyMobileFilters
+});
 initMotion();
 playPageEntrance({ shell: true });
 render();

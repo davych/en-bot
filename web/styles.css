@@ -56,6 +56,7 @@
   main { padding: 46px 50px 60px; width: 100%; max-width: 1360px; margin: 0 auto; flex: 1; }
   .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
   .page-heading p { margin-top: 12px; color: var(--muted); }
+  .heading-actions { display: flex; align-items: center; gap: 12px; }
   .notebook-page { max-width: 960px; margin: 0 auto; }
   .notebook-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
   .notebook-heading h1 { font-size: clamp(2rem, 3vw, 2.5rem); }
@@ -193,9 +194,11 @@
     .topbar .icon-button { width: 44px; height: 44px; }
     main { padding: 24px var(--mobile-gutter) calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 32px); }
     .page-heading, .notebook-heading { margin-bottom: 24px; }
-    .page-heading { display: block; }
+    .page-heading, .notebook-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; }
+    .page-heading > div:first-child { min-width: 0; }
     .page-heading p { font-size: 1rem; line-height: 1.65; margin-top: 10px; }
-    .page-heading > .button, .notebook-heading > .button { display: none; }
+    .heading-actions > .button { display: none; }
+    #view .toolbar, .practice-top > .custom-field { display: none; }
     h1, .notebook-heading h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -.025em; }
     .empty-notebook { padding: 28px 16px; }
     .empty-notebook h3 { font-size: 1.5rem; }

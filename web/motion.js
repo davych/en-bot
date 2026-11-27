@@ -152,7 +152,7 @@ export function initMotion() {
   }, { passive: true });
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element) || !event.isTrusted || event.button !== 0 || !canAnimate()) return;
-    if (event.target.closest('[data-control-kind], .control-popover, input, textarea, select, option, label, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
+    if (event.target.closest('[data-control-kind], .control-popover, [data-filter-view], .filter-sheet, input, textarea, select, option, label, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
     if (event.target.closest(':disabled, [aria-disabled="true"], a[disabled], [inert]') || window.getSelection()?.toString()) return;
     const control = event.target.closest('button, a[href], summary');
     // On phones, ordinary taps on lesson text are for reading and selection.

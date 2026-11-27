@@ -45,10 +45,11 @@ export function closeControls({ restoreFocus = false } = {}) {
   const state = current;
   if (!state) return;
   current = null; state.observer?.disconnect();
+  if (state.geometryFrame) cancelAnimationFrame(state.geometryFrame);
   state.trigger.setAttribute('aria-expanded', 'false');
   try { if (state.usesPopover) state.popup.hidePopover(); } catch { /* The browser may have already closed it. */ }
   state.popup.remove();
-  if (restoreFocus && state.trigger.isConnected) state.trigger.focus({ preventScroll: true });
+  if (restoreFocus && state.trigger.isConnected && (!state.parentDialog || state.parentDialog.open)) state.trigger.focus({ preventScroll: true });
 }
 
 
@@ -78,18 +79,43 @@ function placePopup(state) {
   popup.style.left = `${left}px`; popup.style.top = `${top}px`;
 }
 
-function focusCalendarNode(node) {
-  if (!node) return;
-  node.focus({ preventScroll: true });
-  if (!node.matches('.calendar-day')) return;
+function revealCalendarNode(node) {
+  if (!node?.matches('.calendar-day')) return;
   const grid = node.closest('.calendar-grid'), day = node.getBoundingClientRect(), box = grid.getBoundingClientRect();
   const headingHeight = grid.querySelector('.calendar-weekdays')?.getBoundingClientRect().height || 0;
   if (day.top < box.top + headingHeight) grid.scrollTop -= box.top + headingHeight - day.top + 2;
   else if (day.bottom > box.bottom) grid.scrollTop += day.bottom - box.bottom + 2;
 }
 
+function focusCalendarNode(node) {
+  if (!node) return;
+  node.focus({ preventScroll: true }); revealCalendarNode(node);
+}
+
+function revealOption(button, popup) {
+  const top = button.offsetTop, bottom = top + button.offsetHeight;
+  if (top < popup.scrollTop) popup.scrollTop = top;
+  else if (bottom > popup.scrollTop + popup.clientHeight) popup.scrollTop = bottom - popup.clientHeight;
+}
+
 function dismissForGeometry() {
-  if (current) closeControls({ restoreFocus: current.popup.contains(document.activeElement) });
+  const state = current;
+  if (!state) return;
+  if (!state.parentDialog?.open) { closeControls({ restoreFocus: state.popup.contains(document.activeElement) }); return; }
+  // Keyboard dismissal can resize/pan the visual viewport after a date trigger
+  // opens. Wait until the parent sheet's geometry handlers finish, then reflow
+  // its child once without refocusing search or reopening the keyboard.
+  if (state.geometryFrame) return;
+  state.geometryFrame = requestAnimationFrame(() => {
+    state.geometryFrame = 0;
+    if (current !== state) return;
+    if (!state.parentDialog.open || !state.trigger.isConnected || !state.popup.isConnected) { closeControls(); return; }
+    placePopup(state);
+    const focused = document.activeElement;
+    if (!state.popup.contains(focused)) return;
+    if (focused.matches('.calendar-day')) revealCalendarNode(focused);
+    else if (focused.matches('.control-option')) revealOption(focused, state.popup);
+  });
 }
 
 function focusOption(index) {
@@ -100,9 +126,7 @@ function focusOption(index) {
   const button = buttons[current.index];
   if (button) {
     button.focus({ preventScroll: true });
-    const top = button.offsetTop, bottom = top + button.offsetHeight;
-    if (top < current.popup.scrollTop) current.popup.scrollTop = top;
-    else if (bottom > current.popup.scrollTop + current.popup.clientHeight) current.popup.scrollTop = bottom - current.popup.clientHeight;
+    revealOption(button, current.popup);
   } else current.popup.focus({ preventScroll: true });
 }
 
@@ -145,7 +169,8 @@ function openControl(trigger, initial = 'selected') {
   const popup = document.createElement('div');
   popup.id = `${trigger.id}-popup`; popup.className = 'control-popover'; popup.tabIndex = -1;
   const kind = trigger.dataset.controlKind;
-  const state = { trigger, popup, kind, value: trigger.dataset.value || '', usesPopover: false, typed: '', typedAt: 0 };
+  const parentDialog = trigger.closest('dialog[open]');
+  const state = { trigger, popup, kind, parentDialog, value: trigger.dataset.value || '', usesPopover: false, typed: '', typedAt: 0, geometryFrame: 0 };
   if (kind === 'select') {
     try { state.options = JSON.parse(trigger.dataset.options).map(option => ({ value: String(option.value), label: String(option.label) })); }
     catch { return; }
@@ -156,7 +181,7 @@ function openControl(trigger, initial = 'selected') {
   }
   current = state; trigger.setAttribute('aria-expanded', 'true');
   if (typeof popup.showPopover === 'function') popup.setAttribute('popover', 'manual');
-  document.body.append(popup);
+  (parentDialog || document.body).append(popup);
   try { if (typeof popup.showPopover === 'function') { popup.showPopover(); state.usesPopover = true; } }
   catch { popup.removeAttribute('popover'); }
   placePopup(state);
@@ -164,8 +189,10 @@ function openControl(trigger, initial = 'selected') {
     const selected = state.options.findIndex(option => option.value === state.value);
     focusOption(initial === 'first' ? 0 : initial === 'last' ? state.options.length - 1 : Math.max(0, selected));
   } else focusCalendarNode(state.popup.querySelector('.calendar-day[tabindex="0"]'));
-  state.observer = new MutationObserver(() => { if (current === state && (!trigger.isConnected || !popup.isConnected)) closeControls(); });
-  state.observer.observe(document.body, { childList: true, subtree: true });
+  state.observer = new MutationObserver(() => {
+    if (current === state && (!trigger.isConnected || !popup.isConnected || (parentDialog && !parentDialog.open))) closeControls();
+  });
+  state.observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
 }
 
 function commit(value) {
@@ -186,10 +213,15 @@ function commit(value) {
 function tabPastTrigger(event) {
   const state = current;
   if (!state) return;
-  const focusable = [...document.querySelectorAll('a[href], button, summary, input, textarea, select, [tabindex]')].filter(element => element.tabIndex >= 0 && !element.matches(':disabled, [hidden], [inert]') && !state.popup.contains(element) && element.getClientRects().length);
-  const index = focusable.indexOf(state.trigger), next = focusable[index + (event.shiftKey ? -1 : 1)];
+  const scope = state.parentDialog?.open ? state.parentDialog : document;
+  const focusable = [...scope.querySelectorAll('a[href], button, summary, input, textarea, select, [tabindex]')].filter(element => element.tabIndex >= 0
+    && !element.matches(':disabled, [aria-disabled="true"]') && !element.closest('[hidden], [inert], [aria-hidden="true"], [aria-disabled="true"]')
+    && !state.popup.contains(element) && element.getClientRects().length && !['hidden', 'collapse'].includes(getComputedStyle(element).visibility));
+  const index = focusable.indexOf(state.trigger), step = event.shiftKey ? -1 : 1;
+  const nextIndex = scope === document ? index + step : (index + step + focusable.length) % focusable.length;
+  const next = index >= 0 ? focusable[nextIndex] : null;
   closeControls({ restoreFocus: true });
-  if (index >= 0 && next) { event.preventDefault(); next.focus({ preventScroll: true }); }
+  if (next) { event.preventDefault(); next.focus({ preventScroll: true }); }
 }
 
 function typeahead(event) {
@@ -214,7 +246,7 @@ function handleKeys(event) {
     return;
   }
   if (!current.popup.contains(target) && target !== current.trigger) return;
-  if (event.key === 'Escape') { event.preventDefault(); closeControls({ restoreFocus: true }); return; }
+  if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeControls({ restoreFocus: true }); return; }
   if (event.key === 'Tab') {
     if (current.kind === 'select' || target === current.trigger) { tabPastTrigger(event); return; }
     const nodes = [...current.popup.querySelectorAll('button')].filter(button => !button.disabled && button.tabIndex >= 0);
@@ -269,11 +301,19 @@ export function initControls() {
       current.month = firstOfMonth(current.focusDate); renderCalendar(current, action);
     }
   });
-  document.addEventListener('keydown', handleKeys);
+  document.addEventListener('keydown', handleKeys, true);
+  document.addEventListener('cancel', event => {
+    // Android Back and other native close requests may bypass keydown. Only
+    // consume the owning dialog's request while its nested control is open.
+    if (!current?.parentDialog || event.target !== current.parentDialog) return;
+    event.preventDefault(); event.stopPropagation(); closeControls({ restoreFocus: true });
+  }, true);
+  document.addEventListener('close', event => { if (current?.parentDialog === event.target) closeControls(); }, true);
   document.addEventListener('pointerdown', event => { if (current && !current.popup.contains(event.target) && !current.trigger.contains(event.target)) closeControls(); }, true);
   document.addEventListener('focusin', event => { if (current && !current.popup.contains(event.target) && event.target !== current.trigger) closeControls(); });
-  document.addEventListener('scroll', event => { if (current && !current.popup.contains(event.target)) closeControls({ restoreFocus: current.popup.contains(document.activeElement) }); }, { passive: true, capture: true });
+  document.addEventListener('scroll', event => { if (current && !current.popup.contains(event.target)) dismissForGeometry(); }, { passive: true, capture: true });
   window.addEventListener('resize', dismissForGeometry, { passive: true });
+  window.addEventListener('scroll', dismissForGeometry, { passive: true });
   window.visualViewport?.addEventListener('resize', dismissForGeometry, { passive: true });
   window.visualViewport?.addEventListener('scroll', dismissForGeometry, { passive: true });
   window.addEventListener('hashchange', () => closeControls());
