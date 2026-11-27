@@ -3,7 +3,7 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const surfaces = '.session > summary, .vocab-row, .flashcard';
-const palette = ['--motion-ink', '--motion-pink', '--motion-cyan', '--motion-gold'];
+const palette = ['--motion-silver', '--motion-steel', '--motion-pearl', '--motion-graphite'];
 const animations = new Set(), bursts = new Set();
 const elementAnimations = new WeakMap();
 let initialized = false, pointed = null, pendingPoint = null, frame = 0, particleCount = 0;
@@ -108,7 +108,7 @@ function nova(x, y, { count = 28, radius = 184, celebration = false, launchWidth
       { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 }
     ], 760, index * 65);
   }
-  add('click-flash', localX, localY, 104, 104, '--motion-pink', [
+  add('click-flash', localX, localY, 104, 104, '--motion-pearl', [
     { transform: 'translate(-50%, -50%) scale(.2)', opacity: 0 },
     { transform: 'translate(-50%, -50%) scale(1.1)', opacity: .85, offset: .2 },
     { transform: 'translate(-50%, -50%) scale(2.2)', opacity: 0 }

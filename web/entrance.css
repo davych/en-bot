@@ -11,22 +11,22 @@
   .page-draw-glow,
   .page-draw-stroke {
     fill: none;
-    stroke: var(--draw-color, var(--motion-ink));
+    stroke: var(--draw-color, var(--motion-silver));
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
     pointer-events: none;
   }
   .page-draw-glow {
-    stroke-width: 7;
-    filter: blur(4px);
-    opacity: .7;
+    stroke-width: 1.6;
+    filter: blur(1px);
+    opacity: .18;
   }
   .page-draw-stroke {
-    stroke-width: 2.4;
-    filter: drop-shadow(0 2px 5px #7c3aed65);
+    stroke-width: .7;
+    opacity: .65;
   }
-  .page-draw-route.page-draw-stroke { stroke-width: 3; }
+  .page-draw-tip { fill: none; stroke: var(--motion-silver); stroke-width: 1; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 
   @media (prefers-reduced-motion: reduce) {
     .page-draw-layer { display: none; }

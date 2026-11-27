@@ -2,7 +2,7 @@
 // fully rendered and usable; cancelling the pass restores every element at once.
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const colors = ['--motion-ink', '--motion-cyan', '--motion-pink'];
+const colors = ['--motion-silver', '--motion-steel', '--motion-pearl'];
 let active = null, listening = false;
 
 export function cancelPageEntrance() {
@@ -48,26 +48,33 @@ function roundedOutline(box, radius) {
   return `M${x + r},${y}H${right - r}Q${right},${y} ${right},${y + r}V${bottom - r}Q${right},${bottom} ${right - r},${bottom}H${x + r}Q${x},${bottom} ${x},${bottom - r}V${y + r}Q${x},${y} ${x + r},${y}Z`;
 }
 
-function routeThrough(boxes) {
-  if (boxes.length < 2) return null;
-  const first = boxes[0], gutter = Math.max(6, first.left - 16);
-  let path = `M${n(first.left + first.width * .6)},${n(Math.max(6, first.top - 12))}H${n(gutter)}`;
-  for (const box of boxes.slice(0, 5)) {
-    const y = Math.min(box.bottom - 6, box.top + Math.min(24, box.height / 2));
-    path += `V${n(y)}H${n(box.left)}H${n(gutter)}`;
+function preciseEdge(item, viewportWidth, viewportHeight) {
+  const { box, kind } = item;
+  const x = n(box.left), right = n(box.right), bottom = n(box.bottom);
+  if (kind === 'sidebar') {
+    return box.width > viewportWidth * .75 ? `M${x},${bottom}H${right}` : `M${right},${n(box.top)}V${bottom}`;
   }
-  return path;
+  if (kind === 'heading' || kind === 'toolbar') {
+    const y = n(Math.min(viewportHeight - 3, box.bottom + (kind === 'heading' ? 10 : 4)));
+    return `M${x},${y}H${right}`;
+  }
+  if (kind === 'topbar' || kind === 'vocabulary' || kind === 'separator') return `M${x},${bottom}H${right}`;
+  if (kind === 'boot') {
+    const top = n(box.top + 8), end = n(box.left + Math.min(260, box.width * .5));
+    return `M${x},${n(Math.min(box.bottom, top + 28))}V${top}H${end}`;
+  }
+  return roundedOutline(box, item.radius);
 }
 
 function collectTargets(shell, width, height) {
   const outlines = [], reveal = [], seen = new Set();
-  const add = (element, { content = true, shell: isShell = false } = {}) => {
+  const add = (element, { content = true, kind = 'surface' } = {}) => {
     if (!element || seen.has(element) || outlines.length >= 14) return;
     const box = visibleBox(element, width, height);
     if (!box) return;
     seen.add(element);
     const radius = Math.min(16, Math.max(6, parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0));
-    const item = { element, box, radius, isShell };
+    const item = { element, box, radius, kind: element.matches('.vocab-row') ? 'vocabulary' : kind };
     outlines.push(item);
     if (content && reveal.length < 10) {
       // Open lessons may be taller than the screen: draw their clipped frame,
@@ -77,12 +84,12 @@ function collectTargets(shell, width, height) {
     }
   };
   if (shell) {
-    add(document.querySelector('.sidebar'), { content: false, shell: true });
-    add(document.querySelector('.topbar'), { content: false, shell: true });
-    if (!document.querySelector('#view > *')) add(document.querySelector('main'), { content: false });
+    add(document.querySelector('.sidebar'), { content: false, kind: 'sidebar' });
+    add(document.querySelector('.topbar'), { content: false, kind: 'topbar' });
+    if (!document.querySelector('#view > *')) add(document.querySelector('main'), { content: false, kind: 'boot' });
   }
-  add(document.querySelector('.notebook-heading, .page-heading'));
-  add(document.querySelector('#view .toolbar'));
+  add(document.querySelector('.notebook-heading, .page-heading'), { kind: 'heading' });
+  add(document.querySelector('#view .toolbar'), { kind: 'toolbar' });
   const linkedId = location.hash.split('/').slice(1).join('/');
   if (linkedId) add(document.getElementById(`session-${linkedId}`));
   let scanned = 0;
@@ -92,7 +99,8 @@ function collectTargets(shell, width, height) {
     add(row);
   }
   add(document.querySelector('#view .flashcard'));
-  add(document.querySelector('#view .empty-notebook, #view .load-error, #view .no-results'));
+  add(document.querySelector('#view .empty-notebook, #view .load-error'));
+  add(document.querySelector('#view .no-results'), { kind: 'separator' });
   const shellReveal = shell ? [...document.querySelectorAll('.brand, nav a, .topbar > div')].filter(node => visibleBox(node, width, height)) : [];
   return { outlines, reveal: [...shellReveal, ...reveal].slice(0, 10) };
 }
@@ -109,18 +117,25 @@ function track(timeline, element, frames, options, finished) {
   return animation;
 }
 
-function drawPath(timeline, d, color, delay = 0, route = false) {
-  for (const className of ['page-draw-glow', 'page-draw-stroke']) {
+function drawPath(timeline, d, color, delay = 0) {
+  for (const className of ['page-draw-glow', 'page-draw-stroke', 'page-draw-stroke page-draw-tip']) {
+    const tip = className.includes('page-draw-tip');
+    const ink = tip ? '--motion-pearl' : color;
     const path = document.createElementNS(SVG_NS, 'path');
-    path.setAttribute('class', `${className}${route ? ' page-draw-route' : ''}`);
+    path.setAttribute('class', className);
     path.setAttribute('d', d); path.setAttribute('pathLength', '100');
-    path.setAttribute('fill', 'none'); path.setAttribute('stroke', `var(${color})`);
-    path.style.setProperty('--draw-color', `var(${color})`);
-    path.style.strokeDasharray = '100'; path.style.strokeDashoffset = '100';
+    path.setAttribute('fill', 'none'); path.setAttribute('stroke', `var(${ink})`);
+    path.style.setProperty('--draw-color', `var(${ink})`);
+    path.style.strokeDasharray = tip ? '3.5 96.5' : '100';
+    path.style.strokeDashoffset = '100';
     timeline.overlay.append(path);
-    track(timeline, path, [{ strokeDashoffset: '100' }, { strokeDashoffset: '0' }], {
-      duration: route ? 1250 : 930, delay, easing: 'linear', fill: 'both'
-    });
+    const frames = tip ? [
+      { strokeDashoffset: '100', opacity: 0 },
+      { strokeDashoffset: '88', opacity: .9, offset: .12 },
+      { strokeDashoffset: '12', opacity: .9, offset: .88 },
+      { strokeDashoffset: '0', opacity: 0 }
+    ] : [{ strokeDashoffset: '100' }, { strokeDashoffset: '0' }];
+    track(timeline, path, frames, { duration: 930, delay, easing: 'linear', fill: 'both' });
   }
 }
 
@@ -141,15 +156,12 @@ export function playPageEntrance({ shell = false } = {}) {
   const timeline = { overlay, animations: new Set(), scrollX: window.scrollX, scrollY: window.scrollY };
   active = timeline;
   try {
-    const contentBoxes = outlines.filter(item => !item.isShell).map(item => item.box);
-    const route = routeThrough(contentBoxes);
-    if (route) drawPath(timeline, route, '--motion-cyan', 0, true);
     outlines.forEach((item, index) => {
-      drawPath(timeline, roundedOutline(item.box, item.radius), colors[index % colors.length], Math.min(index * 30 + 45, 360));
+      drawPath(timeline, preciseEdge(item, width, height), colors[index % colors.length], Math.min(index * 30 + 45, 360));
     });
     reveal.forEach((element, index) => {
       track(timeline, element, [
-        { clipPath: 'inset(0 100% 0 0)', opacity: .25, transform: 'translateY(6px)' },
+        { clipPath: 'inset(0 100% 0 0)', opacity: .35, transform: 'translateY(4px)' },
         { clipPath: 'inset(0 65% 0 0)', opacity: 1, transform: 'translateY(2px)', offset: .28 },
         { clipPath: 'inset(0)', opacity: 1, transform: 'translateY(0)' }
       ], { duration: 820, delay: Math.min(index * 45, 360), easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });

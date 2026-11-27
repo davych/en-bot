@@ -4,20 +4,26 @@ The notebook is a quiet place to reread a conversation and return to a useful wo
 
 ## Visual system
 
-The palette and spacing are defined in `web/styles.css`:
+The default theme is glossy black: a near-black canvas, graphite reading surfaces, and narrow silver highlights. Material comes from the difference between a dark surface and a grazing reflection, not broad colored glow. The layout and reading hierarchy remain unchanged.
 
 | Token | Value | Purpose |
 | --- | --- | --- |
-| `--paper` | `#f8f7fc` | Page background |
-| `--white` | `#ffffff` | Reading surfaces |
-| `--ink` | `#29243b` | Body and heading text |
-| `--muted` | `#70697f` | Secondary text |
-| `--accent` | `#6250a1` | Navigation, focus, primary actions |
-| `--accent-dark` | `#4d3a85` | Accent text and hover state |
-| `--wash` | `#ece8f6` | Selected navigation and interaction states |
-| `--line` | `#e4dfed` | Dividers |
+| `--paper` | `#090a0c` | Near-black canvas |
+| `--surface` | `#121417` | Navigation and reading surfaces |
+| `--surface-raised` | `#1c1f24` | Elevated graphite surfaces |
+| `--surface-hover` | `#24282f` | Hover and selected surfaces |
+| `--control` | `#0c0e11` | Inset input fields |
+| `--ink` | `#eceef2` | Primary text |
+| `--muted` | `#a1a7b1` | Definitions, labels, and metadata |
+| `--accent` | `#d5d9e1` | Links and action text |
+| `--accent-dark` | `#f6f7f9` | Strong accent text and hover |
+| `--line` | `#30343c` | Quiet dividers |
+| `--edge` | `#515964` | Control boundaries and upper edges |
+| `--focus` | `#c8cfd9` | Keyboard focus |
 
-Georgia provides the notebook's reading voice in page titles, vocabulary, and flashcards. System sans-serif text keeps controls and longer exchanges clear. The base size is 16px; prose has a maximum measure of 70 characters. Small labels are reserved for secondary metadata.
+Cards use a shallow graphite gradient with a narrow upper reflection. Primary buttons have a brighter upper edge and dark lower face; their text stays light in every state. Inputs, native date pickers, dialogs, empty states, rating controls, selection, scrollbars, favicon, and browser chrome all follow the dark theme. Amber is reserved for actual warning notices.
+
+Georgia retains the notebook's reading voice in page titles, vocabulary, and flashcards. System sans-serif text keeps controls and longer exchanges clear. The base size is 16px; prose has a maximum measure of 70 characters. Secondary text remains readable on the brightest hover surface rather than fading toward black.
 
 ## Reading and practice
 
@@ -39,15 +45,15 @@ Use visible focus outlines, semantic links and buttons, labeled search/date cont
 The motion direction draws from React Bits' Click Spark, Spotlight Card, and Tilted Card. The implementation is original, dependency-free JavaScript and CSS; the site remains a static notebook without a React runtime or external animation service.
 
 - Effects are on by default without a visible switch. Legacy motion preferences no longer disable them; review storage is unchanged. System reduced-motion preference still provides an automatic static fallback, and focus, active, loading, and disclosure states remain usable.
-- Clicking controls or non-editable page space produces a large multicolor burst with two expanding shockwave rings and a brief center flash. Keyboard activation uses the control's center. Text selection and form controls are excluded; effects never capture pointer events or delay actions.
-- Purple, pink, cyan, and gold are used for transient particles. Reading text and the notebook's core palette retain their established colors. Fine-pointer hover adds a broad spotlight to journal summaries and vocabulary rows, and a glossy multicolor surface to the practice flashcard. Flashcard tilt reaches nine degrees; touch interaction does not simulate hover.
+- Clicking controls or non-editable page space produces a large silver-and-steel burst with two expanding shockwave rings and a brief center flash. Keyboard activation uses the control's center. Text selection and form controls are excluded; effects never capture pointer events or delay actions.
+- Silver, steel, pearl, and graphite are used for transient particles. Fine-pointer hover adds a low-intensity white reflection to journal summaries and vocabulary rows, and a grazing specular sheen to the practice flashcard. Flashcard tilt reaches nine degrees; touch interaction does not simulate hover.
 - Revealing an answer turns the flashcard dramatically into view. New cards deal into position; expanded lesson bodies and entry dialogs use shorter, interruptible transitions. Buttons rise on hover and compress on press; primary buttons catch a passing sheen. Routine interactions do not replay the page entrance.
 - Good and Easy review ratings trigger 52- and 72-piece confetti bursts after the actual review action. Effects do not alter saved ratings, review intervals, or learning history.
 - CSS lives in `web/motion.css`; the effect controller lives in `web/motion.js`. Decorative work stops when the page is hidden. Particles are temporary, with at most three concurrent burst groups and 160 transient effect elements; there is no permanent animation loop.
 
 ## Page drawing entrance
 
-Entering the notebook is an authored drawing sequence: neon routes lead into outlines measured from the actual interface, and content is revealed in sync with the progressing strokes. A broad glow and a crisp purple, cyan, or pink line share each path. The sequence lasts roughly 1.5 seconds and then removes its SVG overlay completely.
+Entering the notebook is a precision drawing sequence measured from the actual interface. Silver seams trace the navigation divider, topbar edge, heading baseline, toolbar, and vocabulary separators; only real card surfaces receive rounded outlines. Thin 0.7px strokes and a small moving pearl highlight suggest reflected light on black lacquer. The broad neon glow and zigzag connecting routes are removed. Content is revealed in sync over roughly 1.5 seconds, then the SVG overlay is removed completely.
 
 - The navigation shell starts drawing immediately at boot. Once learning data arrives, the active view draws its heading, toolbar, and first visible rows. Switching between notebook, vocabulary, and practice replays the content sequence.
 - Switching sections starts at the top; direct lesson links immediately position and prioritize the requested record before measuring its outline, including records beyond the first batch.
