@@ -66,8 +66,9 @@ export function validateSession(session, path = 'session') {
     assert(session.notes.length > 0, `${path}.notes must contain at least one note.`);
     session.notes.forEach((note, index) => {
       const p = `${path}.notes[${index}]`;
-      object(note, p); knownKeys(note, ['id', 'title', 'entryIds'], p);
+      object(note, p); knownKeys(note, ['id', 'title', 'entryIds', 'displayDate'], p);
       id(note.id, `${p}.id`); string(note.title, `${p}.title`);
+      if (own(note, 'displayDate')) assert(validDate(note.displayDate), `${p}.displayDate must be a real date in YYYY-MM-DD format.`);
       strings(note.entryIds, `${p}.entryIds`); unique(note.entryIds, `${p}.entryIds`);
       assert(note.entryIds.length > 0 && note.entryIds.length <= MAX_NOTE_ENTRIES, `${p}.entryIds must contain 1 to ${MAX_NOTE_ENTRIES} entries.`);
       note.entryIds.forEach((ref, entryIndex) => {

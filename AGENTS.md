@@ -9,6 +9,7 @@ This repository is the user's personal English learning memory. Support both rev
 - Explain the intended meaning, part of speech or phrase type, natural usage, and useful examples. Add pronunciation when confident. Point out register, common mistakes, and nearby expressions when they help.
 - Prefer a small, connected lesson. Do not invent pronunciation, etymology, or rules. State uncertainty and verify unfamiliar claims when needed.
 - Keep each reading note to at most five learning points. For a larger exchange, preserve one source session and divide its `entryIds` into `session.notes` groups of at most five. Prefer short paragraphs and individual examples; do not use wide Markdown vocabulary tables for lessons.
+- Show grouped lesson content directly in the notebook. Do not add original-conversation disclosures or explanatory boilerplate to the reading UI; preserve complete exchanges in the canonical data for recall.
 
 ## Read before teaching
 
@@ -37,6 +38,7 @@ Routine notebook writes are already authorized. Do not ask whether to save each 
 - Append a new session for each distinct learning or practice exchange, including repeat encounters. Use a stable, unique session ID, the learning date in `Asia/Shanghai`, and actual ISO timestamps for entry creation and updates. Never invent study dates or progress.
 - Preserve existing sessions. Correct an inaccurate learning note transparently and explain the correction in a new session; do not silently rewrite the learner's past answers.
 - Reading groups may be added to an existing session when reorganizing the notebook, while keeping its original date, entries, exchanges, and review results unchanged. Groups are reading units, not additional study encounters.
+- Only when the user requests date-based organization, a reading group may have `displayDate` for browsing and grouping. Clearly label it as an assigned notebook date and show the actual source learning date separately. Never present it as study history, alter review dates or entry timestamps, or use it for flashcard scheduling. Do not generate assigned dates during ordinary imports.
 - Use `origin: "user"` for a learning point first supplied by the user and `origin: "assistant"` for one first introduced by the assistant. A later encounter is represented by a new session, not by changing origin.
 - Keep learning exchanges and useful context. Exclude credentials and unrelated private conversation from the published notebook.
 - Routine learning-note commits and pushes to `main` have standing authorization so the website can stay current; do not request permission again for every lesson. Keep the scope limited to learning changes. Repository visibility changes and unrelated publication need explicit instruction. Saving locally and successful branch publication are separate outcomes; report each accurately.

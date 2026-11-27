@@ -60,7 +60,7 @@ function positionSheet() {
 function fieldsMarkup() {
   const { view, draft } = active;
   const search = `<label class="filter-search-label" for="mobile-filter-query">Search</label><input id="mobile-filter-query" class="filter-query" type="search" placeholder="${view === 'notebook' ? 'Search your notes…' : 'Words, definitions, or examples…'}" value="${escape(draft.query)}" autocomplete="off">`;
-  if (view === 'notebook') return search + dateControl({ id: 'mobile-filter-date', label: 'Learning date', value: draft.date });
+  if (view === 'notebook') return search + dateControl({ id: 'mobile-filter-date', label: 'Notebook date', value: draft.date });
   if (view === 'vocabulary') return search + selectControl({ id: 'mobile-filter-type', label: 'Type', value: draft.kind, options: [{ value: '', label: 'All types' }, ...draft.kinds.map(kind => ({ value: kind, label: kind.replaceAll('-', ' ') }))] });
   return selectControl({ id: 'mobile-filter-mode', label: 'Practice range', value: draft.mode, options: [{ value: 'due', label: 'Due & new cards' }, { value: 'all', label: 'All cards' }] });
 }

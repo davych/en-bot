@@ -54,7 +54,7 @@ Each learning or practice exchange appends a session. Dated sessions are the pri
 | `summary` | English description of what was learned or practiced |
 | `entryIds` | All entries taught or practiced in the session |
 | `exchanges` | Objects with `role` (`user` or `assistant`) and English `text` |
-| `notes` | Optional reading groups: objects with `id`, `title`, and one to five `entryIds` |
+| `notes` | Optional reading groups: objects with `id`, `title`, one to five `entryIds`, and optional user-assigned `displayDate` |
 | `reviews` | Optional objects with `entryId`, `result`, and English `note`; browser imports also preserve `eventId` and `reviewedAt` |
 
 Review results are `again`, `hard`, `good`, or `easy`. Store actual learner outcomes, not inferred mastery. A reviewed entry must also appear in the session's `entryIds`. Sessions are append-only; the note importer rejects an existing session ID. Every catalog entry must be referenced by at least one session.
@@ -77,9 +77,13 @@ A session records one actual learning exchange. Its visible reading notes each c
 
 This is a field example, not a standalone session. Note IDs are stable lowercase slugs, unique across all note and session IDs. Each note has an English title and one to five IDs from its source session. Every session entry must appear in exactly one note, without omissions or repeated entries between groups. A session with five or fewer entries can omit `notes`; it appears as one reading note.
 
+A note may also have a valid calendar `displayDate` in `YYYY-MM-DD` format, but only when the user asks to organize notes under assigned dates. The user can select dates or authorize arbitrary past dates for this organization. This date controls notebook browsing, ordering, grouping, and date filters. It is not evidence of when the material was learned. The interface must identify it as an assigned notebook date and show the actual source learning date separately, even when the two dates happen to match. Without an override, the note uses its source session's actual `date`.
+
+The source session's `date`, its original exchanges, entry timestamps, and all review event dates remain unchanged. Flashcard scheduling and learning history always use actual source and review dates, never `displayDate`. Ordinary note and review imports do not invent or automatically distribute assigned dates; an explicit value can be preserved for a user-requested organization.
+
 The note and browser-review importers automatically generate ordered groups when an incoming session has more than five entries and no explicit `notes`. Explicit groups keep their IDs and titles. Entry aliases are remapped in groups along with session references; if aliases resolve to the same entry, the entry stays in its first group. Empty groups caused by alias merging are removed. Existing session groups can be added for a requested reorganization without changing the original exchange or inventing study activity.
 
-Write lessons as short paragraphs with individual definitions and examples. Avoid wide Markdown vocabulary tables, which are difficult to read on phones. Saved source exchanges remain available in full; reading groups use the canonical entries for their explanations.
+Write lessons as short paragraphs with individual definitions and examples. Avoid wide Markdown vocabulary tables, which are difficult to read on phones. Complete source exchanges remain preserved in the canonical JSON for recall; the reading interface presents grouped vocabulary directly, without an original-conversation disclosure.
 
 ## Browser review imports
 

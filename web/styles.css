@@ -116,9 +116,6 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { display: inline-flex; align-items: center; gap: 7px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 6px; padding: 6px 11px; color: var(--accent-dark); font-size: .8rem; text-decoration: none; }
   .chip:hover { background: var(--wash); }
-  .exchange { margin: 16px 0 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .exchange:last-child { border: 0; padding-bottom: 0; }
-  .exchange > .exchange-role { display: block; margin-bottom: 8px; color: var(--accent); font-weight: 600; font-size: .875rem; }
   .preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
   .note-lesson, .reading-content { max-width: 70ch; min-width: 0; font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
   .lesson-word { padding: 28px 0; }
@@ -132,10 +129,6 @@
   .lesson-usage { margin-top: 16px; color: var(--muted); }
   .lesson-usage > p + p, .lesson-definition > p + p { margin-top: .8em; }
   .note-reviews { margin-bottom: 24px; font-size: 1rem; line-height: 1.8; }
-  .source-conversation { margin-top: 8px; border-top: 1px solid var(--line); }
-  .source-conversation > summary { padding: 16px 0; min-height: 48px; cursor: pointer; color: var(--accent); font-size: 1rem; line-height: 1.65; }
-  .source-conversation > summary:hover { color: var(--accent-dark); }
-  .source-conversation > summary::marker { color: var(--muted); }
   .note-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .875rem; }
   .note-navigation > span { color: var(--muted); }
   .note-navigation > a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -254,8 +247,6 @@
     .session-body > .preserve-lines { font-size: 1.125rem; line-height: 1.8; }
     .session-body h3 { margin: 28px 0 16px; font-size: 1.0625rem; }
     .chip { min-height: 44px; padding: 10px 12px; font-size: .9375rem; }
-    .exchange { margin-top: 24px; padding-bottom: 24px; }
-    .exchange > .exchange-role { margin-bottom: 12px; }
     .note-lesson, .reading-content, .note-reviews { font-size: 1.125rem; line-height: 1.8; letter-spacing: .005em; }
     .lesson-word { padding: 28px 0; }
     .session-body .lesson-word h3 { font-size: 1.5rem; line-height: 1.4; }

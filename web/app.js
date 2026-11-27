@@ -66,7 +66,7 @@ async function refresh(manual = false) {
     entries = entryData.entries;
     sessions = nextSessions;
     entryIndex = new Map(entries.map(entry => [entry.id, entry]));
-    notes = sessions.flatMap(sessionNotes);
+    notes = sessions.flatMap(sessionNotes).toSorted((a, b) => b.date.localeCompare(a.date));
     sessionIndex = new Map(notes.map(note => [note.id, note]));
     $('#sync-status').textContent = `Loaded ${timeLabel(new Date().toISOString())} · Shanghai`;
     $('#sync-status').title = 'Reads the repository’s published notes directly. Checks for updates every minute while this page is visible.';
@@ -153,7 +153,7 @@ function render(motion = '') {
 function notebook() {
   return `<section class="notebook-page" aria-labelledby="notebook-title">
     <div class="notebook-heading"><h1 id="notebook-title">My notebook</h1><div class="heading-actions"><a href="#practice" class="button secondary">Practice flashcards</a>${filterToggle('notebook')}</div></div>
-    ${notes.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning notes" placeholder="Search your notes…" value="${escape(filters.notebook.query)}"></label>${dateControl({ id: 'session-date', label: 'Date', value: filters.notebook.date })}</div><p id="session-status" class="sr-only" role="status"></p><div id="session-results"></div>` : `<div class="empty-notebook"><h3>No notes yet.</h3><p>Bring a word or phrase to an AI conversation in this repository. Your saved lesson will appear here.</p></div>`}
+    ${notes.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning notes" placeholder="Search your notes…" value="${escape(filters.notebook.query)}"></label>${dateControl({ id: 'session-date', label: 'Notebook date', value: filters.notebook.date })}</div><p id="session-status" class="sr-only" role="status"></p><div id="session-results"></div>` : `<div class="empty-notebook"><h3>No notes yet.</h3><p>Bring a word or phrase to an AI conversation in this repository. Your saved lesson will appear here.</p></div>`}
   </section>`;
 }
 
@@ -166,7 +166,7 @@ function sessionNotes(session) {
       entryIds: session.entryIds.slice(index * 5, index * 5 + 5)
     })));
   return groups.map((group, index) => ({
-    ...group, date: session.date, source: session, groupIndex: index, groupCount: groups.length,
+    ...group, date: group.displayDate || session.date, source: session, groupIndex: index, groupCount: groups.length,
     previousId: groups[index - 1]?.id, nextId: groups[index + 1]?.id,
     reviews: (session.reviews || []).filter(review => group.entryIds.includes(review.entryId))
   }));
@@ -177,17 +177,17 @@ function lessonWord(id) {
   if (!entry) return '';
   return `<section class="lesson-word"><h3><button class="lesson-term" data-entry="${escape(id)}" aria-label="Open details for ${escape(entry.term)}">${escape(entry.term)}</button></h3>`
     + `<p class="lesson-meta">${escape([entry.partOfSpeech || entry.kind.replaceAll('-', ' '), entry.pronunciation].filter(Boolean).join(' · '))}</p>`
-    + `<div class="lesson-definition">${readingText(entry.definition)}</div>`
-    + entry.examples.map(example => `<blockquote class="lesson-example">${readingText(example)}</blockquote>`).join('')
-    + (entry.notes.length ? `<div class="lesson-usage">${entry.notes.map(note => readingText(note)).join('')}</div>` : '') + '</section>';
+    + `<div class="lesson-definition reading-content">${readingText(entry.definition)}</div>`
+    + entry.examples.map(example => `<blockquote class="lesson-example reading-content">${readingText(example)}</blockquote>`).join('')
+    + (entry.notes.length ? `<div class="lesson-usage reading-content">${entry.notes.map(note => readingText(note)).join('')}</div>` : '') + '</section>';
 }
 
 function sessionBody(note) {
   const source = note.source;
-  return (note.groupCount === 1 ? `<p class="session-summary">${escape(source.summary)}</p>` : '')
+  return (note.displayDate ? `<p class="session-summary">Recorded ${escape(dayLabel(source.date))}</p>` : '')
+    + (note.groupCount === 1 ? `<p class="session-summary">${escape(source.summary)}</p>` : '')
     + `<div class="note-lesson">${note.entryIds.map(lessonWord).join('')}</div>`
     + (note.reviews.length ? `<section class="note-reviews"><h3>Practice notes</h3>${note.reviews.map(review => `<p class="preserve-lines">${escape(entryById(review.entryId)?.term || review.entryId)} · ${escape(review.result)}${review.note ? ' — ' + escape(review.note) : ''}</p>`).join('')}</section>` : '')
-    + (source.exchanges.length ? `<details class="source-conversation" data-note-id="${escape(note.id)}"><summary>Read the original conversation${note.groupCount > 1 ? ` (${source.entryIds.length} expressions)` : ''}</summary><div class="conversation-body"></div></details>` : '')
     + (note.groupCount > 1 ? `<div class="note-navigation" role="navigation" aria-label="Notes from this conversation">${note.previousId ? `<a href="#notebook/${escape(note.previousId)}">Previous note</a>` : ''}<span>Part ${note.groupIndex + 1} of ${note.groupCount}</span>${note.nextId ? `<a href="#notebook/${escape(note.nextId)}">Next note</a>` : ''}</div>` : '');
 }
 
@@ -209,7 +209,7 @@ function renderSessions({ followLink = false } = {}) {
   const matching = notes.filter(note => (!date || note.date === date) && (!search || JSON.stringify([note.title, note.source.title, note.groupCount === 1 ? note.source.exchanges : [], note.reviews, note.entryIds.map(id => { const entry = entryById(id); return entry ? [entry.term, entry.definition, entry.examples, entry.notes] : id; })]).toLowerCase().includes(search)));
   const linkedId = location.hash.split('/').slice(1).join('/');
   // Keep links to an original, unsplit session working after it gains note groups.
-  const targetId = sessionIndex.has(linkedId) ? linkedId : notes.find(note => note.source.id === linkedId)?.id || linkedId;
+  const targetId = sessionIndex.has(linkedId) ? linkedId : notes.find(note => note.source.id === linkedId && note.groupIndex === 0)?.id || linkedId;
   if (followLink) {
     const targetIndex = matching.findIndex(session => session.id === targetId);
     if (targetIndex >= 0) visibleSessionCount = Math.max(visibleSessionCount, targetIndex + 1);
@@ -225,7 +225,7 @@ function renderSessions({ followLink = false } = {}) {
     const monthName = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'Asia/Shanghai' }).format(new Date(`${session.date}T12:00:00+08:00`));
     const open = openSessions.has(session.id);
     return `${heading}<details class="session" id="session-${escape(session.id)}" data-session-id="${escape(session.id)}"${open ? ' open' : ''}>
-      <summary><time class="date-stamp" datetime="${escape(session.date)}" aria-label="${escape(dayLabel(session.date))}"><span>${escape(monthName)}</span><strong>${escape(day)}</strong></time><div><h3 class="session-title">${escape(session.title)}</h3><p class="session-meta">${session.entryIds.length} learning ${session.entryIds.length === 1 ? 'point' : 'points'}${session.groupCount > 1 ? ` · Part ${session.groupIndex + 1} of ${session.groupCount}` : ''}${session.reviews.length ? ` · ${session.reviews.length} reviews` : ''}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary><time class="date-stamp" datetime="${escape(session.date)}" aria-label="${escape((session.displayDate ? 'Assigned notebook date: ' : '') + dayLabel(session.date))}"><span>${escape(monthName)}</span><strong>${escape(day)}</strong></time><div><h3 class="session-title">${escape(session.title)}</h3><p class="session-meta">${session.entryIds.length} learning ${session.entryIds.length === 1 ? 'point' : 'points'}${session.groupCount > 1 ? ` · Part ${session.groupIndex + 1} of ${session.groupCount}` : ''}${session.reviews.length ? ` · ${session.reviews.length} reviews` : ''}${session.displayDate ? ' · Notebook date' : ''}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="session-body"${open ? ' data-loaded="true"' : ''}>${open ? sessionBody(session) : ''}</div>
     </details>`;
   }).join('') || noResults('notes');
@@ -262,7 +262,7 @@ function openEntry(id) {
   const entry = entryById(id);
   if (!entry) return;
   const history = notes.filter(note => note.entryIds.includes(entry.id));
-  $('#entry-content').innerHTML = `<h2 id="entry-title">${escape(entry.term)}</h2><p class="entry-meta">${escape([entry.pronunciation, entry.partOfSpeech, entry.kind.replaceAll('-', ' '), entry.origin === 'user' ? 'From you' : 'An extra discovery'].filter(Boolean).join(' · '))}</p><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples.length ? `<section class="entry-section"><h3>In a sentence</h3><ul>${entry.examples.map(example => `<li class="preserve-lines">${escape(example)}</li>`).join('')}</ul></section>` : ''}${entry.notes.length ? `<section class="entry-section"><h3>A closer look</h3><ul>${entry.notes.map(note => `<li class="preserve-lines">${escape(note)}</li>`).join('')}</ul></section>` : ''}${entry.relatedIds.length ? `<section class="entry-section"><h3>Make a connection</h3><div class="chips">${entry.relatedIds.map(chip).join('')}</div></section>` : ''}${entry.tags.length ? `<p class="entry-meta">${entry.tags.map(tag => '#' + escape(tag)).join(' · ')}</p>` : ''}<div class="entry-history">Collected ${escape(timestampDay(entry.createdAt))} · Updated ${escape(timestampDay(entry.updatedAt))}<br>${history.map(session => `<a href="#notebook/${escape(session.id)}" data-session-link>${escape(session.title)} · ${escape(dayLabel(session.date))}</a>`).join('')}</div>`;
+  $('#entry-content').innerHTML = `<h2 id="entry-title">${escape(entry.term)}</h2><p class="entry-meta">${escape([entry.pronunciation, entry.partOfSpeech, entry.kind.replaceAll('-', ' '), entry.origin === 'user' ? 'From you' : 'An extra discovery'].filter(Boolean).join(' · '))}</p><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples.length ? `<section class="entry-section"><h3>In a sentence</h3><ul>${entry.examples.map(example => `<li class="preserve-lines">${escape(example)}</li>`).join('')}</ul></section>` : ''}${entry.notes.length ? `<section class="entry-section"><h3>A closer look</h3><ul>${entry.notes.map(note => `<li class="preserve-lines">${escape(note)}</li>`).join('')}</ul></section>` : ''}${entry.relatedIds.length ? `<section class="entry-section"><h3>Make a connection</h3><div class="chips">${entry.relatedIds.map(chip).join('')}</div></section>` : ''}${entry.tags.length ? `<p class="entry-meta">${entry.tags.map(tag => '#' + escape(tag)).join(' · ')}</p>` : ''}<div class="entry-history">Collected ${escape(timestampDay(entry.createdAt))} · Updated ${escape(timestampDay(entry.updatedAt))}<br>${history.map(session => `<a href="#notebook/${escape(session.id)}" data-session-link>${escape(session.title)} · ${escape((session.displayDate ? 'Notebook date: ' : '') + dayLabel(session.date))}</a>`).join('')}</div>`;
   const dialog = $('#entry-dialog');
   const updating = dialog.open && !isDialogClosing(dialog);
   dialog.scrollTop = 0;
@@ -365,17 +365,7 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('toggle', event => {
   const detail = event.target;
-  if (!(detail instanceof HTMLDetailsElement) || !detail.isConnected) return;
-  if (detail.matches('.source-conversation')) {
-    const body = detail.querySelector('.conversation-body');
-    const note = sessionIndex.get(detail.dataset.noteId);
-    if (detail.open && note && !body.dataset.loaded) {
-      body.innerHTML = note.source.exchanges.map(exchange => `<div class="exchange"><span class="exchange-role">${exchange.role === 'user' ? 'You' : 'en-bot'}</span><div class="reading-content">${readingText(exchange.text)}</div></div>`).join('');
-      body.dataset.loaded = 'true';
-    }
-    return;
-  }
-  if (!detail.matches('.session[data-session-id]')) return;
+  if (!(detail instanceof HTMLDetailsElement) || !detail.isConnected || !detail.matches('.session[data-session-id]')) return;
   if (detail.open) {
     openSessions.add(detail.dataset.sessionId); populateSession(detail);
     if (!document.querySelector('.page-draw-layer')) animateIn(detail.querySelector('.session-body'), 'reveal');
