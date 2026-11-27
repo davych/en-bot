@@ -101,7 +101,7 @@
   html[data-motion='off'] :is(.button, .chip, .ratings button):active:not(:disabled) { background-color: var(--wash); }
   html[data-motion='off'] .button.primary:active:not(:disabled) { background: var(--surface-hover); }
 
-  @media (max-width: 720px) {
+  @media (max-width: 960px) {
     .topbar > div { width: 100%; min-width: 0; }
     #sync-status { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     .topbar .icon-button { flex-shrink: 0; }

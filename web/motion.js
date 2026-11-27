@@ -155,6 +155,8 @@ export function initMotion() {
     if (event.target.closest('[data-control-kind], .control-popover, input, textarea, select, option, label, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
     if (event.target.closest(':disabled, [aria-disabled="true"], a[disabled], [inert]') || window.getSelection()?.toString()) return;
     const control = event.target.closest('button, a[href], summary');
+    // On phones, ordinary taps on lesson text are for reading and selection.
+    if (matchMedia('(max-width: 960px)').matches && !control) return;
     if (event.detail === 0 && !control) return;
     const box = control?.getBoundingClientRect();
     nova(event.detail === 0 ? box.left + box.width / 2 : event.clientX, event.detail === 0 ? box.top + box.height / 2 : event.clientY);
@@ -170,6 +172,7 @@ export function animateIn(element, preset = 'reveal') {
   if (!canAnimate() || !element?.isConnected) return null;
   elementAnimations.get(element)?.cancel();
   const flashcardReveal = preset === 'reveal' && element.matches('.flashcard');
+  const phoneDialog = preset === 'dialog' && matchMedia('(max-width: 960px)').matches;
   const presets = {
     reveal: flashcardReveal ? [
       { opacity: .6, transform: 'perspective(1100px) rotateY(-75deg) rotateZ(-4deg) translateY(16px) scale(.92)' },
@@ -184,13 +187,16 @@ export function animateIn(element, preset = 'reveal') {
       { opacity: 1, transform: 'perspective(1100px) translate(0) rotateY(2deg) rotateZ(1deg) scale(1.02)', offset: .76 },
       { opacity: 1, transform: 'perspective(1100px) translate(0) rotateY(0deg) rotateZ(0deg) scale(1)' }
     ],
-    dialog: [
+    dialog: phoneDialog ? [
+      { opacity: .9, transform: 'translateY(12px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ] : [
       { opacity: .5, transform: 'translateY(28px) rotate(-3deg) scale(.84)' },
       { opacity: 1, transform: 'translateY(-2px) rotate(.6deg) scale(1.02)', offset: .76 },
       { opacity: 1, transform: 'translateY(0) rotate(0deg) scale(1)' }
     ]
   };
-  const duration = flashcardReveal ? 620 : preset === 'card' ? 480 : 420;
+  const duration = phoneDialog ? 220 : flashcardReveal ? 620 : preset === 'card' ? 480 : 420;
   const animation = play(element, presets[preset] || presets.reveal, {
     duration, easing: 'cubic-bezier(.16,1,.3,1)'
   }, () => { if (elementAnimations.get(element) === animation) elementAnimations.delete(element); });

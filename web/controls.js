@@ -54,13 +54,42 @@ export function closeControls({ restoreFocus = false } = {}) {
 
 function placePopup(state) {
   const { popup, trigger } = state, rect = trigger.getBoundingClientRect();
-  const width = document.documentElement.clientWidth, height = innerHeight;
-  popup.style.width = `${Math.min(state.kind === 'date' ? 326 : Math.max(180, rect.width), width - 24)}px`;
+  const viewport = window.visualViewport, style = getComputedStyle(popup);
+  const safe = edge => Math.max(12, parseFloat(style.getPropertyValue(`--control-safe-${edge}`)) || 0);
+  const width = viewport?.width || document.documentElement.clientWidth, height = viewport?.height || innerHeight;
+  const offsetLeft = viewport?.offsetLeft || 0, offsetTop = viewport?.offsetTop || 0;
+  const leftBound = offsetLeft + safe('left'), rightBound = offsetLeft + width - safe('right');
+  const topBound = offsetTop + safe('top');
+  let bottomBound = offsetTop + height - safe('bottom');
+  const mobile = matchMedia('(max-width: 960px)').matches;
+  // Leave the phone navigation reachable in portrait. Short landscape or a
+  // keyboard-reduced viewport instead gives the internally scrolling calendar
+  // all available space; it remains nonmodal and never locks page scrolling.
+  if (mobile && bottomBound - topBound - 72 >= (state.kind === 'date' ? 320 : 140)) bottomBound -= 72;
+  const availableWidth = Math.max(1, rightBound - leftBound), availableHeight = Math.max(1, bottomBound - topBound);
+  const preferredWidth = state.kind === 'date' ? (mobile ? 354 : 326) : Math.max(mobile ? 208 : 180, rect.width);
+  popup.style.width = `${Math.min(preferredWidth, availableWidth)}px`;
+  popup.style.maxWidth = `${availableWidth}px`;
+  popup.style.maxHeight = `${Math.min(state.kind === 'date' ? 520 : 420, availableHeight)}px`;
   const box = popup.getBoundingClientRect();
-  const left = Math.max(12, Math.min(rect.left, width - box.width - 12));
+  const left = Math.max(leftBound, Math.min(rect.left, rightBound - box.width));
   const below = rect.bottom + 8, above = rect.top - box.height - 8;
-  const top = below + box.height <= height - 12 ? below : above >= 12 ? above : Math.max(12, height - box.height - 12);
+  const top = below + box.height <= bottomBound && below >= topBound ? below : above >= topBound && above + box.height <= bottomBound ? above : Math.max(topBound, bottomBound - box.height);
   popup.style.left = `${left}px`; popup.style.top = `${top}px`;
+}
+
+function focusCalendarNode(node) {
+  if (!node) return;
+  node.focus({ preventScroll: true });
+  if (!node.matches('.calendar-day')) return;
+  const grid = node.closest('.calendar-grid'), day = node.getBoundingClientRect(), box = grid.getBoundingClientRect();
+  const headingHeight = grid.querySelector('.calendar-weekdays')?.getBoundingClientRect().height || 0;
+  if (day.top < box.top + headingHeight) grid.scrollTop -= box.top + headingHeight - day.top + 2;
+  else if (day.bottom > box.bottom) grid.scrollTop += day.bottom - box.bottom + 2;
+}
+
+function dismissForGeometry() {
+  if (current) closeControls({ restoreFocus: current.popup.contains(document.activeElement) });
 }
 
 function focusOption(index) {
@@ -106,7 +135,7 @@ function renderCalendar(state, focus = 'day') {
   if (state.popup.isConnected) {
     placePopup(state);
     const target = focus === 'day' ? state.popup.querySelector('.calendar-day[tabindex="0"]') : state.popup.querySelector(`[data-calendar-action="${focus}"]:not(:disabled)`);
-    (target || state.popup.querySelector('.calendar-day[tabindex="0"]'))?.focus({ preventScroll: true });
+    focusCalendarNode(target || state.popup.querySelector('.calendar-day[tabindex="0"]'));
   }
 }
 
@@ -134,7 +163,7 @@ function openControl(trigger, initial = 'selected') {
   if (kind === 'select') {
     const selected = state.options.findIndex(option => option.value === state.value);
     focusOption(initial === 'first' ? 0 : initial === 'last' ? state.options.length - 1 : Math.max(0, selected));
-  } else state.popup.querySelector('.calendar-day[tabindex="0"]')?.focus({ preventScroll: true });
+  } else focusCalendarNode(state.popup.querySelector('.calendar-day[tabindex="0"]'));
   state.observer = new MutationObserver(() => { if (current === state && (!trigger.isConnected || !popup.isConnected)) closeControls(); });
   state.observer.observe(document.body, { childList: true, subtree: true });
 }
@@ -244,7 +273,9 @@ export function initControls() {
   document.addEventListener('pointerdown', event => { if (current && !current.popup.contains(event.target) && !current.trigger.contains(event.target)) closeControls(); }, true);
   document.addEventListener('focusin', event => { if (current && !current.popup.contains(event.target) && event.target !== current.trigger) closeControls(); });
   document.addEventListener('scroll', event => { if (current && !current.popup.contains(event.target)) closeControls({ restoreFocus: current.popup.contains(document.activeElement) }); }, { passive: true, capture: true });
-  window.addEventListener('resize', () => { if (current) closeControls({ restoreFocus: current.popup.contains(document.activeElement) }); }, { passive: true });
+  window.addEventListener('resize', dismissForGeometry, { passive: true });
+  window.visualViewport?.addEventListener('resize', dismissForGeometry, { passive: true });
+  window.visualViewport?.addEventListener('scroll', dismissForGeometry, { passive: true });
   window.addEventListener('hashchange', () => closeControls());
   document.addEventListener('visibilitychange', () => { if (document.hidden) closeControls(); });
 }

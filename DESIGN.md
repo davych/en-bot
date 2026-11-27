@@ -34,7 +34,21 @@ Georgia retains the notebook's reading voice in page titles, vocabulary, and fla
 - Vocabulary is a searchable alphabetical list, with English definitions and links to the original sessions.
 - Flashcards reveal the explanation on request. A learner supplies the rating; simply viewing a card never counts as remembering it.
 - The initial notebook stays empty until real learning material is supplied. Example prompts are labeled as prompts, and counts reflect actual records.
-- The fixed navigation rail becomes a compact horizontal navigation bar on mobile. Reading surfaces remain single-column at narrow widths.
+- The fixed desktop rail becomes a safe-area-aware three-tab bottom navigation in the compact layout (up to 960px, including phones in landscape). The brand and refresh control share a short, non-sticky top row; duplicate practice shortcuts are omitted because the bottom tab remains available.
+
+## Phone reading
+
+The phone is the primary reading device. Compact layouts prioritize explanations and examples rather than dashboard chrome, while preserving the desktop layout above 960px.
+
+- Lesson prose and practice feedback use 18px text with 1.8 line height and explicit paragraph spacing. Saved exchanges are split into escaped paragraph blocks for display only; canonical text, examples, dates, and learning history are unchanged. Vocabulary definitions use 17px text, summaries 16px, and recurring metadata at least 14px.
+- Journal cards extend across the phone viewport with one safe-area-aware reading inset. This removes the previous nested gutters: at a 320px viewport, normal portrait prose has about 288px of usable width rather than 254px. Long terms and URLs can wrap without forcing horizontal scrolling.
+- Entry dialogs become full-screen reading surfaces with a sticky 44px close control, safe-area padding, dynamic viewport height, readable examples, and 70ch maximum measure. Phone dialogs enter with a short translation rather than rotating a full-screen surface.
+- Search and custom-control triggers have at least 48px height; chips and dialog actions have 44px targets. Practice ratings form an even two-column grid. Long export labels wrap rather than overflowing.
+- Custom calendars and menus use larger phone text and targets. Their positions account for the visual viewport, software-keyboard space, display cutouts, and the 72px bottom navigation. Short viewports retain internally scrollable dates and available calendar actions.
+- Page content reserves bottom space for navigation and the home indicator. Re-tapping the current tab returns to the top. Background note updates announce availability without replacing an open lesson or entry dialog; explicit refresh can still update the view.
+- Ordinary taps on phone lesson text do not create particle bursts, preserving reading and text selection. Controls retain visual feedback; the existing reduced-motion path remains available through the system preference.
+
+These changes were checked through source review, static sizing and contrast calculations, syntax checks, and the portable build. Automated tests and browser automation remain disabled by the user's preference; physical-device rendering and touch behavior have not been verified in this session.
 
 ## Interaction details
 
