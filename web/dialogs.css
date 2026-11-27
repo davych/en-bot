@@ -1,0 +1,13 @@
+@layer components {
+  html.dialog-scroll-locked { overflow: hidden; overscroll-behavior: none; }
+  body.dialog-scroll-locked { overscroll-behavior: none; }
+  dialog[data-dialog-state] { overscroll-behavior: none; }
+  dialog[data-dialog-state='closing'] { pointer-events: none; }
+  .filter-sheet-form, .filter-sheet-fields, #entry-content { overscroll-behavior: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[data-dialog-state='opening']::backdrop { animation: dialog-shade-in 220ms ease-out both; }
+    dialog[data-dialog-state='closing']::backdrop { animation: dialog-shade-out 200ms ease-in both; }
+  }
+  @keyframes dialog-shade-in { from { opacity: .25; } to { opacity: 1; } }
+  @keyframes dialog-shade-out { from { opacity: 1; } to { opacity: 0; } }
+}

@@ -1,10 +1,11 @@
 import { closeControls, dateControl, selectControl } from './controls.js';
 import { cancelPageEntrance } from './entrance.js';
+import { openDialog, closeDialog } from './dialogs.js';
 
 const compact = matchMedia('(max-width: 960px)');
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 const closeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-let dialog = null, active = null, initialized = false, callbacks = {};
+let dialog = null, active = null, initialized = false, callbacks = {}, revision = 0;
 
 export function filterButton({ view, count = 0 }) {
   const total = Math.max(0, Math.floor(Number(count) || 0));
@@ -13,17 +14,36 @@ export function filterButton({ view, count = 0 }) {
 
 export const isFilterOpen = () => Boolean(active && dialog?.open);
 
-export function closeFilters({ restoreFocus = false } = {}) {
-  const previous = active;
-  active = null;
+export function closeFilters({ restoreFocus = false, immediate = true } = {}) {
+  const state = active;
   closeControls();
-  if (previous) previous.trigger.setAttribute('aria-expanded', 'false');
-  if (dialog?.open) dialog.close();
-  if (restoreFocus && previous?.trigger.isConnected) previous.trigger.focus({ preventScroll: true });
+  if (immediate) {
+    // Rendering or navigation invalidates any pending staged Apply.
+    revision++;
+    active = null;
+    if (state) state.trigger.setAttribute('aria-expanded', 'false');
+    const closing = dialog ? closeDialog(dialog, { immediate: true }) : Promise.resolve(false);
+    if (restoreFocus && state?.trigger.isConnected) state.trigger.focus({ preventScroll: true });
+    return closing;
+  }
+  if (!state) return Promise.resolve(false);
+  state.restoreFocus ||= restoreFocus;
+  if (state.closePromise) return state.closePromise;
+  const version = revision;
+  dialog.querySelector('.filter-sheet-form').inert = true;
+  state.closePromise = closeDialog(dialog).then(closed => {
+    if (!closed || active !== state || revision !== version) return false;
+    active = null;
+    state.trigger.setAttribute('aria-expanded', 'false');
+    if (state.restoreFocus && state.trigger.isConnected) state.trigger.focus({ preventScroll: true });
+    return true;
+  });
+  return state.closePromise;
 }
 
 function positionSheet() {
-  if (!dialog?.open) return;
+  // Keyboard dismissal must not move a sheet while its exit is animating.
+  if (!dialog?.open || active?.closePromise) return;
   const viewport = window.visualViewport, style = getComputedStyle(dialog);
   const safe = side => Math.max(12, parseFloat(style.getPropertyValue(`--filter-safe-${side}`)) || 0);
   const width = viewport?.width || document.documentElement.clientWidth;
@@ -51,11 +71,15 @@ function renderFields() {
   positionSheet();
 }
 
-function applyFilters() {
-  if (!active) return;
-  const { view, draft } = active;
+async function applyFilters() {
+  const state = active;
+  if (!state || state.applying || state.closePromise) return;
+  state.applying = true;
+  const { view, draft } = state;
+  const version = revision;
   const values = { query: draft.query, date: draft.date, kind: draft.kind, mode: draft.mode };
-  closeFilters();
+  const closed = await closeFilters({ immediate: false });
+  if (!closed || revision !== version || active) return;
   callbacks.onApply?.(view, values);
   queueMicrotask(() => {
     if (!isFilterOpen() && (!document.activeElement || document.activeElement === document.body || document.activeElement === dialog)) {
@@ -74,19 +98,19 @@ function ensureDialog() {
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     if (dialog.querySelector('.control-popover')) closeControls({ restoreFocus: true });
-    else closeFilters({ restoreFocus: true });
+    else closeFilters({ restoreFocus: true, immediate: false });
   });
   dialog.addEventListener('click', event => {
     const action = event.target.closest('[data-filter-action]')?.dataset.filterAction;
-    if (action === 'close') closeFilters({ restoreFocus: true });
-    if (action === 'reset' && active) {
+    if (action === 'close') closeFilters({ restoreFocus: true, immediate: false });
+    if (action === 'reset' && active && !active.closePromise) {
       Object.assign(active.draft, { query: '', date: '', kind: '', mode: 'due' });
       renderFields();
       dialog.querySelector('[data-filter-action="reset"]')?.focus({ preventScroll: true });
     }
     if (event.target === dialog) {
       const box = dialog.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeFilters({ restoreFocus: true });
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeFilters({ restoreFocus: true, immediate: false });
     }
   });
   document.body.append(dialog);
@@ -99,9 +123,10 @@ function openFilters(trigger) {
   if (!['notebook', 'vocabulary', 'practice'].includes(view)) return;
   const supplied = callbacks.getState(view) || {};
   active = { view, trigger, draft: { query: supplied.query || '', date: supplied.date || '', kind: supplied.kind || '', mode: supplied.mode === 'all' ? 'all' : 'due', kinds: supplied.kinds || [] } };
+  dialog.querySelector('.filter-sheet-form').inert = false;
   renderFields();
   trigger.setAttribute('aria-expanded', 'true');
-  dialog.showModal(); positionSheet();
+  openDialog(dialog, { kind: 'sheet' }); positionSheet();
   dialog.querySelector('.filter-sheet-close').focus({ preventScroll: true });
 }
 
@@ -114,10 +139,10 @@ export function initFilters({ getState, onApply }) {
     if (trigger) openFilters(trigger);
   });
   document.addEventListener('input', event => {
-    if (active && event.target.id === 'mobile-filter-query') active.draft.query = event.target.value;
+    if (active && !active.closePromise && event.target.id === 'mobile-filter-query') active.draft.query = event.target.value;
   });
   document.addEventListener('notebook-control-change', event => {
-    if (!active) return;
+    if (!active || active.closePromise) return;
     const field = { 'mobile-filter-date': 'date', 'mobile-filter-type': 'kind', 'mobile-filter-mode': 'mode' }[event.detail.id];
     if (field) active.draft[field] = event.detail.value;
   });

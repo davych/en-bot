@@ -33,8 +33,8 @@
     --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --radius: 14px;
   }
-  html { font-family: var(--sans); font-size: 16px; scroll-behavior: smooth; scrollbar-color: #708198 var(--paper); }
-  body { background: var(--paper); color: var(--ink); line-height: 1.6; }
+  html { font-family: var(--sans); font-size: 16px; scroll-behavior: smooth; scrollbar-color: #708198 var(--paper); overflow-x: clip; overscroll-behavior: none; background: var(--paper); }
+  body { background: var(--paper); color: var(--ink); line-height: 1.6; overflow-x: clip; overscroll-behavior: none; }
   ::selection { background: #526782; color: var(--accent-dark); }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   input { caret-color: var(--accent); }
@@ -231,10 +231,12 @@
     .vocab-row strong { font-size: 1.625rem; line-height: 1.35; }
     .vocab-row p { font-size: 1.0625rem; line-height: 1.75; }
     .vocab-row small, .origin { font-size: .875rem; line-height: 1.5; }
-    dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border-radius: 0; overscroll-behavior: contain; }
+    dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border-radius: 0; overscroll-behavior: none; }
+    #entry-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
     .entry-dialog-header { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; min-height: 60px; padding: calc(8px + env(safe-area-inset-top)) var(--mobile-gutter) 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
     .entry-dialog-header .close { position: static; width: 44px; height: 44px; }
-    #entry-content { max-width: 70ch; margin: 0 auto; padding: 24px var(--mobile-gutter) calc(32px + env(safe-area-inset-bottom)); }
+    #entry-dialog .entry-dialog-header { position: relative; top: auto; }
+    #entry-content { min-height: 0; width: 100%; max-width: 70ch; margin: 0 auto; padding: 24px var(--mobile-gutter) calc(32px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: none; }
     #entry-title { font-size: 2rem; line-height: 1.3; }
     .entry-meta { font-size: .9375rem; line-height: 1.65; margin: 16px 0 24px; overflow-wrap: anywhere; }
     .definition { font-size: 1.25rem; line-height: 1.75; }

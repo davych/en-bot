@@ -3,6 +3,7 @@ import { initMotion, animateIn, celebrateReview } from './motion.js';
 import { playPageEntrance, cancelPageEntrance } from './entrance.js';
 import { selectControl, dateControl, initControls, closeControls } from './controls.js';
 import { filterButton, initFilters, closeFilters, isFilterOpen } from './filters.js';
+import { openDialog, closeDialog, isDialogClosing } from './dialogs.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -228,13 +229,23 @@ function renderVocabulary() {
 }
 
 function openEntry(id) {
+  cancelPageEntrance();
   closeControls();
   closeFilters();
   const entry = entryById(id);
   if (!entry) return;
   const history = sessions.filter(session => session.entryIds.includes(entry.id));
   $('#entry-content').innerHTML = `<h2 id="entry-title">${escape(entry.term)}</h2><p class="entry-meta">${escape([entry.pronunciation, entry.partOfSpeech, entry.kind.replaceAll('-', ' '), entry.origin === 'user' ? 'From you' : 'An extra discovery'].filter(Boolean).join(' · '))}</p><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples.length ? `<section class="entry-section"><h3>In a sentence</h3><ul>${entry.examples.map(example => `<li class="preserve-lines">${escape(example)}</li>`).join('')}</ul></section>` : ''}${entry.notes.length ? `<section class="entry-section"><h3>A closer look</h3><ul>${entry.notes.map(note => `<li class="preserve-lines">${escape(note)}</li>`).join('')}</ul></section>` : ''}${entry.relatedIds.length ? `<section class="entry-section"><h3>Make a connection</h3><div class="chips">${entry.relatedIds.map(chip).join('')}</div></section>` : ''}${entry.tags.length ? `<p class="entry-meta">${entry.tags.map(tag => '#' + escape(tag)).join(' · ')}</p>` : ''}<div class="entry-history">Collected ${escape(timestampDay(entry.createdAt))} · Updated ${escape(timestampDay(entry.updatedAt))}<br>${history.map(session => `<a href="#notebook/${escape(session.id)}" data-session-link>${escape(session.title)} · ${escape(dayLabel(session.date))}</a>`).join('')}</div>`;
-  if (!$('#entry-dialog').open) { $('#entry-dialog').showModal(); animateIn($('#entry-dialog'), 'dialog'); }
+  const dialog = $('#entry-dialog');
+  const updating = dialog.open && !isDialogClosing(dialog);
+  dialog.scrollTop = 0;
+  $('#entry-content').scrollTop = 0;
+  if (!updating) openDialog(dialog, { kind: 'entry' });
+}
+
+function closeEntry({ immediate = false } = {}) {
+  closeControls();
+  return closeDialog($('#entry-dialog'), { immediate });
 }
 
 function startPractice() {
@@ -309,7 +320,7 @@ document.addEventListener('click', event => {
   }
   const entry = event.target.closest('[data-entry]');
   if (entry) { openEntry(entry.dataset.entry); return; }
-  if (event.target.closest('[data-session-link]')) { $('#entry-dialog').close(); filters.notebook = { query: '', date: '' }; visibleSessionCount = SESSION_BATCH_SIZE; render(); return; }
+  if (event.target.closest('[data-session-link]')) { closeEntry({ immediate: true }); filters.notebook = { query: '', date: '' }; visibleSessionCount = SESSION_BATCH_SIZE; render(); return; }
   const rating = event.target.closest('[data-rating]');
   if (rating) { rate(rating.dataset.rating); return; }
   const action = event.target.closest('[data-action]')?.dataset.action;
@@ -347,10 +358,11 @@ document.addEventListener('notebook-control-change', event => {
     $('#practice-mode')?.focus({ preventScroll: true });
   }
 });
-$('#close-entry').addEventListener('click', () => $('#entry-dialog').close());
-$('#entry-dialog').addEventListener('click', event => { if (event.target === $('#entry-dialog')) { const bounds = event.target.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close(); } });
+$('#close-entry').addEventListener('click', () => closeEntry());
+$('#entry-dialog').addEventListener('cancel', event => { event.preventDefault(); closeEntry(); });
+$('#entry-dialog').addEventListener('click', event => { if (event.target === $('#entry-dialog')) { const bounds = event.target.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeEntry(); } });
 $('#refresh').addEventListener('click', () => refresh(true));
-window.addEventListener('hashchange', () => { if ($('#entry-dialog').open) $('#entry-dialog').close(); render('card'); });
+window.addEventListener('hashchange', () => { closeEntry({ immediate: true }); render('card'); });
 window.addEventListener('storage', event => {
   if (event.key !== STORAGE_KEY || !storageAvailable) return;
   try { mergeStoredProgress(); updateCounters(); }

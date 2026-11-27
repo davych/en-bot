@@ -43,7 +43,7 @@ The phone is the primary reading device. Compact layouts prioritize explanations
 - Lesson prose and practice feedback use 18px text with 1.8 line height and explicit paragraph spacing. Saved exchanges are split into escaped paragraph blocks for display only; canonical text, examples, dates, and learning history are unchanged. Vocabulary definitions use 17px text, summaries 16px, and recurring metadata at least 14px.
 - Journal cards extend across the phone viewport with one safe-area-aware reading inset. This removes the previous nested gutters: at a 320px viewport, normal portrait prose has about 288px of usable width rather than 254px. Long terms and URLs can wrap without forcing horizontal scrolling.
 - While a journal session is open, its original summary row sticks to the top of the compact viewport below the display safe area. The opaque row stays tappable to collapse the lesson and is bounded by its own session, so later rows are not permanently covered. Closing a pinned row immediately returns that collapsed record to view instead of leaving the reader far down the list. Desktop disclosure behavior is unchanged.
-- Entry dialogs become full-screen reading surfaces with a sticky 44px close control, safe-area padding, dynamic viewport height, readable examples, and 70ch maximum measure. Phone dialogs enter with a short translation rather than rotating a full-screen surface.
+- Entry dialogs become full-screen reading surfaces with a persistent header and 44px close control, safe-area padding, dynamic viewport height, readable examples, and 70ch maximum measure. The header stays outside the independently scrolling content pane. Phone dialogs enter with a short translation rather than rotating a full-screen surface.
 - Search and custom-control triggers have at least 48px height; chips and dialog actions have 44px targets. Practice ratings form an even two-column grid. Long export labels wrap rather than overflowing.
 - In the compact layout, search, date, type, and practice-range controls are tucked into a 44px filter button beside the page title. An active-count badge keeps filtering visible without a persistent toolbar. Desktop controls remain inline.
 - The filter button opens a compact bottom sheet with staged conditions, Reset, and Apply filters. Closing or cancelling discards edits; Apply updates the owning view after closing the sheet. Applying an unchanged practice range preserves the current card and deck. Background updates do not replace an open sheet or its draft.
@@ -68,6 +68,17 @@ Vocabulary type, practice range, and journal date filters use custom controls fr
 - A nested date or select popup mounts inside its owning filter dialog so it remains interactive while the background is inert. The first Escape closes the child; the next closes the sheet. Tab handoff stays inside the modal. Applying restores focus to the newly rendered filter button when needed.
 - Custom controls and popup content are excluded from decorative click bursts. Focus outlines and selected states remain visible without motion.
 - Mobile filter-sheet behavior and appearance live in `web/filters.js` and `web/filters.css`; the existing custom controls are reused rather than introducing native menus or a second set of filtering rules.
+
+## Dialog motion and scroll stability
+
+Word details and the filter sheet share `web/dialogs.js` and `web/dialogs.css`. Entry dialogs animate in over 320ms and out over 220ms; filter sheets rise and fade in over 300ms and leave over 200ms, with a matching backdrop transition. Closing stays visible until its exit finishes rather than disappearing immediately.
+
+- Opening acquires a shared fixed-body scroll lock before native autofocus can move the page. The lock preserves the document's original position, inline styles, scrollbar space, and nested-modal ownership. Closing the last modal restores that position without smooth-scrolling the background.
+- The locked body uses overflow clipping rather than creating another scrolling ancestor, so expanded notebook headings retain their sticky behavior behind a modal. The main notebook keeps its existing document scroll root.
+- The page clips horizontal effect overflow and suppresses scroll chaining and edge overscroll. Word details scroll within their own content pane; filter fields, calendars, and menus remain independently scrollable. No global touchmove cancellation disables native momentum, text selection, or pinch zoom.
+- Opening motion finishes immediately on interaction before nested controls calculate positions. Filter dialog geometry never receives a transform; its inner form provides the slide while the frame fades. Exit geometry is held stable while the software keyboard dismisses.
+- Repeated close requests share one completion, reopening cancels stale completion, and route changes can close synchronously. Applying filters waits for exit before updating results. Native Escape/back handling, externally closed dialogs, reduced motion, and hidden pages release animations and locks safely.
+- Related-word navigation resets the detail content to its start rather than inheriting the previous word's scroll position.
 
 ## Playful feedback
 
