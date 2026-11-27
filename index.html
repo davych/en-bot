@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7fc">
+    <meta name="description" content="A personal English notebook. Keep the conversation, connect the ideas, and come back to practice.">
+    <title>en-bot — My English notebook</title>
+    <link rel="icon" href="./web/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./web/styles.css">
+    <script type="module" src="./web/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to notebook</a>
+    <aside class="sidebar">
+      <a class="brand" href="#notebook" aria-label="en-bot home"><span class="brand-mark" aria-hidden="true">en<span>·</span></span><span>en-bot</span></a>
+      <p class="sidebar-caption">A little English, every day.</p>
+      <nav aria-label="Main navigation">
+        <a href="#notebook" data-view="notebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4zM13 7a3 3 0 0 1 3-3h4v14h-3a4 4 0 0 0-4 3"/></svg>My notebook<span id="nav-sessions" class="count">0</span></a>
+        <a href="#vocabulary" data-view="vocabulary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 18 5-13 5 13M6 13h6M15 8h6M18 8v10M15 18h6"/></svg>Vocabulary<span id="nav-entries" class="count">0</span></a>
+        <a href="#practice" data-view="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v15H8zM4 7v14h12M11 8h6M11 12h4"/></svg>Flashcards<span id="nav-due" class="count">0</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="loop-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7a8 8 0 0 0-13-1L3 9m0-6v6h6M5 17a8 8 0 0 0 13 1l3-3m0 6v-6h-6"/></svg>Your learning keeps growing</div>
+        <p>You bring a word. We explore it.<br>Your notebook remembers.</p>
+        <a href="https://github.com/davych/en-bot" target="_blank" rel="noopener noreferrer">View on GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 4H4v16h16v-6"/></svg></a>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><span>My English notebook</span><div><span id="sync-status">Loading notebook…</span><button id="refresh" class="icon-button" aria-label="Refresh notebook" title="Refresh notebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg></button></div></header>
+      <main id="main" tabindex="-1">
+        <div id="notice" class="notice" role="status" hidden></div>
+        <div id="view"></div>
+      </main>
+      <footer><span>Collect a thought. Make it yours.</span><span>English, in your own words.</span></footer>
+    </div>
+    <dialog id="entry-dialog" aria-labelledby="entry-title"><button id="close-entry" class="icon-button close" aria-label="Close entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="entry-content"></div></dialog>
+    <noscript>This notebook needs JavaScript to load your saved learning history. You can also read the data files on GitHub.</noscript>
+  </body>
+</html>

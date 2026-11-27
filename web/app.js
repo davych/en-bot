@@ -1,0 +1,218 @@
+import { STORAGE_KEY, intervals, validateProgress, latestReviews, isDue, makeExport } from './review.js';
+
+const $ = selector => document.querySelector(selector);
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+const searchIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>';
+const bookIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 13h15a8 8 0 0 1 8 8v32a11 11 0 0 0-11-7H11zM34 21a8 8 0 0 1 8-8h11v33H45a11 11 0 0 0-11 7M18 23h9M18 29h9M41 23h6M41 29h6"/></svg>';
+let entries = [], sessions = [], loaded = false, loading = false;
+let progress = { version: 1, events: [] }, storageAvailable = true;
+let deck = [], deckIndex = 0, revealed = false, practiceMode = 'due', practiceStarted = false;
+let ratingBusy = false;
+let filters = { notebook: { query: '', date: '' }, vocabulary: { query: '', kind: '' } };
+
+function notify(text) { $('#notice').textContent = text; $('#notice').hidden = !text; }
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    if (!validateProgress(parsed)) throw new Error('Invalid review data');
+    progress = parsed;
+  }
+} catch {
+  storageAvailable = false;
+  notify('Browser review storage is unavailable or unreadable. Reviews stay in this tab; export them before closing it. Existing stored data has been left untouched.');
+}
+
+const dayLabel = date => new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/Shanghai' }).format(new Date(`${date}T12:00:00+08:00`));
+const timestampDay = timestamp => new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/Shanghai' }).format(new Date(timestamp));
+const timeLabel = timestamp => new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' }).format(new Date(timestamp));
+const currentView = () => ['notebook', 'vocabulary', 'practice'].includes(location.hash.slice(1).split('/')[0]) ? location.hash.slice(1).split('/')[0] : 'notebook';
+const entryById = id => entries.find(entry => entry.id === id);
+const allReviews = () => latestReviews(sessions, progress.events);
+const dueEntries = () => { const latest = allReviews(); return entries.filter(entry => isDue(entry.id, latest)); };
+const chip = id => { const entry = entryById(id); return entry ? `<button class="chip" data-entry="${escape(id)}">${escape(entry.term)}</button>` : ''; };
+
+function updateCounters() {
+  $('#nav-sessions').textContent = sessions.length;
+  $('#nav-entries').textContent = entries.length;
+  $('#nav-due').textContent = dueEntries().length;
+}
+
+async function refresh(manual = false) {
+  if (loading) return;
+  loading = true;
+  $('#refresh').disabled = true;
+  try {
+    const values = await Promise.all(['entries', 'sessions'].map(async name => {
+      const response = await fetch(`./data/${name}.json`, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Unable to load ${name} (${response.status})`);
+      return response.json();
+    }));
+    const [entryData, sessionData] = values;
+    if (entryData.schemaVersion !== 1 || sessionData.schemaVersion !== 1 || !Array.isArray(entryData.entries) || !Array.isArray(sessionData.sessions)) throw new Error('Unsupported notebook format');
+    const nextSessions = sessionData.sessions.toSorted((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+    const changed = JSON.stringify(entries) !== JSON.stringify(entryData.entries) || JSON.stringify(sessions) !== JSON.stringify(nextSessions);
+    entries = entryData.entries;
+    sessions = nextSessions;
+    $('#sync-status').textContent = `Loaded ${timeLabel(new Date().toISOString())} · Shanghai`;
+    $('#sync-status').title = 'Reads the repository’s published notes directly. Checks for updates every minute while this page is visible.';
+    updateCounters();
+    if (!loaded) { loaded = true; render(); }
+    else if (changed) { notify('New published notes are ready. Open a section to see them.'); if (currentView() !== 'practice') render(); }
+    else if (manual) notify('You are viewing the latest published notebook.');
+  } catch (error) {
+    $('#sync-status').textContent = 'Could not refresh';
+    if (loaded) notify('Could not check for updates. Your loaded notes are still available. Use Refresh to try again.');
+    else $('#view').innerHTML = `<section class="load-error"><h1>Your notebook could not load.</h1><p>Check your connection and try again. If you are running locally, start the preview with <code>npm run dev</code>.</p><button class="button primary" data-action="retry">Try again</button></section>`;
+  } finally { loading = false; $('#refresh').disabled = false; }
+}
+
+function heading(title, subtitle, action = '') { return `<div class="page-heading"><div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`; }
+function noResults(noun) { return `<div class="no-results"><h2>No matching ${noun}.</h2><p>Try another search or clear your filters.</p><button class="button quiet" data-action="clear">Clear filters</button></div>`; }
+
+function render() {
+  const view = currentView();
+  document.querySelectorAll('[data-view]').forEach(link => {
+    if (link.dataset.view === view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+  });
+  document.title = `${{ notebook: 'My notebook', vocabulary: 'Vocabulary', practice: 'Flashcards' }[view]} — en-bot`;
+  if (!loaded) return;
+  $('#view').innerHTML = `<div class="view-content">${view === 'notebook' ? notebook() : view === 'vocabulary' ? vocabulary() : practice()}</div>`;
+  if (view === 'notebook') renderSessions();
+  if (view === 'vocabulary') renderVocabulary();
+}
+
+function notebook() {
+  const last = sessions[0];
+  return heading('A little more, every day.', 'Your conversations, discoveries, and the words worth keeping.', '<a href="#practice" class="button primary">Practice with flashcards</a>')
+    + `<section class="welcome"><div><h2>A conversation becomes a collection.</h2><p>Every word you bring and every idea we explore finds a place here. Come back, make connections, and see how far you have come.</p></div><div class="loop-diagram" aria-label="Collect, explore, revisit"><span>Collect</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4"/></svg><span>Explore</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4"/></svg><span>Revisit</span></div></section>`
+    + `<div class="notebook-layout"><section aria-labelledby="history-heading"><div class="section-heading"><h2 id="history-heading">The learning journal</h2><span>${sessions.length} ${sessions.length === 1 ? 'session' : 'sessions'}</span></div>${sessions.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning sessions" placeholder="Find a conversation or a word…" value="${escape(filters.notebook.query)}"></label><label class="filter-label">Date <input id="session-date" type="date" aria-label="Filter sessions by date" value="${escape(filters.notebook.date)}"></label></div><div id="session-results" aria-live="polite"></div>` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>Your first page is waiting.</h3><p>Bring a word, a phrase, or a question to your next AI session in this repository. We will turn it into a note you can return to.</p><div class="sample-prompt"><small>A prompt to try · not a saved lesson</small><blockquote>“Help me understand a phrase I came across today.”</blockquote></div><p class="fine-print">Your real learning history will appear here.</p></div>`}</section><aside class="notebook-margin" aria-label="Notebook overview"><section class="margin-note"><h3>Inside your notebook</h3><dl class="ledger"><div><dt>Learning points</dt><dd>${entries.length}</dd></div><div><dt>Conversations</dt><dd>${sessions.length}</dd></div><div><dt>Ready to revisit</dt><dd>${dueEntries().length}</dd></div></dl></section><section class="margin-note"><h3>${last ? 'Last opened chapter' : 'Small steps, lasting words'}</h3><p>${last ? escape(dayLabel(last.date)) + '<br>' + escape(last.title) : 'No perfect starting point needed. One useful phrase is enough for your first page.'}</p><a class="button quiet" href="#vocabulary">Explore vocabulary</a></section><section class="margin-note"><h3>Always connected</h3><p>Your notes live in this repository. Push an update to main, and GitHub Pages publishes it here.</p></section></aside></div>`;
+}
+
+function renderSessions() {
+  if (!$('#session-results')) return;
+  const { query, date } = filters.notebook;
+  const matching = sessions.filter(session => (!date || session.date === date) && JSON.stringify([session.title, session.summary, session.exchanges, session.entryIds.map(id => entryById(id)?.term || '')]).toLowerCase().includes(query.toLowerCase()));
+  let month = '';
+  $('#session-results').innerHTML = matching.map(session => {
+    const group = session.date.slice(0, 7);
+    const heading = group !== month ? `<h3 class="year-heading">${escape(new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'Asia/Shanghai' }).format(new Date(`${session.date}T12:00:00+08:00`)))}</h3>` : '';
+    month = group;
+    const day = session.date.slice(8);
+    const monthName = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'Asia/Shanghai' }).format(new Date(`${session.date}T12:00:00+08:00`));
+    return `${heading}<details class="session" id="session-${escape(session.id)}"><summary><time class="date-stamp" datetime="${escape(session.date)}" aria-label="${escape(dayLabel(session.date))}"><span>${escape(monthName)}</span><strong>${escape(day)}</strong></time><div><h3 class="session-title">${escape(session.title)}</h3><p class="session-summary">${escape(session.summary)}</p><p class="session-meta">${session.entryIds.length} learning ${session.entryIds.length === 1 ? 'point' : 'points'}${session.reviews?.length ? ` · ${session.reviews.length} reviews` : ''}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="session-body">${session.entryIds.length ? `<h3>Words & ideas</h3><div class="chips">${session.entryIds.map(chip).join('')}</div>` : ''}${session.exchanges.length ? '<h3>The conversation</h3>' + session.exchanges.map(exchange => `<div class="exchange"><span>${exchange.role === 'user' ? 'You' : 'en-bot'}</span><p>${escape(exchange.text)}</p></div>`).join('') : ''}${session.reviews?.length ? `<h3>Practice notes</h3>${session.reviews.map(review => `<p class="preserve-lines">${escape(entryById(review.entryId)?.term || review.entryId)} · ${escape(review.result)}${review.note ? ' — ' + escape(review.note) : ''}</p>`).join('')}` : ''}</div></details>`;
+  }).join('') || noResults('sessions');
+  const targetId = location.hash.split('/').slice(1).join('/');
+  if (targetId) {
+    const detail = document.getElementById(`session-${targetId}`);
+    if (detail) { detail.open = true; detail.scrollIntoView({ block: 'start' }); }
+  }
+}
+
+function vocabulary() {
+  const kinds = [...new Set(entries.map(entry => entry.kind))].sort();
+  return heading('Words, with a little context.', 'Everything you have collected, and the ideas connected to it.', '<a href="#practice" class="button primary">Practice with flashcards</a>')
+    + (entries.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="vocab-search" type="search" aria-label="Search vocabulary" placeholder="Search words, definitions, tags…" value="${escape(filters.vocabulary.query)}"></label><label class="filter-label">Type <select id="kind-filter"><option value="">All types</option>${kinds.map(kind => `<option value="${escape(kind)}" ${kind === filters.vocabulary.kind ? 'selected' : ''}>${escape(kind.replaceAll('-', ' '))}</option>`).join('')}</select></label></div><div id="vocabulary-results" aria-live="polite"></div>` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>Make room for a new word.</h3><p>Words, phrases, grammar, and useful discoveries from your AI sessions will collect here, with examples and connections.</p><a class="button quiet" href="#notebook">Back to your notebook</a></div>`);
+}
+
+function renderVocabulary() {
+  if (!$('#vocabulary-results')) return;
+  const { query, kind } = filters.vocabulary;
+  const matching = entries.filter(entry => (!kind || entry.kind === kind) && JSON.stringify([entry.term, entry.definition, entry.tags, entry.notes, entry.examples, entry.partOfSpeech]).toLowerCase().includes(query.toLowerCase())).toSorted((a, b) => a.term.localeCompare(b.term));
+  $('#vocabulary-results').innerHTML = `<p class="muted">${matching.length} of ${entries.length} learning points</p><div class="vocab-list">${matching.map(entry => `<button class="vocab-row" data-entry="${escape(entry.id)}"><span><strong>${escape(entry.term)}</strong><small>${escape(entry.kind.replaceAll('-', ' '))}${entry.partOfSpeech ? ' · ' + escape(entry.partOfSpeech) : ''}</small></span><p>${escape(entry.definition)}</p><span class="origin">${entry.origin === 'user' ? 'From you' : 'An extra discovery'}</span></button>`).join('') || noResults('learning points')}</div>`;
+}
+
+function openEntry(id) {
+  const entry = entryById(id);
+  if (!entry) return;
+  const history = sessions.filter(session => session.entryIds.includes(entry.id));
+  $('#entry-content').innerHTML = `<h2 id="entry-title">${escape(entry.term)}</h2><p class="entry-meta">${escape([entry.pronunciation, entry.partOfSpeech, entry.kind.replaceAll('-', ' '), entry.origin === 'user' ? 'From you' : 'An extra discovery'].filter(Boolean).join(' · '))}</p><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples.length ? `<section class="entry-section"><h3>In a sentence</h3><ul>${entry.examples.map(example => `<li class="preserve-lines">${escape(example)}</li>`).join('')}</ul></section>` : ''}${entry.notes.length ? `<section class="entry-section"><h3>A closer look</h3><ul>${entry.notes.map(note => `<li class="preserve-lines">${escape(note)}</li>`).join('')}</ul></section>` : ''}${entry.relatedIds.length ? `<section class="entry-section"><h3>Make a connection</h3><div class="chips">${entry.relatedIds.map(chip).join('')}</div></section>` : ''}${entry.tags.length ? `<p class="entry-meta">${entry.tags.map(tag => '#' + escape(tag)).join(' · ')}</p>` : ''}<div class="entry-history">Collected ${escape(timestampDay(entry.createdAt))} · Updated ${escape(timestampDay(entry.updatedAt))}<br>${history.map(session => `<a href="#notebook/${escape(session.id)}" data-session-link>${escape(session.title)} · ${escape(dayLabel(session.date))}</a>`).join('')}</div>`;
+  if (!$('#entry-dialog').open) $('#entry-dialog').showModal();
+}
+
+function startPractice() {
+  deck = [...(practiceMode === 'all' ? entries : dueEntries())];
+  // Fisher–Yates keeps every card once in a round without a biased random sort.
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  deckIndex = 0; revealed = false; practiceStarted = true;
+}
+
+function practice() {
+  if (!practiceStarted) startPractice();
+  const entry = deck[deckIndex];
+  const actions = `<div class="practice-actions"><button class="button quiet" data-action="export" ${progress.events.length ? '' : 'disabled'}>Export review history (${progress.events.length})</button><a class="button quiet" href="#notebook">Read your notes</a></div><p class="review-note">Ratings stay in this browser. Export your review history and give the file to an AI session in this repository to save it permanently. Review intervals are simple reminders: Again now, Hard in 1 day, Good in 3 days, Easy in 7 days.</p>`;
+  return heading('Give those words another moment.', 'A small pause to remember. A little context to make it stick.')
+    + `<div class="practice-shell"><div class="practice-top"><span>${entry ? `Card ${deckIndex + 1} of ${deck.length}` : `${dueEntries().length} ready to revisit`}</span><label class="filter-label">Practice <select id="practice-mode"><option value="due" ${practiceMode === 'due' ? 'selected' : ''}>Due & new cards</option><option value="all" ${practiceMode === 'all' ? 'selected' : ''}>All cards</option></select></label></div>${entry ? `<section class="flashcard" aria-live="polite"><span class="muted">${escape(entry.kind.replaceAll('-', ' '))}</span><h2 class="term">${escape(entry.term)}</h2>${entry.pronunciation ? `<p class="pronunciation">${escape(entry.pronunciation)}</p>` : ''}${revealed ? `<div class="answer"><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples[0] ? `<blockquote>${escape(entry.examples[0])}</blockquote>` : ''}<button class="button quiet" data-entry="${escape(entry.id)}">Read the full note</button></div>` : '<p class="muted">What does it mean? Try using it in a sentence.</p><button class="button primary" data-action="reveal" style="margin-top:24px">Reveal the note</button>'}</section>${revealed ? '<div class="ratings" aria-label="How well did you remember?"><button data-rating="again">Again<small>Revisit now</small></button><button data-rating="hard">Hard<small>1 day</small></button><button data-rating="good">Good<small>3 days</small></button><button data-rating="easy">Easy<small>7 days</small></button></div>' : ''}` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>${!entries.length ? 'Your cards will grow with you.' : deck.length ? 'A little more familiar.' : 'All caught up for now.'}</h3><p>${!entries.length ? 'Save your first learning point in an AI session. Your words and phrases will become cards here automatically.' : deck.length ? `You revisited ${deck.length} learning ${deck.length === 1 ? 'point' : 'points'} in this round. Your ratings are recorded in this browser.` : 'Come back when your next cards are due, or practice all your words again.'}</p>${entries.length ? '<button class="button quiet" data-action="restart">Start another round</button>' : '<a class="button quiet" href="#notebook">Back to your notebook</a>'}</div>`}${actions}</div>`;
+}
+
+function mergeStoredProgress() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) return;
+  const other = JSON.parse(saved);
+  if (!validateProgress(other)) throw new Error('Invalid stored review history');
+  const merged = new Map(other.events.map(event => [event.id, event]));
+  for (const event of progress.events) merged.set(event.id, event);
+  progress.events = [...merged.values()];
+}
+
+async function rate(result) {
+  const entry = deck[deckIndex];
+  if (ratingBusy || !entry || !revealed || !Object.hasOwn(intervals, result)) return;
+  ratingBusy = true;
+  document.querySelectorAll('[data-rating]').forEach(button => { button.disabled = true; });
+  progress.events.push({ id: crypto.randomUUID(), entryId: entry.id, result, reviewedAt: new Date().toISOString() });
+  if (storageAvailable) {
+    try {
+      const persist = () => { mergeStoredProgress(); localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); };
+      if (navigator.locks) await navigator.locks.request('en-bot-review-write', persist);
+      else persist();
+    }
+    catch { storageAvailable = false; notify('Your review is recorded in this tab, but browser storage is unavailable. Export your history before closing the page.'); }
+  }
+  deckIndex++; revealed = false; ratingBusy = false; updateCounters(); render();
+  const next = document.querySelector('[data-action="reveal"]') || document.querySelector('[data-action="restart"]');
+  next?.focus();
+}
+
+function exportReviews() {
+  const blob = new Blob([JSON.stringify(makeExport(progress.events), null, 2) + '\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a'); link.href = url; link.download = `en-bot-reviews-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.addEventListener('click', event => {
+  const entry = event.target.closest('[data-entry]');
+  if (entry) { openEntry(entry.dataset.entry); return; }
+  if (event.target.closest('[data-session-link]')) { $('#entry-dialog').close(); filters.notebook = { query: '', date: '' }; render(); return; }
+  const rating = event.target.closest('[data-rating]');
+  if (rating) { rate(rating.dataset.rating); return; }
+  const action = event.target.closest('[data-action]')?.dataset.action;
+  if (action === 'retry') refresh(true);
+  if (action === 'reveal') { revealed = true; render(); $('.ratings button')?.focus(); }
+  if (action === 'restart') { startPractice(); render(); }
+  if (action === 'export') exportReviews();
+  if (action === 'clear') { filters[currentView()] = currentView() === 'notebook' ? { query: '', date: '' } : { query: '', kind: '' }; render(); }
+});
+document.addEventListener('input', event => {
+  if (event.target.id === 'session-search') { filters.notebook.query = event.target.value; renderSessions(); }
+  if (event.target.id === 'vocab-search') { filters.vocabulary.query = event.target.value; renderVocabulary(); }
+});
+document.addEventListener('change', event => {
+  if (event.target.id === 'session-date') { filters.notebook.date = event.target.value; renderSessions(); }
+  if (event.target.id === 'kind-filter') { filters.vocabulary.kind = event.target.value; renderVocabulary(); }
+  if (event.target.id === 'practice-mode') { practiceMode = event.target.value; startPractice(); render(); }
+});
+$('#close-entry').addEventListener('click', () => $('#entry-dialog').close());
+$('#entry-dialog').addEventListener('click', event => { if (event.target === $('#entry-dialog')) { const bounds = event.target.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close(); } });
+$('#refresh').addEventListener('click', () => refresh(true));
+window.addEventListener('hashchange', () => { if ($('#entry-dialog').open) $('#entry-dialog').close(); render(); });
+window.addEventListener('storage', event => {
+  if (event.key !== STORAGE_KEY || !storageAvailable) return;
+  try { mergeStoredProgress(); updateCounters(); }
+  catch { storageAvailable = false; notify('Stored reviews could not be read. Export this tab’s review history before closing it.'); }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+render();
+refresh();
