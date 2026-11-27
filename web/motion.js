@@ -152,7 +152,7 @@ export function initMotion() {
   }, { passive: true });
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element) || !event.isTrusted || event.button !== 0 || !canAnimate()) return;
-    if (event.target.closest('input, textarea, select, option, label, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
+    if (event.target.closest('[data-control-kind], .control-popover, input, textarea, select, option, label, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
     if (event.target.closest(':disabled, [aria-disabled="true"], a[disabled], [inert]') || window.getSelection()?.toString()) return;
     const control = event.target.closest('button, a[href], summary');
     if (event.detail === 0 && !control) return;

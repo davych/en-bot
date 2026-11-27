@@ -6,9 +6,9 @@
     --motion-pearl: #c2c7cf;
     --motion-graphite: #69717c;
     --motion-ink: var(--motion-silver);
-    --motion-light: #2a2f36;
-    --motion-glint: #7d8794;
-    --motion-paper: #171a1f;
+    --motion-light: #414e61;
+    --motion-glint: #a6b5c9;
+    --motion-paper: #2b333f;
   }
 
   .topbar .icon-button { width: 40px; height: 40px; }
@@ -61,7 +61,7 @@
   }
   html[data-motion='on'] .flashcard.is-pointed {
     border-color: var(--motion-glint);
-    box-shadow: 0 18px 42px -22px #000000cc;
+    box-shadow: 0 18px 42px -22px #0b101a99;
   }
   html[data-motion='on'] .flashcard .answer { animation: answer-ink 540ms var(--motion-ease); }
   html[data-motion='on'] .ratings button { position: relative; overflow: hidden; }

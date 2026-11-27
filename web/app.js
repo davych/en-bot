@@ -1,6 +1,7 @@
 import { STORAGE_KEY, intervals, validateProgress, latestReviews, isDue, makeExport } from './review.js';
 import { initMotion, animateIn, celebrateReview } from './motion.js';
 import { playPageEntrance, cancelPageEntrance } from './entrance.js';
+import { selectControl, dateControl, initControls, closeControls } from './controls.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -74,6 +75,7 @@ async function refresh(manual = false) {
     if (loaded) notify('Could not check for updates. Your loaded notes are still available. Use Refresh to try again.');
     else {
       cancelPageEntrance();
+      closeControls();
       $('#view').innerHTML = `<section class="load-error"><h1>Your notebook could not load.</h1><p>Check your connection and try again. If you are running locally, start the preview with <code>npm run dev</code>.</p><button class="button primary" data-action="retry">Try again</button></section>`;
       playPageEntrance();
     }
@@ -93,6 +95,7 @@ function render(motion = '') {
   const firstPage = !renderedView;
   const entering = view !== renderedView;
   cancelPageEntrance();
+  closeControls();
   if (entering && !firstPage) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   $('#view').innerHTML = `<div class="view-content">${view === 'notebook' ? notebook() : view === 'vocabulary' ? vocabulary() : practice()}</div>`;
   if (view === 'notebook') renderSessions({ followLink: true });
@@ -105,7 +108,7 @@ function render(motion = '') {
 function notebook() {
   return `<section class="notebook-page" aria-labelledby="notebook-title">
     <div class="notebook-heading"><h1 id="notebook-title">My notebook</h1><a href="#practice" class="button secondary">Practice flashcards</a></div>
-    ${sessions.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning sessions" placeholder="Search your notes…" value="${escape(filters.notebook.query)}"></label><label class="filter-label">Date <input id="session-date" type="date" aria-label="Filter sessions by date" value="${escape(filters.notebook.date)}"></label></div><p id="session-status" class="sr-only" role="status"></p><div id="session-results"></div>` : `<div class="empty-notebook"><h3>No notes yet.</h3><p>Bring a word or phrase to an AI conversation in this repository. Your saved lesson will appear here.</p></div>`}
+    ${sessions.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning sessions" placeholder="Search your notes…" value="${escape(filters.notebook.query)}"></label>${dateControl({ id: 'session-date', label: 'Date', value: filters.notebook.date })}</div><p id="session-status" class="sr-only" role="status"></p><div id="session-results"></div>` : `<div class="empty-notebook"><h3>No notes yet.</h3><p>Bring a word or phrase to an AI conversation in this repository. Your saved lesson will appear here.</p></div>`}
   </section>`;
 }
 
@@ -127,6 +130,7 @@ function populateSession(detail) {
 function renderSessions({ followLink = false } = {}) {
   if (!$('#session-results')) return;
   cancelPageEntrance();
+  closeControls();
   const { query, date } = filters.notebook;
   const search = query.trim().toLowerCase();
   const matching = sessions.filter(session => (!date || session.date === date) && (!search || JSON.stringify([session.title, session.summary, session.exchanges, session.entryIds.map(id => entryById(id)?.term || '')]).toLowerCase().includes(search)));
@@ -162,18 +166,20 @@ function renderSessions({ followLink = false } = {}) {
 function vocabulary() {
   const kinds = [...new Set(entries.map(entry => entry.kind))].sort();
   return heading('Words, with a little context.', 'Everything you have collected, and the ideas connected to it.', '<a href="#practice" class="button primary">Practice with flashcards</a>')
-    + (entries.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="vocab-search" type="search" aria-label="Search vocabulary" placeholder="Search words, definitions, tags…" value="${escape(filters.vocabulary.query)}"></label><label class="filter-label">Type <select id="kind-filter"><option value="">All types</option>${kinds.map(kind => `<option value="${escape(kind)}" ${kind === filters.vocabulary.kind ? 'selected' : ''}>${escape(kind.replaceAll('-', ' '))}</option>`).join('')}</select></label></div><div id="vocabulary-results" aria-live="polite"></div>` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>Make room for a new word.</h3><p>Words, phrases, grammar, and useful discoveries from your AI sessions will collect here, with examples and connections.</p><a class="button quiet" href="#notebook">Back to your notebook</a></div>`);
+    + (entries.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="vocab-search" type="search" aria-label="Search vocabulary" placeholder="Search words, definitions, tags…" value="${escape(filters.vocabulary.query)}"></label>${selectControl({ id: 'kind-filter', label: 'Type', value: filters.vocabulary.kind, options: [{ value: '', label: 'All types' }, ...kinds.map(kind => ({ value: kind, label: kind.replaceAll('-', ' ') }))] })}</div><div id="vocabulary-results" aria-live="polite"></div>` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>Make room for a new word.</h3><p>Words, phrases, grammar, and useful discoveries from your AI sessions will collect here, with examples and connections.</p><a class="button quiet" href="#notebook">Back to your notebook</a></div>`);
 }
 
 function renderVocabulary() {
   if (!$('#vocabulary-results')) return;
   cancelPageEntrance();
+  closeControls();
   const { query, kind } = filters.vocabulary;
   const matching = entries.filter(entry => (!kind || entry.kind === kind) && JSON.stringify([entry.term, entry.definition, entry.tags, entry.notes, entry.examples, entry.partOfSpeech]).toLowerCase().includes(query.toLowerCase())).toSorted((a, b) => a.term.localeCompare(b.term));
   $('#vocabulary-results').innerHTML = `<p class="muted">${matching.length} of ${entries.length} learning points</p><div class="vocab-list">${matching.map(entry => `<button class="vocab-row" data-entry="${escape(entry.id)}"><span><strong>${escape(entry.term)}</strong><small>${escape(entry.kind.replaceAll('-', ' '))}${entry.partOfSpeech ? ' · ' + escape(entry.partOfSpeech) : ''}</small></span><p>${escape(entry.definition)}</p><span class="origin">${entry.origin === 'user' ? 'From you' : 'An extra discovery'}</span></button>`).join('') || noResults('learning points')}</div>`;
 }
 
 function openEntry(id) {
+  closeControls();
   const entry = entryById(id);
   if (!entry) return;
   const history = sessions.filter(session => session.entryIds.includes(entry.id));
@@ -193,7 +199,7 @@ function practice() {
   const entry = deck[deckIndex];
   const actions = `<div class="practice-actions"><button class="button quiet" data-action="export" ${progress.events.length ? '' : 'disabled'}>Export review history (${progress.events.length})</button><a class="button quiet" href="#notebook">Read your notes</a></div><p class="review-note">Ratings stay in this browser. Export your review history and give the file to an AI session in this repository to save it permanently. Review intervals are simple reminders: Again now, Hard in 1 day, Good in 3 days, Easy in 7 days.</p>`;
   return heading('Give those words another moment.', 'A small pause to remember. A little context to make it stick.')
-    + `<div class="practice-shell"><div class="practice-top"><span>${entry ? `Card ${deckIndex + 1} of ${deck.length}` : `${dueEntries().length} ready to revisit`}</span><label class="filter-label">Practice <select id="practice-mode"><option value="due" ${practiceMode === 'due' ? 'selected' : ''}>Due & new cards</option><option value="all" ${practiceMode === 'all' ? 'selected' : ''}>All cards</option></select></label></div>${entry ? `<section class="flashcard" aria-live="polite"><span class="muted">${escape(entry.kind.replaceAll('-', ' '))}</span><h2 class="term">${escape(entry.term)}</h2>${entry.pronunciation ? `<p class="pronunciation">${escape(entry.pronunciation)}</p>` : ''}${revealed ? `<div class="answer"><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples[0] ? `<blockquote>${escape(entry.examples[0])}</blockquote>` : ''}<button class="button quiet" data-entry="${escape(entry.id)}">Read the full note</button></div>` : '<p class="muted">What does it mean? Try using it in a sentence.</p><button class="button primary" data-action="reveal" style="margin-top:24px">Reveal the note</button>'}</section>${revealed ? '<div class="ratings" aria-label="How well did you remember?"><button data-rating="again">Again<small>Revisit now</small></button><button data-rating="hard">Hard<small>1 day</small></button><button data-rating="good">Good<small>3 days</small></button><button data-rating="easy">Easy<small>7 days</small></button></div>' : ''}` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>${!entries.length ? 'Your cards will grow with you.' : deck.length ? 'A little more familiar.' : 'All caught up for now.'}</h3><p>${!entries.length ? 'Save your first learning point in an AI session. Your words and phrases will become cards here automatically.' : deck.length ? `You revisited ${deck.length} learning ${deck.length === 1 ? 'point' : 'points'} in this round. Your ratings are recorded in this browser.` : 'Come back when your next cards are due, or practice all your words again.'}</p>${entries.length ? '<button class="button quiet" data-action="restart">Start another round</button>' : '<a class="button quiet" href="#notebook">Back to your notebook</a>'}</div>`}${actions}</div>`;
+    + `<div class="practice-shell"><div class="practice-top"><span>${entry ? `Card ${deckIndex + 1} of ${deck.length}` : `${dueEntries().length} ready to revisit`}</span>${selectControl({ id: 'practice-mode', label: 'Practice', value: practiceMode, options: [{ value: 'due', label: 'Due & new cards' }, { value: 'all', label: 'All cards' }] })}</div>${entry ? `<section class="flashcard" aria-live="polite"><span class="muted">${escape(entry.kind.replaceAll('-', ' '))}</span><h2 class="term">${escape(entry.term)}</h2>${entry.pronunciation ? `<p class="pronunciation">${escape(entry.pronunciation)}</p>` : ''}${revealed ? `<div class="answer"><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples[0] ? `<blockquote>${escape(entry.examples[0])}</blockquote>` : ''}<button class="button quiet" data-entry="${escape(entry.id)}">Read the full note</button></div>` : '<p class="muted">What does it mean? Try using it in a sentence.</p><button class="button primary" data-action="reveal" style="margin-top:24px">Reveal the note</button>'}</section>${revealed ? '<div class="ratings" aria-label="How well did you remember?"><button data-rating="again">Again<small>Revisit now</small></button><button data-rating="hard">Hard<small>1 day</small></button><button data-rating="good">Good<small>3 days</small></button><button data-rating="easy">Easy<small>7 days</small></button></div>' : ''}` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>${!entries.length ? 'Your cards will grow with you.' : deck.length ? 'A little more familiar.' : 'All caught up for now.'}</h3><p>${!entries.length ? 'Save your first learning point in an AI session. Your words and phrases will become cards here automatically.' : deck.length ? `You revisited ${deck.length} learning ${deck.length === 1 ? 'point' : 'points'} in this round. Your ratings are recorded in this browser.` : 'Come back when your next cards are due, or practice all your words again.'}</p>${entries.length ? '<button class="button quiet" data-action="restart">Start another round</button>' : '<a class="button quiet" href="#notebook">Back to your notebook</a>'}</div>`}${actions}</div>`;
 }
 
 function mergeStoredProgress() {
@@ -265,10 +271,14 @@ document.addEventListener('input', event => {
   if (event.target.id === 'session-search') { filters.notebook.query = event.target.value; visibleSessionCount = SESSION_BATCH_SIZE; renderSessions(); }
   if (event.target.id === 'vocab-search') { filters.vocabulary.query = event.target.value; renderVocabulary(); }
 });
-document.addEventListener('change', event => {
-  if (event.target.id === 'session-date') { filters.notebook.date = event.target.value; visibleSessionCount = SESSION_BATCH_SIZE; renderSessions(); }
-  if (event.target.id === 'kind-filter') { filters.vocabulary.kind = event.target.value; renderVocabulary(); }
-  if (event.target.id === 'practice-mode') { practiceMode = event.target.value; startPractice(); render('card'); }
+document.addEventListener('notebook-control-change', event => {
+  const { id, value } = event.detail;
+  if (id === 'session-date') { filters.notebook.date = value; visibleSessionCount = SESSION_BATCH_SIZE; renderSessions(); }
+  if (id === 'kind-filter') { filters.vocabulary.kind = value; renderVocabulary(); }
+  if (id === 'practice-mode') {
+    practiceMode = value; startPractice(); render('card');
+    $('#practice-mode')?.focus({ preventScroll: true });
+  }
 });
 $('#close-entry').addEventListener('click', () => $('#entry-dialog').close());
 $('#entry-dialog').addEventListener('click', event => { if (event.target === $('#entry-dialog')) { const bounds = event.target.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close(); } });
@@ -281,6 +291,7 @@ window.addEventListener('storage', event => {
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+initControls();
 initMotion();
 playPageEntrance({ shell: true });
 render();

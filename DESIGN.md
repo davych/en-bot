@@ -4,24 +4,24 @@ The notebook is a quiet place to reread a conversation and return to a useful wo
 
 ## Visual system
 
-The default theme is glossy black: a near-black canvas, graphite reading surfaces, and narrow silver highlights. Material comes from the difference between a dark surface and a grazing reflection, not broad colored glow. The layout and reading hierarchy remain unchanged.
+The default theme is slate and graphite: a visibly blue-gray canvas, lighter reading surfaces, and narrow silver highlights. Surface levels separate the page, cards, controls, and popovers without relying on near-black fills. Material comes from a grazing reflection on the raised surfaces. The layout and reading hierarchy remain unchanged.
 
 | Token | Value | Purpose |
 | --- | --- | --- |
-| `--paper` | `#090a0c` | Near-black canvas |
-| `--surface` | `#121417` | Navigation and reading surfaces |
-| `--surface-raised` | `#1c1f24` | Elevated graphite surfaces |
-| `--surface-hover` | `#24282f` | Hover and selected surfaces |
-| `--control` | `#0c0e11` | Inset input fields |
-| `--ink` | `#eceef2` | Primary text |
-| `--muted` | `#a1a7b1` | Definitions, labels, and metadata |
-| `--accent` | `#d5d9e1` | Links and action text |
-| `--accent-dark` | `#f6f7f9` | Strong accent text and hover |
-| `--line` | `#30343c` | Quiet dividers |
-| `--edge` | `#515964` | Control boundaries and upper edges |
-| `--focus` | `#c8cfd9` | Keyboard focus |
+| `--paper` | `#20252d` | Slate canvas |
+| `--surface` | `#282e38` | Navigation and reading surfaces |
+| `--surface-raised` | `#333c49` | Elevated graphite surfaces |
+| `--surface-hover` | `#3d4858` | Hover surfaces |
+| `--control` | `#252c36` | Inset input fields |
+| `--ink` | `#edf1f7` | Primary text |
+| `--muted` | `#bdc6d3` | Definitions, labels, and metadata |
+| `--accent` | `#d9e5f5` | Links and action text |
+| `--accent-dark` | `#f7faff` | Strong accent text and hover |
+| `--line` | `#465161` | Quiet dividers |
+| `--edge` | `#708198` | Control boundaries and upper edges |
+| `--focus` | `#d9e5f5` | Keyboard focus |
 
-Cards use a shallow graphite gradient with a narrow upper reflection. Primary buttons have a brighter upper edge and dark lower face; their text stays light in every state. Inputs, native date pickers, dialogs, empty states, rating controls, selection, scrollbars, favicon, and browser chrome all follow the dark theme. Amber is reserved for actual warning notices.
+Cards use a shallow graphite gradient with a narrow upper reflection. Primary buttons have a brighter upper edge and dark lower face; their text stays light in every state. Inputs, custom date and select controls, dialogs, empty states, rating controls, selection, scrollbars, favicon, and browser chrome all follow the slate theme. Amber is reserved for actual warning notices.
 
 Georgia retains the notebook's reading voice in page titles, vocabulary, and flashcards. System sans-serif text keeps controls and longer exchanges clear. The base size is 16px; prose has a maximum measure of 70 characters. Secondary text remains readable on the brightest hover surface rather than fading toward black.
 
@@ -40,6 +40,16 @@ Georgia retains the notebook's reading voice in page titles, vocabulary, and fla
 
 Use visible focus outlines, semantic links and buttons, labeled search/date controls, reduced-motion support, and native disclosure elements for dated sessions. Entry dialogs support Escape and have a named close control. Feedback states distinguish unavailable data, empty notebooks, no search matches, and browser-only review storage.
 
+## Custom selection and calendar controls
+
+Vocabulary type, practice range, and journal date filters use custom controls from `web/controls.js` and `web/controls.css`. Styled button triggers open a single elevated slate popover; the browser's native select menu and date-picker interface are not displayed.
+
+- Select menus show the selected option, support arrow keys, Home/End, typeahead, Enter/Space, and Escape, and close on outside interaction. Keyboard focus returns to the surviving trigger after selection, including when practice mode rebuilds its view.
+- The date popover has an English month header, previous/next month navigation, a day grid, selected and current-day markers, and Today and Clear date actions. Dates are represented as calendar strings; Today follows Asia/Shanghai rather than the computer's local timezone.
+- Calendar arrows move by day or week, Home/End move within the week, Page Up/Down change months, and Enter/Space selects a day. Month transitions clamp the focused day to valid calendar dates.
+- Popovers clamp to the viewport and can open above the trigger when needed. They close before their owning view is replaced, and on outside clicks, Escape, navigation, or scrolling. They do not trap focus or block interaction with the page.
+- Custom controls and popup content are excluded from decorative click bursts. Focus outlines and selected states remain visible without motion.
+
 ## Playful feedback
 
 The motion direction draws from React Bits' Click Spark, Spotlight Card, and Tilted Card. The implementation is original, dependency-free JavaScript and CSS; the site remains a static notebook without a React runtime or external animation service.
@@ -53,7 +63,7 @@ The motion direction draws from React Bits' Click Spark, Spotlight Card, and Til
 
 ## Page drawing entrance
 
-Entering the notebook is a precision drawing sequence measured from the actual interface. Silver seams trace the navigation divider, topbar edge, heading baseline, toolbar, and vocabulary separators; only real card surfaces receive rounded outlines. Thin 0.7px strokes and a small moving pearl highlight suggest reflected light on black lacquer. The broad neon glow and zigzag connecting routes are removed. Content is revealed in sync over roughly 1.5 seconds, then the SVG overlay is removed completely.
+Entering the notebook is a precision drawing sequence measured from the actual interface. Silver seams trace the navigation divider, topbar edge, heading baseline, toolbar, and vocabulary separators; only real card surfaces receive rounded outlines. Thin 0.7px strokes and a small moving pearl highlight suggest reflected light on polished graphite. The broad neon glow and zigzag connecting routes are removed. Content is revealed in sync over roughly 1.5 seconds, then the SVG overlay is removed completely.
 
 - The navigation shell starts drawing immediately at boot. Once learning data arrives, the active view draws its heading, toolbar, and first visible rows. Switching between notebook, vocabulary, and practice replays the content sequence.
 - Switching sections starts at the top; direct lesson links immediately position and prioritize the requested record before measuring its outline, including records beyond the first batch.
