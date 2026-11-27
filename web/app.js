@@ -290,6 +290,19 @@ function exportReviews() {
 }
 
 document.addEventListener('click', event => {
+  const summary = event.target.closest('.session > summary');
+  if (summary && summary.parentElement.open && matchMedia('(max-width: 960px)').matches) {
+    const detail = summary.parentElement;
+    const stickyTop = parseFloat(getComputedStyle(summary).top) || 0;
+    if (detail.getBoundingClientRect().top < stickyTop - 1) {
+      // Keep the collapsed row in sight instead of landing in a distant
+      // part of the list when a long lesson's height disappears.
+      event.preventDefault();
+      detail.open = false; openSessions.delete(detail.dataset.sessionId);
+      const rowTop = window.scrollY + detail.getBoundingClientRect().top;
+      window.scrollTo({ top: Math.max(0, rowTop - stickyTop - 12), behavior: 'instant' });
+    }
+  }
   const navigation = event.target.closest('nav [data-view]');
   if (navigation && matchMedia('(max-width: 960px)').matches && navigation.dataset.view === currentView()) {
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });

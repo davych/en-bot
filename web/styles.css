@@ -211,6 +211,9 @@
     .year-heading { font-size: 1.25rem; margin: 32px 0 16px; }
     .session { margin: 0 calc(-1 * var(--mobile-gutter)) 24px; border-inline: 0; border-radius: 0; scroll-margin-block: 20px calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 24px); }
     .session summary { padding: 20px var(--mobile-gutter); grid-template-columns: 40px minmax(0,1fr) 18px; gap: 12px; }
+    .session[open] { overflow: visible; }
+    .session[open] > summary { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 4; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .session[open] > .session-body { border-top: 0; }
     .date-stamp strong { font-size: 1.75rem; }
     .date-stamp span { font-size: .8125rem; }
     .session-title { font-size: 1.3125rem; line-height: 1.4; }
