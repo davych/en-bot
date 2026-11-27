@@ -38,12 +38,12 @@ Use visible focus outlines, semantic links and buttons, labeled search/date cont
 
 The motion direction draws from React Bits' Click Spark, Spotlight Card, and Tilted Card. The implementation is original, dependency-free JavaScript and CSS; the site remains a static notebook without a React runtime or external animation service.
 
-- Enabled controls produce short, bounded click sparks. Keyboard activation uses the control's center; the effect never captures pointer events or delays the action.
-- Fine-pointer hover adds a local lavender spotlight to journal summaries, vocabulary rows, and flashcards. Only the practice flashcard tilts, with a small angle so reading remains comfortable. Touch interaction does not simulate hover.
-- Revealing an answer gives the flashcard a brief paper-turn transition. New cards, expanded lesson bodies, and entry dialogs use short, interruptible transitions. The previous full-page entrance on every render is removed.
-- Good and Easy review ratings receive a small celebratory burst after the actual review action. Effects do not alter saved ratings, review intervals, or learning history.
-- The topbar's Effects toggle remembers the visual preference separately from review data. System reduced-motion preference overrides playful motion, and static focus, active, loading, and disclosure states remain usable. Decorative work stops when the page is hidden.
-- CSS lives in `web/motion.css`; the effect controller lives in `web/motion.js`. Particles are temporary, concurrent effects are bounded, and there is no permanent animation loop.
+- Effects are on by default without a visible switch. Legacy motion preferences no longer disable them; review storage is unchanged. System reduced-motion preference still provides an automatic static fallback, and focus, active, loading, and disclosure states remain usable.
+- Clicking controls or non-editable page space produces a large multicolor burst with two expanding shockwave rings and a brief center flash. Keyboard activation uses the control's center. Text selection and form controls are excluded; effects never capture pointer events or delay actions.
+- Purple, pink, cyan, and gold are used for transient particles. Reading text and the notebook's core palette retain their established colors. Fine-pointer hover adds a broad spotlight to journal summaries and vocabulary rows, and a glossy multicolor surface to the practice flashcard. Flashcard tilt reaches nine degrees; touch interaction does not simulate hover.
+- Revealing an answer turns the flashcard dramatically into view. New cards deal into position; expanded lesson bodies and entry dialogs use shorter, interruptible transitions. Buttons rise on hover and compress on press; primary buttons catch a passing sheen. There is no repeated full-page entrance.
+- Good and Easy review ratings trigger 52- and 72-piece confetti bursts after the actual review action. Effects do not alter saved ratings, review intervals, or learning history.
+- CSS lives in `web/motion.css`; the effect controller lives in `web/motion.js`. Decorative work stops when the page is hidden. Particles are temporary, with at most three concurrent burst groups and 160 transient effect elements; there is no permanent animation loop.
 
 ## Delivery
 

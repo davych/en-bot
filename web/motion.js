@@ -1,14 +1,14 @@
 // Original, dependency-free interactions inspired by React Bits' Click Spark,
 // Spotlight Card, and Tilted Card. Effects never change learning state.
-const STORAGE_KEY = 'en-bot-motion';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const surfaces = '.session > summary, .vocab-row, .flashcard';
+const palette = ['--motion-ink', '--motion-pink', '--motion-cyan', '--motion-gold'];
 const animations = new Set(), bursts = new Set();
 const elementAnimations = new WeakMap();
-let initialized = false, preferred = true, pointed = null, pendingPoint = null, frame = 0;
+let initialized = false, pointed = null, pendingPoint = null, frame = 0, particleCount = 0;
 
-const enabled = () => preferred && !reducedMotion.matches;
+const enabled = () => !reducedMotion.matches;
 const canAnimate = () => initialized && enabled() && !document.hidden && typeof Element.prototype.animate === 'function';
 
 function resetPointer() {
@@ -26,15 +26,8 @@ function clearEffects() {
   bursts.clear(); resetPointer();
 }
 
-function syncPreference() {
+function syncMotion() {
   document.documentElement.dataset.motion = enabled() ? 'on' : 'off';
-  const button = document.querySelector('#motion-toggle');
-  if (button) {
-    button.setAttribute('aria-pressed', String(enabled()));
-    button.disabled = reducedMotion.matches;
-    const label = reducedMotion.matches ? 'Playful effects off: system Reduce Motion is enabled' : `Turn ${enabled() ? 'off' : 'on'} playful effects`;
-    button.setAttribute('aria-label', label); button.title = label;
-  }
   if (!enabled()) clearEffects();
 }
 
@@ -51,43 +44,75 @@ function play(element, keyframes, options, onEnd) {
   return animation;
 }
 
-function spark(x, y, count = 8, radius = 32) {
+function nova(x, y, { count = 28, radius = 184, celebration = false, launchWidth = 0 } = {}) {
   if (!canAnimate()) return;
-  // Three short bursts at most, including repeated clicks or rapid reviews.
-  if (bursts.size >= 3) [...bursts][0].remove();
+  const pieces = count + 3;
+  // A nova includes shards, two shockwaves, and one center flash. Even rapid
+  // clicks/reviews never leave more than three groups or 160 transient spans.
+  while (bursts.size >= 3 || particleCount + pieces > 160) [...bursts][0].remove();
   const layer = document.createElement('div');
   layer.className = 'spark-layer'; layer.setAttribute('aria-hidden', 'true');
   (document.querySelector('dialog[open]') || document.body).append(layer);
   const box = layer.getBoundingClientRect();
-  const scaleX = box.width / (layer.clientWidth || box.width || 1);
-  const scaleY = box.height / (layer.clientHeight || box.height || 1);
-  const localX = (x - box.left) / (scaleX || 1), localY = (y - box.top) / (scaleY || 1);
+  const scaleX = box.width / (layer.clientWidth || box.width || 1) || 1;
+  const scaleY = box.height / (layer.clientHeight || box.height || 1) || 1;
+  const localX = (x - box.left) / scaleX, localY = (y - box.top) / scaleY;
+  radius = Math.min(radius, Math.max(88, Math.min(innerWidth, innerHeight) * .48));
   const running = [];
-  let remaining = count, removed = false;
+  let remaining = pieces, removed = false;
   const burst = { remove() {
     if (removed) return;
-    removed = true; bursts.delete(burst);
+    removed = true; bursts.delete(burst); particleCount -= pieces;
     for (const animation of running) animation.cancel();
     layer.remove();
   } };
-  bursts.add(burst);
-  for (let index = 0; index < count; index++) {
+  bursts.add(burst); particleCount += pieces;
+  const add = (className, left, top, width, height, color, keyframes, duration, delay = 0) => {
     const particle = document.createElement('span');
-    particle.className = 'click-spark';
-    const angle = (index / count) * Math.PI * 2 - Math.PI / 2;
-    const distance = radius * (index % 2 ? .7 : 1);
-    const dx = Math.cos(angle) * distance, dy = Math.sin(angle) * distance;
-    particle.style.cssText = `left:${localX}px;top:${localY}px;width:${index % 3 ? 3 : 4}px;height:${index % 3 ? 8 : 4}px;--spark-color:var(${index % 3 ? '--accent' : '--accent-dark'});`;
+    particle.className = className;
+    particle.style.cssText = `opacity:0;left:${left}px;top:${top}px;width:${width}px;height:${height}px;--spark-color:var(${color});`;
     layer.append(particle);
-    const start = `translate(-50%, -50%) rotate(${angle * 180 / Math.PI + 90}deg)`;
-    const animation = play(particle, [
-      { transform: `${start} scale(.6)`, opacity: 0 },
-      { transform: `${start} translateY(-8px) scale(1)`, opacity: .85, offset: .15 },
-      { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) rotate(${angle * 180 / Math.PI + 90}deg) scale(.15)`, opacity: 0 }
-    ], { duration: 400, easing: 'cubic-bezier(.16,1,.3,1)' }, () => { if (--remaining === 0) burst.remove(); });
+    const animation = play(particle, keyframes, {
+      duration, delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'
+    }, () => { if (--remaining === 0) burst.remove(); });
     if (animation) running.push(animation);
     else if (--remaining === 0) burst.remove();
+    return particle;
+  };
+  for (let index = 0; index < count; index++) {
+    const angle = celebration ? -Math.PI * .95 + (index / count) * Math.PI * .9 : (index / count) * Math.PI * 2 - Math.PI / 2;
+    const distance = radius * (.65 + (index % 5) * .0875);
+    const dx = Math.cos(angle) * distance, dy = Math.sin(angle) * distance;
+    const spin = index * 37;
+    const originX = localX + (celebration ? (index % 2 ? 1 : -1) * launchWidth / scaleX : 0);
+    const originY = localY + (celebration ? 44 : 0);
+    const width = celebration ? (index % 3 ? 7 : 10) : (index % 3 ? 4 : 8);
+    const height = celebration ? (index % 3 ? 15 : 10) : (index % 3 ? 22 : 8);
+    const frames = celebration ? [
+      { transform: `translate(-50%, -50%) rotate(${spin}deg) scale(.4)`, opacity: 0 },
+      { transform: `translate(-50%, -50%) translate(${dx * .55}px, ${dy - 28}px) rotate(${spin + 180}deg) scale(1.1)`, opacity: 1, offset: .4 },
+      { transform: `translate(-50%, -50%) translate(${dx * 1.35}px, ${dy + radius * .9}px) rotate(${spin + 480}deg) scale(.5)`, opacity: 0 }
+    ] : [
+      { transform: `translate(-50%, -50%) rotate(${angle * 180 / Math.PI + 90}deg) scale(.2)`, opacity: 0 },
+      { transform: `translate(-50%, -50%) translate(${dx * .25}px, ${dy * .25}px) rotate(${angle * 180 / Math.PI + 90}deg) scale(1.25)`, opacity: 1, offset: .12 },
+      { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) rotate(${angle * 180 / Math.PI + 140}deg) scale(.1)`, opacity: 0 }
+    ];
+    const shard = add('click-spark', originX, originY, width, height, palette[index % palette.length], frames, celebration ? 900 : 760, celebration ? index % 5 * 10 : 0);
+    shard.style.borderRadius = celebration ? '2px' : (index % 3 ? '999px' : '2px');
   }
+  for (let index = 0; index < 2; index++) {
+    const diameter = radius * (index ? 1.65 : 2);
+    add('click-ring', localX, localY, diameter, diameter, palette[index ? 2 : 1], [
+      { transform: 'translate(-50%, -50%) scale(.08)', opacity: 0 },
+      { transform: 'translate(-50%, -50%) scale(.3)', opacity: .95, offset: .16 },
+      { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 }
+    ], 760, index * 65);
+  }
+  add('click-flash', localX, localY, 104, 104, '--motion-pink', [
+    { transform: 'translate(-50%, -50%) scale(.2)', opacity: 0 },
+    { transform: 'translate(-50%, -50%) scale(1.1)', opacity: .85, offset: .2 },
+    { transform: 'translate(-50%, -50%) scale(2.2)', opacity: 0 }
+  ], 480);
 }
 
 function movePointer(event) {
@@ -111,8 +136,8 @@ function movePointer(event) {
     pointed.style.setProperty('--spot-x', `${x}px`);
     pointed.style.setProperty('--spot-y', `${y}px`);
     if (pointed.matches('.flashcard')) {
-      pointed.style.setProperty('--tilt-x', `${(0.5 - y / box.height) * 6}deg`);
-      pointed.style.setProperty('--tilt-y', `${(x / box.width - 0.5) * 6}deg`);
+      pointed.style.setProperty('--tilt-x', `${(0.5 - y / box.height) * 18}deg`);
+      pointed.style.setProperty('--tilt-y', `${(x / box.width - 0.5) * 18}deg`);
     }
     pointed.classList.add('is-pointed');
   });
@@ -120,57 +145,54 @@ function movePointer(event) {
 
 export function initMotion() {
   if (initialized) return;
-  initialized = true;
-  try { preferred = localStorage.getItem(STORAGE_KEY) !== 'disabled'; } catch { /* This tab's switch still works. */ }
-  syncPreference();
+  initialized = true; syncMotion();
   document.addEventListener('pointermove', movePointer, { passive: true });
   document.addEventListener('pointerout', event => {
     if (pointed && !(event.relatedTarget instanceof Node && pointed.contains(event.relatedTarget))) resetPointer();
   }, { passive: true });
   document.addEventListener('click', event => {
-    if (!(event.target instanceof Element) || !event.isTrusted) return;
+    if (!(event.target instanceof Element) || !event.isTrusted || event.button !== 0 || !canAnimate()) return;
+    if (event.target.closest('input, textarea, select, option, label, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
+    if (event.target.closest(':disabled, [aria-disabled="true"], a[disabled], [inert]') || window.getSelection()?.toString()) return;
     const control = event.target.closest('button, a[href], summary');
-    if (!control || control.matches(':disabled, [aria-disabled="true"]') || event.button > 0) return;
-    if (control.id === 'motion-toggle') {
-      if (reducedMotion.matches) return;
-      preferred = !preferred;
-      try { localStorage.setItem(STORAGE_KEY, preferred ? 'enabled' : 'disabled'); } catch { /* Keep the in-tab choice. */ }
-      syncPreference(); return;
-    }
-    if (!canAnimate() || window.getSelection()?.toString()) return;
-    const box = control.getBoundingClientRect();
-    spark(event.detail === 0 ? box.left + box.width / 2 : event.clientX, event.detail === 0 ? box.top + box.height / 2 : event.clientY);
+    if (event.detail === 0 && !control) return;
+    const box = control?.getBoundingClientRect();
+    nova(event.detail === 0 ? box.left + box.width / 2 : event.clientX, event.detail === 0 ? box.top + box.height / 2 : event.clientY);
   }, true);
-  reducedMotion.addEventListener('change', syncPreference);
+  reducedMotion.addEventListener('change', syncMotion);
   finePointer.addEventListener('change', resetPointer);
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearEffects(); });
   window.addEventListener('blur', clearEffects);
   document.addEventListener('scroll', resetPointer, { passive: true, capture: true });
-  window.addEventListener('storage', event => {
-    if (event.key !== STORAGE_KEY && event.key !== null) return;
-    preferred = event.key === null || event.newValue !== 'disabled'; syncPreference();
-  });
 }
 
 export function animateIn(element, preset = 'reveal') {
   if (!canAnimate() || !element?.isConnected) return null;
   elementAnimations.get(element)?.cancel();
+  const flashcardReveal = preset === 'reveal' && element.matches('.flashcard');
   const presets = {
-    reveal: [
-      { opacity: .55, clipPath: 'inset(0 0 65% 0)', transform: 'perspective(900px) rotateX(-7deg) translateY(8px)', transformOrigin: 'center top' },
-      { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: 'none', transformOrigin: 'center top' }
+    reveal: flashcardReveal ? [
+      { opacity: .6, transform: 'perspective(1100px) rotateY(-75deg) rotateZ(-4deg) translateY(16px) scale(.92)' },
+      { opacity: 1, transform: 'perspective(1100px) rotateY(5deg) rotateZ(1deg) translateY(0) scale(1.01)', offset: .76 },
+      { opacity: 1, transform: 'perspective(1100px) rotateY(0deg) rotateZ(0deg) translateY(0) scale(1)' }
+    ] : [
+      { opacity: .4, clipPath: 'inset(0 0 50% 0)', transform: 'perspective(900px) rotateX(-12deg) translateY(14px)', transformOrigin: 'center top' },
+      { opacity: 1, clipPath: 'inset(0)', transform: 'none', transformOrigin: 'center top' }
     ],
     card: [
-      { opacity: .65, transform: 'perspective(1100px) translateX(14px) rotateY(-5deg) rotateZ(-1deg)' },
-      { opacity: 1, transform: 'perspective(1100px) translateX(0) rotateY(0deg) rotateZ(0deg)' }
+      { opacity: .55, transform: 'perspective(1100px) translate(52px, 12px) rotateY(-16deg) rotateZ(-8deg) scale(.9)' },
+      { opacity: 1, transform: 'perspective(1100px) translate(0) rotateY(2deg) rotateZ(1deg) scale(1.02)', offset: .76 },
+      { opacity: 1, transform: 'perspective(1100px) translate(0) rotateY(0deg) rotateZ(0deg) scale(1)' }
     ],
     dialog: [
-      { opacity: .7, transform: 'translateY(10px) scale(.97)' },
-      { opacity: 1, transform: 'translateY(0) scale(1)' }
+      { opacity: .5, transform: 'translateY(28px) rotate(-3deg) scale(.84)' },
+      { opacity: 1, transform: 'translateY(-2px) rotate(.6deg) scale(1.02)', offset: .76 },
+      { opacity: 1, transform: 'translateY(0) rotate(0deg) scale(1)' }
     ]
   };
+  const duration = flashcardReveal ? 620 : preset === 'card' ? 480 : 420;
   const animation = play(element, presets[preset] || presets.reveal, {
-    duration: preset === 'dialog' ? 260 : 360, easing: 'cubic-bezier(.16,1,.3,1)'
+    duration, easing: 'cubic-bezier(.16,1,.3,1)'
   }, () => { if (elementAnimations.get(element) === animation) elementAnimations.delete(element); });
   if (animation) elementAnimations.set(element, animation);
   return animation;
@@ -181,5 +203,8 @@ export function celebrateReview(result) {
   const card = document.querySelector('.flashcard, .practice-shell .empty-notebook');
   if (!card) return;
   const box = card.getBoundingClientRect();
-  spark(box.left + box.width / 2, box.top + Math.min(64, box.height / 3), result === 'easy' ? 16 : 12, result === 'easy' ? 64 : 48);
+  nova(box.left + box.width / 2, box.top + Math.min(64, box.height / 3), {
+    count: result === 'easy' ? 72 : 52, radius: result === 'easy' ? 230 : 195,
+    celebration: true, launchWidth: Math.min(120, box.width * .28)
+  });
 }
