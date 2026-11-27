@@ -81,6 +81,763 @@
       "createdAt": "2026-11-27T08:24:36.375Z",
       "updatedAt": "2026-11-27T08:24:36.375Z",
       "pronunciation": "/ˈkæʒ.u.ə.li/"
+    },
+    {
+      "id": "as-of-now",
+      "term": "as of now",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "At the present time; describes the current situation, which may change.",
+      "examples": [
+        "As of now, we have no plans to change the schedule."
+      ],
+      "notes": [
+        "Useful for a current status update; it does not promise that the situation will stay the same."
+      ],
+      "tags": [
+        "time",
+        "work"
+      ],
+      "relatedIds": [
+        "onwards",
+        "right-away"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "in-terms-of",
+      "term": "in terms of",
+      "kind": "phrase",
+      "partOfSpeech": "prepositional phrase",
+      "definition": "With regard to a particular aspect or way of considering something.",
+      "examples": [
+        "In terms of cost, this option is better."
+      ],
+      "notes": [
+        "Follow it with a noun or an -ing form: in terms of cost; in terms of saving time."
+      ],
+      "tags": [
+        "work",
+        "discussion"
+      ],
+      "relatedIds": [
+        "in-that-sense"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "right-away",
+      "term": "right away",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "Immediately, without waiting.",
+      "examples": [
+        "I'll send you the file right away."
+      ],
+      "notes": [
+        "Natural in everyday and workplace conversation."
+      ],
+      "tags": [
+        "time",
+        "conversation"
+      ],
+      "relatedIds": [
+        "rush-to",
+        "as-of-now"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "spot",
+      "term": "spot",
+      "kind": "word",
+      "partOfSpeech": "verb; countable noun",
+      "pronunciation": "US /spɑːt/; UK /spɒt/",
+      "definition": "As a verb, to notice or see something; as a noun, a particular place or a small mark.",
+      "examples": [
+        "Can you spot the mistake?",
+        "This is a good spot for a picnic.",
+        "There is a spot of ink on my shirt."
+      ],
+      "notes": [
+        "The verb often suggests noticing something that is not immediately obvious."
+      ],
+      "tags": [
+        "observation",
+        "everyday"
+      ],
+      "relatedIds": [
+        "find-out",
+        "aware-of-that"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "move-that-away",
+      "term": "move that away",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase; imperative",
+      "definition": "Move the indicated object farther from someone or something.",
+      "examples": [
+        "Could you move that away from the edge?"
+      ],
+      "notes": [
+        "That must refer to an identifiable object. Add from to specify what the object should be farther from."
+      ],
+      "tags": [
+        "everyday",
+        "requests"
+      ],
+      "relatedIds": [],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "to-be-honest",
+      "term": "to be honest",
+      "kind": "phrase",
+      "partOfSpeech": "discourse marker",
+      "definition": "Introduces a sincere opinion or admission, especially one that may be awkward or unwelcome.",
+      "examples": [
+        "To be honest, I don't think we're ready."
+      ],
+      "notes": [
+        "Common in conversation; the opinion that follows can sound quite direct."
+      ],
+      "tags": [
+        "conversation",
+        "opinions"
+      ],
+      "relatedIds": [
+        "im-clueless"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "in-theory",
+      "term": "in theory",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "According to an idea, rule, or plan, although the actual result may be different.",
+      "examples": [
+        "In theory, this change should make the app faster."
+      ],
+      "notes": [
+        "Often signals that an idea has not yet been shown to work in real conditions."
+      ],
+      "tags": [
+        "reasoning",
+        "work"
+      ],
+      "relatedIds": [
+        "turn-out"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "im-clueless",
+      "term": "I'm clueless",
+      "kind": "phrase",
+      "partOfSpeech": "clause; informal",
+      "definition": "I have no idea or do not understand the matter.",
+      "examples": [
+        "I'm clueless about how this system works."
+      ],
+      "notes": [
+        "Often used humorously about yourself. Calling another person clueless can sound insulting."
+      ],
+      "tags": [
+        "conversation",
+        "understanding"
+      ],
+      "relatedIds": [
+        "figure-out",
+        "struggle-to",
+        "to-be-honest"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "apparently",
+      "term": "apparently",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "pronunciation": "/əˈpær.ənt.li/",
+      "definition": "According to what you have heard or what the available evidence suggests.",
+      "examples": [
+        "Apparently, the meeting has been cancelled."
+      ],
+      "notes": [
+        "Leaves room for uncertainty; it does not necessarily mean that you directly witnessed or confirmed the information."
+      ],
+      "tags": [
+        "evidence",
+        "conversation"
+      ],
+      "relatedIds": [
+        "find-out",
+        "turn-out",
+        "aware-of-that"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "find-out",
+      "term": "find out",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To discover or learn a fact or piece of information.",
+      "examples": [
+        "I'll find out when the next train leaves."
+      ],
+      "notes": [
+        "Often focuses on obtaining information, whereas figure out often emphasizes understanding or solving something. Their uses can overlap."
+      ],
+      "tags": [
+        "investigation",
+        "understanding"
+      ],
+      "relatedIds": [
+        "figure-out",
+        "turn-out",
+        "spot",
+        "aware-of-that",
+        "apparently",
+        "dig-into-it-a-little"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "send-out",
+      "term": "send out",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To distribute or dispatch messages, invitations, items, or people, often to several recipients or places.",
+      "examples": [
+        "We're sending out invitations this afternoon."
+      ],
+      "notes": [
+        "The supplied form sending out is the -ing form of send out. With an object pronoun, use send it out or send them out."
+      ],
+      "tags": [
+        "communication",
+        "work"
+      ],
+      "relatedIds": [
+        "in-touch-with",
+        "dropped-some-additional-comments"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "in-touch-with",
+      "term": "in touch with",
+      "kind": "phrase",
+      "partOfSpeech": "prepositional phrase",
+      "definition": "In contact or communication with someone.",
+      "examples": [
+        "I'm in touch with the design team about the update."
+      ],
+      "notes": [
+        "Common pattern: be in touch with + person or group."
+      ],
+      "tags": [
+        "communication",
+        "work"
+      ],
+      "relatedIds": [
+        "send-out",
+        "dropped-some-additional-comments"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "turn-out",
+      "term": "turn out",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To develop or end with a particular result, or to prove to be true, sometimes unexpectedly.",
+      "examples": [
+        "The update turned out well.",
+        "It turned out that the settings were wrong.",
+        "The fix turned out to be simple."
+      ],
+      "notes": [
+        "Useful patterns: turn out + adjective or adverb; turn out to be + noun or adjective; it turns out that + clause. Unlike find out and figure out, it describes a result or what proves true."
+      ],
+      "tags": [
+        "results",
+        "understanding"
+      ],
+      "relatedIds": [
+        "find-out",
+        "figure-out",
+        "in-theory",
+        "apparently"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "get-annoyed-with-something",
+      "term": "get annoyed with something",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "To start feeling irritated by something.",
+      "examples": [
+        "I get annoyed with software that keeps interrupting me."
+      ],
+      "notes": [
+        "The line-broken get and annoyed with something were interpreted as one expression. With can introduce the person or thing causing the annoyance."
+      ],
+      "tags": [
+        "feelings",
+        "conversation"
+      ],
+      "relatedIds": [
+        "struggle-to"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "aware-of-that",
+      "term": "aware of that",
+      "kind": "phrase",
+      "partOfSpeech": "adjective phrase",
+      "definition": "Knowing or realizing the fact or situation being referred to.",
+      "examples": [
+        "Thanks for telling me; I wasn't aware of that."
+      ],
+      "notes": [
+        "Common pattern: be aware of + noun or pronoun. That refers to a previously mentioned fact or situation."
+      ],
+      "tags": [
+        "understanding",
+        "conversation"
+      ],
+      "relatedIds": [
+        "find-out",
+        "apparently",
+        "spot"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "dropped-some-additional-comments",
+      "term": "dropped some additional comments",
+      "kind": "phrase",
+      "partOfSpeech": "past-tense verb phrase",
+      "definition": "Added or left some more comments, usually in a document, review, or discussion.",
+      "examples": [
+        "I dropped some additional comments in the document."
+      ],
+      "notes": [
+        "Informal workplace wording. The document, discussion, or location may be understood from context."
+      ],
+      "tags": [
+        "communication",
+        "work"
+      ],
+      "relatedIds": [
+        "send-out",
+        "in-touch-with"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "wire-up",
+      "term": "wire up",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To connect equipment with wires; in software, to connect components so that they work together.",
+      "examples": [
+        "We need to wire up the button to the save function."
+      ],
+      "notes": [
+        "Separable: wire it up. The software meaning is common in informal technical discussion."
+      ],
+      "tags": [
+        "technology",
+        "work"
+      ],
+      "relatedIds": [
+        "figure-out",
+        "dig-into-it-a-little"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "leisure",
+      "term": "leisure",
+      "kind": "word",
+      "partOfSpeech": "uncountable noun",
+      "pronunciation": "US /ˈliː.ʒɚ/; UK /ˈleʒ.ə/",
+      "definition": "Time when you are free from work or other duties and can relax.",
+      "examples": [
+        "I do most of my reading in my leisure time."
+      ],
+      "notes": [
+        "Usually uncountable in this meaning; leisure time is a common combination."
+      ],
+      "tags": [
+        "time",
+        "everyday"
+      ],
+      "relatedIds": [
+        "bandwidth",
+        "from-time-to-time"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "dig-into-it-a-little",
+      "term": "dig into it a little",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "To examine or investigate the matter a bit more closely.",
+      "examples": [
+        "I'll dig into it a little and see what I can find."
+      ],
+      "notes": [
+        "Informal and natural when discussing an issue or topic that needs investigation. It refers to the matter already mentioned."
+      ],
+      "tags": [
+        "investigation",
+        "work"
+      ],
+      "relatedIds": [
+        "find-out",
+        "figure-out",
+        "concentrate-on",
+        "wire-up"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "figure-out",
+      "term": "figure out",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To understand something or solve a problem, often by thinking or investigating.",
+      "examples": [
+        "We need to figure out why the button isn't working."
+      ],
+      "notes": [
+        "With an object pronoun, use figure it out. Often emphasizes understanding or solving something; find out often emphasizes discovering information."
+      ],
+      "tags": [
+        "investigation",
+        "understanding"
+      ],
+      "relatedIds": [
+        "find-out",
+        "turn-out",
+        "im-clueless",
+        "dig-into-it-a-little",
+        "wire-up"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "other-than-that",
+      "term": "other than that",
+      "kind": "phrase",
+      "partOfSpeech": "linking phrase",
+      "definition": "Except for what has just been mentioned.",
+      "examples": [
+        "The introduction needs work. Other than that, the report looks good."
+      ],
+      "notes": [
+        "That refers back to a point already mentioned; useful for adding an exception or giving an overall assessment."
+      ],
+      "tags": [
+        "discussion",
+        "conversation"
+      ],
+      "relatedIds": [
+        "in-that-sense"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "spillover",
+      "term": "spillover",
+      "kind": "word",
+      "partOfSpeech": "noun",
+      "pronunciation": "US /ˈspɪlˌoʊ.vɚ/",
+      "definition": "An effect that spreads beyond the activity, area, group, or period where it began.",
+      "examples": [
+        "The delay had spillover effects on the next release."
+      ],
+      "notes": [
+        "The noun is one word; spillover effects is a common combination."
+      ],
+      "tags": [
+        "effects",
+        "work"
+      ],
+      "relatedIds": [],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "concentrate-on",
+      "term": "concentrate on",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "To give your attention or effort to something.",
+      "examples": [
+        "I need to concentrate on finishing this report."
+      ],
+      "notes": [
+        "Use concentrate on + noun or -ing form."
+      ],
+      "tags": [
+        "attention",
+        "work"
+      ],
+      "relatedIds": [
+        "dig-into-it-a-little",
+        "bandwidth",
+        "struggle-to"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "somehow",
+      "term": "somehow",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "pronunciation": "/ˈsʌm.haʊ/",
+      "definition": "In a way that is unknown or not specified; sometimes expresses surprise that something happened.",
+      "examples": [
+        "Somehow, we managed to finish on time."
+      ],
+      "notes": [
+        "It does not tell the listener exactly how the result happened."
+      ],
+      "tags": [
+        "uncertainty",
+        "conversation"
+      ],
+      "relatedIds": [],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "from-time-to-time",
+      "term": "from time to time",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "Occasionally, rather than regularly or continuously.",
+      "examples": [
+        "I work from a cafe from time to time."
+      ],
+      "notes": [
+        "Describes frequency; it does not specify an exact schedule."
+      ],
+      "tags": [
+        "time",
+        "frequency"
+      ],
+      "relatedIds": [
+        "leisure"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "onwards",
+      "term": "onwards",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "pronunciation": "UK /ˈɒn.wədz/",
+      "definition": "Forward in time or direction; in a time expression, continuing from a starting point.",
+      "examples": [
+        "From Monday onwards, we'll use the new system."
+      ],
+      "notes": [
+        "Especially common in British English. Time pattern: from + starting point + onwards."
+      ],
+      "tags": [
+        "time",
+        "direction"
+      ],
+      "relatedIds": [
+        "as-of-now"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "bandwidth",
+      "term": "bandwidth",
+      "kind": "word",
+      "partOfSpeech": "noun",
+      "pronunciation": "/ˈbænd.wɪdθ/",
+      "definition": "A connection's data-carrying capacity; informally, the time or mental capacity available for work.",
+      "examples": [
+        "I don't have the bandwidth to take on another project this week.",
+        "Video calls require more bandwidth than text messages."
+      ],
+      "notes": [
+        "The time or mental-capacity meaning is informal and common in workplace conversation."
+      ],
+      "tags": [
+        "technology",
+        "capacity",
+        "work"
+      ],
+      "relatedIds": [
+        "leisure",
+        "concentrate-on",
+        "struggle-to"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "in-that-sense",
+      "term": "in that sense",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "When considered in the particular way that has just been described.",
+      "examples": [
+        "The tool saves us time. In that sense, it has been a success."
+      ],
+      "notes": [
+        "Refers back to a specific interpretation or perspective. In terms of introduces the aspect being discussed; in that sense refers back to a way of viewing it."
+      ],
+      "tags": [
+        "reasoning",
+        "discussion"
+      ],
+      "relatedIds": [
+        "in-terms-of",
+        "other-than-that"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "struggle-to",
+      "term": "struggle to",
+      "kind": "phrase",
+      "partOfSpeech": "verb pattern",
+      "definition": "To have difficulty doing something, usually while making an effort.",
+      "examples": [
+        "I'm struggling to concentrate today."
+      ],
+      "notes": [
+        "The supplied form struggling to is used in this example. Pattern: struggle to + base verb."
+      ],
+      "tags": [
+        "difficulty",
+        "work"
+      ],
+      "relatedIds": [
+        "im-clueless",
+        "get-annoyed-with-something",
+        "concentrate-on",
+        "bandwidth"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "rush-to",
+      "term": "rush to",
+      "kind": "phrase",
+      "partOfSpeech": "verb pattern",
+      "definition": "To go somewhere quickly, or to do something hurriedly, sometimes without enough thought.",
+      "examples": [
+        "Don't rush to make a decision.",
+        "She rushed to the station."
+      ],
+      "notes": [
+        "Rush to + place describes fast movement; rush to + base verb describes a hurried action."
+      ],
+      "tags": [
+        "time",
+        "actions"
+      ],
+      "relatedIds": [
+        "right-away"
+      ],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "more-or-less",
+      "term": "more or less",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "Approximately; also, almost or mostly, depending on the context.",
+      "examples": [
+        "We're more or less finished.",
+        "The two options cost more or less the same."
+      ],
+      "notes": [
+        "Can describe an approximate amount or a situation that is nearly, but not completely, as stated."
+      ],
+      "tags": [
+        "approximation",
+        "conversation"
+      ],
+      "relatedIds": [],
+      "origin": "user",
+      "createdAt": "2026-11-27T12:51:13.529Z",
+      "updatedAt": "2026-11-27T12:51:13.529Z"
     }
   ]
 }
