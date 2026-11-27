@@ -54,9 +54,32 @@ Each learning or practice exchange appends a session. Dated sessions are the pri
 | `summary` | English description of what was learned or practiced |
 | `entryIds` | All entries taught or practiced in the session |
 | `exchanges` | Objects with `role` (`user` or `assistant`) and English `text` |
+| `notes` | Optional reading groups: objects with `id`, `title`, and one to five `entryIds` |
 | `reviews` | Optional objects with `entryId`, `result`, and English `note`; browser imports also preserve `eventId` and `reviewedAt` |
 
 Review results are `again`, `hard`, `good`, or `easy`. Store actual learner outcomes, not inferred mastery. A reviewed entry must also appear in the session's `entryIds`. Sessions are append-only; the note importer rejects an existing session ID. Every catalog entry must be referenced by at least one session.
+
+## Short reading notes
+
+A session records one actual learning exchange. Its visible reading notes each contain at most five learning points. For a larger exchange, keep its complete original `exchanges` and full `entryIds` on the source session, and save smaller groups in `notes`:
+
+```json
+{
+  "notes": [
+    {
+      "id": "2026-11-27-workplace-note-1",
+      "title": "Time and perspective",
+      "entryIds": ["as-of-now", "in-terms-of", "right-away"]
+    }
+  ]
+}
+```
+
+This is a field example, not a standalone session. Note IDs are stable lowercase slugs, unique across all note and session IDs. Each note has an English title and one to five IDs from its source session. Every session entry must appear in exactly one note, without omissions or repeated entries between groups. A session with five or fewer entries can omit `notes`; it appears as one reading note.
+
+The note and browser-review importers automatically generate ordered groups when an incoming session has more than five entries and no explicit `notes`. Explicit groups keep their IDs and titles. Entry aliases are remapped in groups along with session references; if aliases resolve to the same entry, the entry stays in its first group. Empty groups caused by alias merging are removed. Existing session groups can be added for a requested reorganization without changing the original exchange or inventing study activity.
+
+Write lessons as short paragraphs with individual definitions and examples. Avoid wide Markdown vocabulary tables, which are difficult to read on phones. Saved source exchanges remain available in full; reading groups use the canonical entries for their explanations.
 
 ## Browser review imports
 

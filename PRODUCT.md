@@ -23,6 +23,7 @@ AI sessions with repository access maintain structured entries and dated session
 - All learning explanations, examples, and interface copy are English.
 - Preserve the learner's inputs and the assistant's teaching with explicit provenance.
 - Search and filter saved entries, inspect explanations and related ideas, revisit chronological sessions, and practice recall.
+- Read vocabulary in notes of at most five learning points, with structured definitions and examples. Larger actual exchanges retain their complete source conversation and use smaller reading groups without inventing additional study sessions.
 - No background connection to unrelated AI conversations. No browser-to-GitHub writes or embedded credentials.
 - Publication requires no dependency installation, build step, or custom Actions workflow. It follows a normal push and successful built-in branch publication; it is not instantaneous chat streaming. If access or remote conflicts prevent a push, retain local notes and report them as unpublished.
 - Browser review progress is local until exported and explicitly imported into the repository.

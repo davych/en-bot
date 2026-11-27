@@ -115,6 +115,31 @@
         }
       }
     },
+    "sessionNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "entryIds"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "entryIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        }
+      }
+    },
     "session": {
       "type": "object",
       "additionalProperties": false,
@@ -173,6 +198,14 @@
                 "pattern": "\\S"
               }
             }
+          }
+        },
+        "notes": {
+          "description": "Optional reading groups of at most five entries. Together they reference every session entry exactly once; the source exchanges remain on the session.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sessionNote"
           }
         },
         "reviews": {

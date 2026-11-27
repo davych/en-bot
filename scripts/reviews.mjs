@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { validTimestamp, validateData } from './lib.mjs';
+import { validTimestamp, validateData, withSessionNotes } from './lib.mjs';
 
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 const shanghaiDate = timestamp => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(timestamp));
@@ -38,7 +38,7 @@ export function mergeReviewExport(entriesDocument, sessionsDocument, source) {
   for (const [date, events] of [...grouped.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     events.sort((a, b) => Date.parse(a.reviewedAt) - Date.parse(b.reviewedAt) || a.id.localeCompare(b.id));
     const hash = createHash('sha256').update(events.map(event => event.id).sort().join('\n')).digest('hex').slice(0, 12);
-    sessions.sessions.push({
+    sessions.sessions.push(withSessionNotes({
       id: `browser-review-${date}-${hash}`,
       date,
       title: 'Flashcard practice',
@@ -46,7 +46,7 @@ export function mergeReviewExport(entriesDocument, sessionsDocument, source) {
       entryIds: [...new Set(events.map(event => event.entryId))],
       exchanges: [],
       reviews: events.map(event => ({ entryId: event.entryId, result: event.result, note: 'Self-rated during browser flashcard practice.', eventId: event.id, reviewedAt: event.reviewedAt }))
-    });
+    }));
     imported += events.length;
   }
   validateData(entries, sessions);

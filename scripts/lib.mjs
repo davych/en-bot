@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const KINDS = ['word', 'phrase', 'idiom', 'phrasal-verb', 'grammar', 'usage'];
 export const RESULTS = ['again', 'hard', 'good', 'easy'];
+export const MAX_NOTE_ENTRIES = 5;
 const own = (object, key) => Object.hasOwn(object, key);
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 const object = (value, path) => assert(value && typeof value === 'object' && !Array.isArray(value), `${path} must be an object.`);
@@ -52,7 +53,7 @@ export function validateEntry(entry, path = 'entry') {
 
 export function validateSession(session, path = 'session') {
   object(session, path);
-  knownKeys(session, ['id', 'date', 'title', 'summary', 'entryIds', 'exchanges', 'reviews'], path);
+  knownKeys(session, ['id', 'date', 'title', 'summary', 'entryIds', 'exchanges', 'reviews', 'notes'], path);
   id(session.id, `${path}.id`);
   assert(validDate(session.date), `${path}.date must be a real date in YYYY-MM-DD format.`);
   string(session.title, `${path}.title`);
@@ -60,6 +61,25 @@ export function validateSession(session, path = 'session') {
   strings(session.entryIds, `${path}.entryIds`);
   unique(session.entryIds, `${path}.entryIds`);
   session.entryIds.forEach((ref, index) => id(ref, `${path}.entryIds[${index}]`));
+  if (own(session, 'notes')) {
+    array(session.notes, `${path}.notes`);
+    assert(session.notes.length > 0, `${path}.notes must contain at least one note.`);
+    session.notes.forEach((note, index) => {
+      const p = `${path}.notes[${index}]`;
+      object(note, p); knownKeys(note, ['id', 'title', 'entryIds'], p);
+      id(note.id, `${p}.id`); string(note.title, `${p}.title`);
+      strings(note.entryIds, `${p}.entryIds`); unique(note.entryIds, `${p}.entryIds`);
+      assert(note.entryIds.length > 0 && note.entryIds.length <= MAX_NOTE_ENTRIES, `${p}.entryIds must contain 1 to ${MAX_NOTE_ENTRIES} entries.`);
+      note.entryIds.forEach((ref, entryIndex) => {
+        id(ref, `${p}.entryIds[${entryIndex}]`);
+        assert(session.entryIds.includes(ref), `${p}.entryIds references an entry outside this session: ${ref}.`);
+      });
+    });
+    unique(session.notes.map(note => note.id), `${path} note IDs`);
+    const groupedIds = session.notes.flatMap(note => note.entryIds);
+    unique(groupedIds, `${path} grouped entry IDs`);
+    assert(groupedIds.length === session.entryIds.length, `${path}.notes must include every session entry exactly once.`);
+  }
   array(session.exchanges, `${path}.exchanges`);
   session.exchanges.forEach((exchange, index) => {
     const p = `${path}.exchanges[${index}]`;
@@ -83,6 +103,18 @@ export function validateSession(session, path = 'session') {
   return session;
 }
 
+// Reading groups do not create extra study sessions or change the source exchange.
+export function withSessionNotes(session) {
+  validateSession(session);
+  if (session.notes || session.entryIds.length <= MAX_NOTE_ENTRIES) return session;
+  const notes = [];
+  for (let index = 0; index < session.entryIds.length; index += MAX_NOTE_ENTRIES) {
+    const number = notes.length + 1;
+    notes.push({ id: `${session.id}-note-${number}`, title: `${session.title} · ${number}`, entryIds: session.entryIds.slice(index, index + MAX_NOTE_ENTRIES) });
+  }
+  return { ...session, notes };
+}
+
 export function validateData(entriesDocument, sessionsDocument) {
   object(entriesDocument, 'entries document'); object(sessionsDocument, 'sessions document');
   knownKeys(entriesDocument, ['schemaVersion', 'entries'], 'entries document');
@@ -94,6 +126,7 @@ export function validateData(entriesDocument, sessionsDocument) {
   unique(entriesDocument.entries.map(entry => entry.id), 'Entry IDs');
   unique(entriesDocument.entries.map(entryKey), 'Normalized term + kind pairs');
   unique(sessionsDocument.sessions.map(session => session.id), 'Session IDs');
+  unique(sessionsDocument.sessions.flatMap(session => [session.id, ...(session.notes ?? []).map(note => note.id)]), 'Session and note IDs');
   unique(sessionsDocument.sessions.flatMap(session => (session.reviews ?? []).filter(review => review.eventId).map(review => review.eventId)), 'Review event IDs');
   const ids = new Set(entriesDocument.entries.map(entry => entry.id));
   for (const entry of entriesDocument.entries) for (const ref of entry.relatedIds) assert(ids.has(ref), `Entry ${entry.id} references missing related entry ${ref}.`);
@@ -149,9 +182,16 @@ export function mergeDraft(entriesDocument, sessionsDocument, draft) {
   }
   const session = structuredClone(draft.session);
   session.entryIds = [...new Set(session.entryIds.map(canonical))];
+  if (session.notes) {
+    const grouped = new Set();
+    session.notes = session.notes.map(note => ({ ...note, entryIds: note.entryIds.map(canonical).filter(ref => {
+      if (grouped.has(ref)) return false;
+      grouped.add(ref); return true;
+    }) })).filter(note => note.entryIds.length);
+  }
   if (session.reviews) session.reviews = session.reviews.map(review => ({ ...review, entryId: canonical(review.entryId) }));
   for (const incoming of draft.entries) assert(session.entryIds.includes(canonical(incoming.id)), `Draft entry ${incoming.id} must be listed in the draft session entryIds.`);
-  sessions.sessions.push(session);
+  sessions.sessions.push(withSessionNotes(session));
   validateData(entries, sessions);
   return { entries, sessions, aliases: Object.fromEntries(aliases) };
 }

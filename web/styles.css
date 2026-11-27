@@ -99,17 +99,17 @@
   ::placeholder { color: var(--muted); opacity: 1; }
   .year-heading { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; margin: 30px 0 20px; }
   .session { margin-bottom: 16px; background: var(--surface-finish); border: 1px solid var(--line); border-top-color: var(--edge); border-radius: var(--radius); overflow: hidden; }
-  .session summary { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; align-items: center; gap: 16px; padding: 20px 24px; cursor: pointer; list-style: none; }
-  .session summary:focus-visible { outline-offset: -4px; }
-  .session summary::-webkit-details-marker { display: none; }
+  .session > summary { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; align-items: center; gap: 16px; padding: 20px 24px; cursor: pointer; list-style: none; }
+  .session > summary:focus-visible { outline-offset: -4px; }
+  .session > summary::-webkit-details-marker { display: none; }
   .date-stamp { display: grid; text-align: center; color: var(--accent); }
   .date-stamp span { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
   .date-stamp strong { font: 2rem/1.2 var(--serif); }
   .session-title { font: 1.25rem/1.3 var(--serif); overflow-wrap: anywhere; }
   .session-summary { color: var(--muted); font-size: .875rem; margin-top: 7px; }
   .session-meta { color: var(--muted); font-size: .75rem; margin-top: 8px; }
-  .session summary > svg { width: 18px; transition: transform .2s ease-out; }
-  .session[open] summary > svg { transform: rotate(180deg); }
+  .session > summary > svg { width: 18px; transition: transform .2s ease-out; }
+  .session[open] > summary > svg { transform: rotate(180deg); }
   .session-body { padding: 0 24px 24px; border-top: 1px solid var(--line); }
   .session-body > .session-summary { margin-top: 24px; }
   .session-body h3 { margin: 24px 0 12px; }
@@ -118,10 +118,41 @@
   .chip:hover { background: var(--wash); }
   .exchange { margin: 16px 0 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
   .exchange:last-child { border: 0; padding-bottom: 0; }
-  .exchange span { display: block; margin-bottom: 5px; color: var(--accent); font-weight: 600; font-size: .75rem; }
-  .exchange p, .preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .exchange p { font-size: .9rem; line-height: 1.8; }
-  .exchange p + p { margin-top: 1.25em; }
+  .exchange > .exchange-role { display: block; margin-bottom: 8px; color: var(--accent); font-weight: 600; font-size: .875rem; }
+  .preserve-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .note-lesson, .reading-content { max-width: 70ch; min-width: 0; font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+  .lesson-word { padding: 28px 0; }
+  .lesson-word + .lesson-word { border-top: 1px solid var(--line); }
+  .session-body .lesson-word h3 { margin: 0; font: 400 1.625rem/1.35 var(--serif); }
+  .lesson-term { display: inline-block; max-width: 100%; min-height: 44px; padding: 4px 0; border: 0; background: transparent; font: inherit; color: var(--accent-dark); text-align: left; overflow-wrap: anywhere; }
+  .lesson-term:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .lesson-meta { margin: 2px 0 16px; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+  .lesson-definition { margin-bottom: 16px; }
+  .lesson-example { margin: 12px 0; padding-left: 16px; border-left: 1px solid var(--edge); color: var(--accent); font-style: italic; }
+  .lesson-usage { margin-top: 16px; color: var(--muted); }
+  .lesson-usage > p + p, .lesson-definition > p + p { margin-top: .8em; }
+  .note-reviews { margin-bottom: 24px; font-size: 1rem; line-height: 1.8; }
+  .source-conversation { margin-top: 8px; border-top: 1px solid var(--line); }
+  .source-conversation > summary { padding: 16px 0; min-height: 48px; cursor: pointer; color: var(--accent); font-size: 1rem; line-height: 1.65; }
+  .source-conversation > summary:hover { color: var(--accent-dark); }
+  .source-conversation > summary::marker { color: var(--muted); }
+  .note-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .875rem; }
+  .note-navigation > span { color: var(--muted); }
+  .note-navigation > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .reading-content > * + * { margin-top: 1em; }
+  .reading-content :is(h4, h5, h6) { margin: 1.5em 0 .5em; font-size: 1.125rem; line-height: 1.5; text-wrap: balance; }
+  .reading-content :is(ul, ol) { padding-left: 1.4em; }
+  .reading-content li + li { margin-top: .6em; }
+  .reading-content blockquote { margin-inline: 0; padding-left: 16px; border-left: 1px solid var(--edge); color: var(--accent); }
+  .reading-content pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; background: var(--control); border-radius: 8px; }
+  .reading-content code { font-size: .95em; }
+  .reading-table-item { padding: 20px 0; }
+  .reading-table-item + .reading-table-item { border-top: 1px solid var(--line); }
+  .reading-content .reading-table-item h4 { margin: 0 0 12px; }
+  .reading-table-item dl { margin: 0; }
+  .reading-table-item dl > div + div { margin-top: 12px; }
+  .reading-table-item dt { color: var(--muted); font-size: .875rem; }
+  .reading-table-item dd { margin: 2px 0 0; }
   .vocab-list { border-top: 1px solid var(--line); }
   .vocab-row { width: 100%; display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr) auto; gap: 24px; align-items: center; background: transparent; border: 0; border-bottom: 1px solid var(--line); text-align: left; padding: 23px 6px; }
   .vocab-row:hover { background: var(--surface-hover); }
@@ -210,7 +241,7 @@
     .toolbar .custom-control { width: 100%; }
     .year-heading { font-size: 1.25rem; margin: 32px 0 16px; }
     .session { margin: 0 calc(-1 * var(--mobile-gutter)) 24px; border-inline: 0; border-radius: 0; scroll-margin-block: 20px calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 24px); }
-    .session summary { padding: 20px var(--mobile-gutter); grid-template-columns: 40px minmax(0,1fr) 18px; gap: 12px; }
+    .session > summary { padding: 20px var(--mobile-gutter); grid-template-columns: 40px minmax(0,1fr) 18px; gap: 12px; }
     .session[open] { overflow: visible; }
     .session[open] > summary { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 4; background: var(--surface); border-bottom: 1px solid var(--line); }
     .session[open] > .session-body { border-top: 0; }
@@ -224,9 +255,13 @@
     .session-body h3 { margin: 28px 0 16px; font-size: 1.0625rem; }
     .chip { min-height: 44px; padding: 10px 12px; font-size: .9375rem; }
     .exchange { margin-top: 24px; padding-bottom: 24px; }
-    .exchange span { margin-bottom: 12px; font-size: .875rem; }
-    .exchange p { font-size: 1.125rem; line-height: 1.8; letter-spacing: .005em; }
-    .exchange p + p { margin-top: 1.3em; }
+    .exchange > .exchange-role { margin-bottom: 12px; }
+    .note-lesson, .reading-content, .note-reviews { font-size: 1.125rem; line-height: 1.8; letter-spacing: .005em; }
+    .lesson-word { padding: 28px 0; }
+    .session-body .lesson-word h3 { font-size: 1.5rem; line-height: 1.4; }
+    .lesson-meta { font-size: .9375rem; }
+    .reading-content :is(h4, h5, h6) { font-size: 1.25rem; }
+    .reading-table-item dt, .note-navigation { font-size: .9375rem; }
     .vocab-row { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 24px 0; }
     .vocab-row strong { font-size: 1.625rem; line-height: 1.35; }
     .vocab-row p { font-size: 1.0625rem; line-height: 1.75; }

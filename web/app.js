@@ -4,12 +4,13 @@ import { playPageEntrance, cancelPageEntrance } from './entrance.js';
 import { selectControl, dateControl, initControls, closeControls } from './controls.js';
 import { filterButton, initFilters, closeFilters, isFilterOpen } from './filters.js';
 import { openDialog, closeDialog, isDialogClosing } from './dialogs.js';
+import { readingText } from './reading.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const searchIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>';
 const bookIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 13h15a8 8 0 0 1 8 8v32a11 11 0 0 0-11-7H11zM34 21a8 8 0 0 1 8-8h11v33H45a11 11 0 0 0-11 7M18 23h9M18 29h9M41 23h6M41 29h6"/></svg>';
-let entries = [], sessions = [], loaded = false, loading = false;
+let entries = [], sessions = [], notes = [], loaded = false, loading = false;
 let renderedView = '';
 let entryIndex = new Map(), sessionIndex = new Map();
 const SESSION_BATCH_SIZE = 12;
@@ -43,7 +44,7 @@ const dueEntries = () => { const latest = allReviews(); return entries.filter(en
 const chip = id => { const entry = entryById(id); return entry ? `<button class="chip" data-entry="${escape(id)}">${escape(entry.term)}</button>` : ''; };
 
 function updateCounters() {
-  $('#nav-sessions').textContent = sessions.length;
+  $('#nav-sessions').textContent = notes.length;
   $('#nav-entries').textContent = entries.length;
   $('#nav-due').textContent = dueEntries().length;
 }
@@ -65,7 +66,8 @@ async function refresh(manual = false) {
     entries = entryData.entries;
     sessions = nextSessions;
     entryIndex = new Map(entries.map(entry => [entry.id, entry]));
-    sessionIndex = new Map(sessions.map(session => [session.id, session]));
+    notes = sessions.flatMap(sessionNotes);
+    sessionIndex = new Map(notes.map(note => [note.id, note]));
     $('#sync-status').textContent = `Loaded ${timeLabel(new Date().toISOString())} · Shanghai`;
     $('#sync-status').title = 'Reads the repository’s published notes directly. Checks for updates every minute while this page is visible.';
     updateCounters();
@@ -95,7 +97,7 @@ function activeFilterCount(view) {
 }
 
 function filterToggle(view) {
-  if ((view === 'notebook' ? sessions : entries).length === 0) return '';
+  if ((view === 'notebook' ? notes : entries).length === 0) return '';
   return filterButton({ view, count: activeFilterCount(view) });
 }
 
@@ -151,19 +153,42 @@ function render(motion = '') {
 function notebook() {
   return `<section class="notebook-page" aria-labelledby="notebook-title">
     <div class="notebook-heading"><h1 id="notebook-title">My notebook</h1><div class="heading-actions"><a href="#practice" class="button secondary">Practice flashcards</a>${filterToggle('notebook')}</div></div>
-    ${sessions.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning sessions" placeholder="Search your notes…" value="${escape(filters.notebook.query)}"></label>${dateControl({ id: 'session-date', label: 'Date', value: filters.notebook.date })}</div><p id="session-status" class="sr-only" role="status"></p><div id="session-results"></div>` : `<div class="empty-notebook"><h3>No notes yet.</h3><p>Bring a word or phrase to an AI conversation in this repository. Your saved lesson will appear here.</p></div>`}
+    ${notes.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning notes" placeholder="Search your notes…" value="${escape(filters.notebook.query)}"></label>${dateControl({ id: 'session-date', label: 'Date', value: filters.notebook.date })}</div><p id="session-status" class="sr-only" role="status"></p><div id="session-results"></div>` : `<div class="empty-notebook"><h3>No notes yet.</h3><p>Bring a word or phrase to an AI conversation in this repository. Your saved lesson will appear here.</p></div>`}
   </section>`;
 }
 
-function exchangeText(text) {
-  return text.split(/\r?\n(?:[ \t]*\r?\n)+/u).map(block => `<p>${escape(block)}</p>`).join('');
+function sessionNotes(session) {
+  // Old published data remains readable; new imports persist the same grouping.
+  const groups = session.notes || (session.entryIds.length <= 5
+    ? [{ id: session.id, title: session.title, entryIds: session.entryIds }]
+    : Array.from({ length: Math.ceil(session.entryIds.length / 5) }, (_, index) => ({
+      id: `${session.id}-note-${index + 1}`, title: `${session.title} · ${index + 1}`,
+      entryIds: session.entryIds.slice(index * 5, index * 5 + 5)
+    })));
+  return groups.map((group, index) => ({
+    ...group, date: session.date, source: session, groupIndex: index, groupCount: groups.length,
+    previousId: groups[index - 1]?.id, nextId: groups[index + 1]?.id,
+    reviews: (session.reviews || []).filter(review => group.entryIds.includes(review.entryId))
+  }));
 }
 
-function sessionBody(session) {
-  return `<p class="session-summary">${escape(session.summary)}</p>`
-    + (session.entryIds.length ? `<h3>Words & ideas</h3><div class="chips">${session.entryIds.map(chip).join('')}</div>` : '')
-    + (session.exchanges.length ? '<h3>The conversation</h3>' + session.exchanges.map(exchange => `<div class="exchange"><span>${exchange.role === 'user' ? 'You' : 'en-bot'}</span>${exchangeText(exchange.text)}</div>`).join('') : '')
-    + (session.reviews?.length ? `<h3>Practice notes</h3>${session.reviews.map(review => `<p class="preserve-lines">${escape(entryById(review.entryId)?.term || review.entryId)} · ${escape(review.result)}${review.note ? ' — ' + escape(review.note) : ''}</p>`).join('')}` : '');
+function lessonWord(id) {
+  const entry = entryById(id);
+  if (!entry) return '';
+  return `<section class="lesson-word"><h3><button class="lesson-term" data-entry="${escape(id)}" aria-label="Open details for ${escape(entry.term)}">${escape(entry.term)}</button></h3>`
+    + `<p class="lesson-meta">${escape([entry.partOfSpeech || entry.kind.replaceAll('-', ' '), entry.pronunciation].filter(Boolean).join(' · '))}</p>`
+    + `<div class="lesson-definition">${readingText(entry.definition)}</div>`
+    + entry.examples.map(example => `<blockquote class="lesson-example">${readingText(example)}</blockquote>`).join('')
+    + (entry.notes.length ? `<div class="lesson-usage">${entry.notes.map(note => readingText(note)).join('')}</div>` : '') + '</section>';
+}
+
+function sessionBody(note) {
+  const source = note.source;
+  return (note.groupCount === 1 ? `<p class="session-summary">${escape(source.summary)}</p>` : '')
+    + `<div class="note-lesson">${note.entryIds.map(lessonWord).join('')}</div>`
+    + (note.reviews.length ? `<section class="note-reviews"><h3>Practice notes</h3>${note.reviews.map(review => `<p class="preserve-lines">${escape(entryById(review.entryId)?.term || review.entryId)} · ${escape(review.result)}${review.note ? ' — ' + escape(review.note) : ''}</p>`).join('')}</section>` : '')
+    + (source.exchanges.length ? `<details class="source-conversation" data-note-id="${escape(note.id)}"><summary>Read the original conversation${note.groupCount > 1 ? ` (${source.entryIds.length} expressions)` : ''}</summary><div class="conversation-body"></div></details>` : '')
+    + (note.groupCount > 1 ? `<div class="note-navigation" role="navigation" aria-label="Notes from this conversation">${note.previousId ? `<a href="#notebook/${escape(note.previousId)}">Previous note</a>` : ''}<span>Part ${note.groupIndex + 1} of ${note.groupCount}</span>${note.nextId ? `<a href="#notebook/${escape(note.nextId)}">Next note</a>` : ''}</div>` : '');
 }
 
 function populateSession(detail) {
@@ -181,14 +206,16 @@ function renderSessions({ followLink = false } = {}) {
   syncFilterBadge('notebook');
   const { query, date } = filters.notebook;
   const search = query.trim().toLowerCase();
-  const matching = sessions.filter(session => (!date || session.date === date) && (!search || JSON.stringify([session.title, session.summary, session.exchanges, session.entryIds.map(id => entryById(id)?.term || '')]).toLowerCase().includes(search)));
-  const targetId = location.hash.split('/').slice(1).join('/');
+  const matching = notes.filter(note => (!date || note.date === date) && (!search || JSON.stringify([note.title, note.source.title, note.groupCount === 1 ? note.source.exchanges : [], note.reviews, note.entryIds.map(id => { const entry = entryById(id); return entry ? [entry.term, entry.definition, entry.examples, entry.notes] : id; })]).toLowerCase().includes(search)));
+  const linkedId = location.hash.split('/').slice(1).join('/');
+  // Keep links to an original, unsplit session working after it gains note groups.
+  const targetId = sessionIndex.has(linkedId) ? linkedId : notes.find(note => note.source.id === linkedId)?.id || linkedId;
   if (followLink) {
     const targetIndex = matching.findIndex(session => session.id === targetId);
     if (targetIndex >= 0) visibleSessionCount = Math.max(visibleSessionCount, targetIndex + 1);
   }
   const visible = matching.slice(0, visibleSessionCount);
-  $('#session-status').textContent = matching.length ? `Showing ${visible.length} of ${matching.length} ${matching.length === 1 ? 'session' : 'sessions'}` : 'No matching sessions.';
+  $('#session-status').textContent = matching.length ? `Showing ${visible.length} of ${matching.length} ${matching.length === 1 ? 'note' : 'notes'}` : 'No matching notes.';
   let month = '';
   $('#session-results').innerHTML = visible.map(session => {
     const group = session.date.slice(0, 7);
@@ -198,16 +225,16 @@ function renderSessions({ followLink = false } = {}) {
     const monthName = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'Asia/Shanghai' }).format(new Date(`${session.date}T12:00:00+08:00`));
     const open = openSessions.has(session.id);
     return `${heading}<details class="session" id="session-${escape(session.id)}" data-session-id="${escape(session.id)}"${open ? ' open' : ''}>
-      <summary><time class="date-stamp" datetime="${escape(session.date)}" aria-label="${escape(dayLabel(session.date))}"><span>${escape(monthName)}</span><strong>${escape(day)}</strong></time><div><h3 class="session-title">${escape(session.title)}</h3><p class="session-meta">${session.entryIds.length} learning ${session.entryIds.length === 1 ? 'point' : 'points'}${session.reviews?.length ? ` · ${session.reviews.length} reviews` : ''}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary><time class="date-stamp" datetime="${escape(session.date)}" aria-label="${escape(dayLabel(session.date))}"><span>${escape(monthName)}</span><strong>${escape(day)}</strong></time><div><h3 class="session-title">${escape(session.title)}</h3><p class="session-meta">${session.entryIds.length} learning ${session.entryIds.length === 1 ? 'point' : 'points'}${session.groupCount > 1 ? ` · Part ${session.groupIndex + 1} of ${session.groupCount}` : ''}${session.reviews.length ? ` · ${session.reviews.length} reviews` : ''}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="session-body"${open ? ' data-loaded="true"' : ''}>${open ? sessionBody(session) : ''}</div>
     </details>`;
-  }).join('') || noResults('sessions');
+  }).join('') || noResults('notes');
   if (matching.length > SESSION_BATCH_SIZE) {
-    $('#session-results').insertAdjacentHTML('beforeend', `<div class="session-pagination"><p class="muted">Showing ${visible.length} of ${matching.length} sessions</p>${visible.length < matching.length ? '<button class="button secondary" data-action="earlier-sessions">Show earlier sessions</button>' : ''}</div>`);
+    $('#session-results').insertAdjacentHTML('beforeend', `<div class="session-pagination"><p class="muted">Showing ${visible.length} of ${matching.length} notes</p>${visible.length < matching.length ? '<button class="button secondary" data-action="earlier-sessions">Show earlier notes</button>' : ''}</div>`);
   }
   if (followLink && targetId) {
     const detail = document.getElementById(`session-${targetId}`);
-    if (detail) { openSessions.add(targetId); populateSession(detail); detail.open = true; detail.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    if (detail) { openSessions.add(targetId); populateSession(detail); detail.open = true; detail.scrollIntoView({ block: 'start', behavior: 'instant' }); detail.querySelector(':scope > summary')?.focus({ preventScroll: true }); }
   }
 }
 
@@ -234,7 +261,7 @@ function openEntry(id) {
   closeFilters();
   const entry = entryById(id);
   if (!entry) return;
-  const history = sessions.filter(session => session.entryIds.includes(entry.id));
+  const history = notes.filter(note => note.entryIds.includes(entry.id));
   $('#entry-content').innerHTML = `<h2 id="entry-title">${escape(entry.term)}</h2><p class="entry-meta">${escape([entry.pronunciation, entry.partOfSpeech, entry.kind.replaceAll('-', ' '), entry.origin === 'user' ? 'From you' : 'An extra discovery'].filter(Boolean).join(' · '))}</p><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples.length ? `<section class="entry-section"><h3>In a sentence</h3><ul>${entry.examples.map(example => `<li class="preserve-lines">${escape(example)}</li>`).join('')}</ul></section>` : ''}${entry.notes.length ? `<section class="entry-section"><h3>A closer look</h3><ul>${entry.notes.map(note => `<li class="preserve-lines">${escape(note)}</li>`).join('')}</ul></section>` : ''}${entry.relatedIds.length ? `<section class="entry-section"><h3>Make a connection</h3><div class="chips">${entry.relatedIds.map(chip).join('')}</div></section>` : ''}${entry.tags.length ? `<p class="entry-meta">${entry.tags.map(tag => '#' + escape(tag)).join(' · ')}</p>` : ''}<div class="entry-history">Collected ${escape(timestampDay(entry.createdAt))} · Updated ${escape(timestampDay(entry.updatedAt))}<br>${history.map(session => `<a href="#notebook/${escape(session.id)}" data-session-link>${escape(session.title)} · ${escape(dayLabel(session.date))}</a>`).join('')}</div>`;
   const dialog = $('#entry-dialog');
   const updating = dialog.open && !isDialogClosing(dialog);
@@ -332,13 +359,23 @@ document.addEventListener('click', event => {
     const previousCount = $('#session-results').querySelectorAll('.session').length;
     visibleSessionCount += SESSION_BATCH_SIZE;
     renderSessions();
-    $('#session-results').querySelectorAll('.session summary')[previousCount]?.focus();
+    $('#session-results').querySelectorAll('.session > summary')[previousCount]?.focus();
   }
   if (action === 'clear') { filters[currentView()] = currentView() === 'notebook' ? { query: '', date: '' } : { query: '', kind: '' }; visibleSessionCount = SESSION_BATCH_SIZE; render(); }
 });
 document.addEventListener('toggle', event => {
   const detail = event.target;
-  if (!(detail instanceof HTMLDetailsElement) || !detail.matches('.session[data-session-id]') || !detail.isConnected) return;
+  if (!(detail instanceof HTMLDetailsElement) || !detail.isConnected) return;
+  if (detail.matches('.source-conversation')) {
+    const body = detail.querySelector('.conversation-body');
+    const note = sessionIndex.get(detail.dataset.noteId);
+    if (detail.open && note && !body.dataset.loaded) {
+      body.innerHTML = note.source.exchanges.map(exchange => `<div class="exchange"><span class="exchange-role">${exchange.role === 'user' ? 'You' : 'en-bot'}</span><div class="reading-content">${readingText(exchange.text)}</div></div>`).join('');
+      body.dataset.loaded = 'true';
+    }
+    return;
+  }
+  if (!detail.matches('.session[data-session-id]')) return;
   if (detail.open) {
     openSessions.add(detail.dataset.sessionId); populateSession(detail);
     if (!document.querySelector('.page-draw-layer')) animateIn(detail.querySelector('.session-body'), 'reveal');
@@ -362,7 +399,14 @@ $('#close-entry').addEventListener('click', () => closeEntry());
 $('#entry-dialog').addEventListener('cancel', event => { event.preventDefault(); closeEntry(); });
 $('#entry-dialog').addEventListener('click', event => { if (event.target === $('#entry-dialog')) { const bounds = event.target.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeEntry(); } });
 $('#refresh').addEventListener('click', () => refresh(true));
-window.addEventListener('hashchange', () => { closeEntry({ immediate: true }); render('card'); });
+window.addEventListener('hashchange', () => {
+  closeEntry({ immediate: true });
+  if (location.hash.startsWith('#notebook/')) {
+    // Following a note link must reveal its destination even after a search.
+    filters.notebook = { query: '', date: '' }; visibleSessionCount = SESSION_BATCH_SIZE;
+  }
+  render('card');
+});
 window.addEventListener('storage', event => {
   if (event.key !== STORAGE_KEY || !storageAvailable) return;
   try { mergeStoredProgress(); updateCounters(); }
