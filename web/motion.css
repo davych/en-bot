@@ -1,0 +1,80 @@
+@layer motion {
+  :root {
+    --motion-ease: cubic-bezier(.16, 1, .3, 1);
+    --motion-ink: #8965cc;
+    --motion-light: #ece3fc;
+    --motion-glint: #b09ad9;
+    --motion-paper: #faf8fe;
+  }
+
+  .motion-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: .75rem;
+    white-space: nowrap;
+  }
+  .motion-toggle svg { width: 16px; height: 16px; }
+  .topbar .icon-button { width: 40px; height: 40px; }
+  .motion-toggle[aria-pressed='true'] { background: var(--wash); border-color: transparent; color: var(--accent-dark); }
+  .motion-toggle:hover:not(:disabled) { border-color: var(--motion-glint); color: var(--accent-dark); }
+
+  html[data-motion='on'] :is(.button, .chip, .ratings button, .icon-button, .motion-toggle, nav a) {
+    transition: scale 140ms var(--motion-ease), background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+  }
+  html[data-motion='on'] :is(.button, .chip, .ratings button, .icon-button, .motion-toggle, nav a):active:not(:disabled) { scale: .96; }
+
+  html[data-motion='on'] :is(.session summary, .vocab-row, .flashcard) { position: relative; isolation: isolate; }
+  html[data-motion='on'] :is(.session summary, .vocab-row, .flashcard)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--motion-light), transparent 75%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease-out;
+  }
+  html[data-motion='on'] :is(.session summary, .vocab-row, .flashcard).is-pointed::before { opacity: .85; }
+  html[data-motion='on'] .session summary:focus-visible::before { opacity: .5; }
+  html[data-motion='on'] .session[open] > summary { background-color: var(--motion-paper); }
+  html[data-motion='on'] .session-body { transform-origin: 50% 0; }
+  html[data-motion='on'] .flashcard {
+    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 180ms var(--motion-ease), border-color 220ms ease-out;
+  }
+  html[data-motion='on'] .flashcard.is-pointed { border-color: var(--motion-glint); }
+  html[data-motion='on'] .flashcard .answer { animation: answer-ink 360ms var(--motion-ease); }
+  html[data-motion='on'] .ratings button { position: relative; overflow: hidden; }
+  html[data-motion='on'] .ratings button:hover { background: var(--motion-light); }
+  html[data-motion='on'] .ratings button[data-rating='easy']:hover { background: var(--wash); border-color: var(--accent); }
+  html[data-motion='on'] #refresh:disabled svg { animation: checking-notes 900ms linear; }
+  html[data-motion='on'] .motion-toggle[aria-pressed='true'] svg { rotate: -12deg; }
+
+  @keyframes answer-ink {
+    from { clip-path: inset(0 0 100% 0); opacity: .4; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
+  @keyframes checking-notes { to { rotate: 360deg; } }
+
+  .spark-layer { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; }
+  .click-spark { position: absolute; display: block; background: var(--spark-color, var(--motion-ink)); border-radius: 999px; pointer-events: none; }
+
+  html[data-motion='off'] :is(.flashcard, .session-body, dialog) { transform: none; }
+  html[data-motion='off'] :is(.session summary, .vocab-row, .flashcard)::before { content: none; }
+  html[data-motion='off'] :is(.button, .chip, .ratings button):active:not(:disabled) { background-color: var(--wash); }
+  html[data-motion='off'] .button.primary:active:not(:disabled) { background-color: var(--accent-dark); }
+
+  @media (max-width: 720px) {
+    .topbar > div { width: 100%; min-width: 0; }
+    #sync-status { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .motion-toggle, .topbar .icon-button { flex-shrink: 0; }
+  }
+}

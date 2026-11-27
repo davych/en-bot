@@ -1,10 +1,15 @@
 import { STORAGE_KEY, intervals, validateProgress, latestReviews, isDue, makeExport } from './review.js';
+import { initMotion, animateIn, celebrateReview } from './motion.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const searchIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>';
 const bookIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 13h15a8 8 0 0 1 8 8v32a11 11 0 0 0-11-7H11zM34 21a8 8 0 0 1 8-8h11v33H45a11 11 0 0 0-11 7M18 23h9M18 29h9M41 23h6M41 29h6"/></svg>';
 let entries = [], sessions = [], loaded = false, loading = false;
+let entryIndex = new Map(), sessionIndex = new Map();
+const SESSION_BATCH_SIZE = 12;
+let visibleSessionCount = SESSION_BATCH_SIZE;
+const openSessions = new Set();
 let progress = { version: 1, events: [] }, storageAvailable = true;
 let deck = [], deckIndex = 0, revealed = false, practiceMode = 'due', practiceStarted = false;
 let ratingBusy = false;
@@ -27,7 +32,7 @@ const dayLabel = date => new Intl.DateTimeFormat('en', { dateStyle: 'long', time
 const timestampDay = timestamp => new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/Shanghai' }).format(new Date(timestamp));
 const timeLabel = timestamp => new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' }).format(new Date(timestamp));
 const currentView = () => ['notebook', 'vocabulary', 'practice'].includes(location.hash.slice(1).split('/')[0]) ? location.hash.slice(1).split('/')[0] : 'notebook';
-const entryById = id => entries.find(entry => entry.id === id);
+const entryById = id => entryIndex.get(id);
 const allReviews = () => latestReviews(sessions, progress.events);
 const dueEntries = () => { const latest = allReviews(); return entries.filter(entry => isDue(entry.id, latest)); };
 const chip = id => { const entry = entryById(id); return entry ? `<button class="chip" data-entry="${escape(id)}">${escape(entry.term)}</button>` : ''; };
@@ -54,6 +59,8 @@ async function refresh(manual = false) {
     const changed = JSON.stringify(entries) !== JSON.stringify(entryData.entries) || JSON.stringify(sessions) !== JSON.stringify(nextSessions);
     entries = entryData.entries;
     sessions = nextSessions;
+    entryIndex = new Map(entries.map(entry => [entry.id, entry]));
+    sessionIndex = new Map(sessions.map(session => [session.id, session]));
     $('#sync-status').textContent = `Loaded ${timeLabel(new Date().toISOString())} · Shanghai`;
     $('#sync-status').title = 'Reads the repository’s published notes directly. Checks for updates every minute while this page is visible.';
     updateCounters();
@@ -70,7 +77,7 @@ async function refresh(manual = false) {
 function heading(title, subtitle, action = '') { return `<div class="page-heading"><div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`; }
 function noResults(noun) { return `<div class="no-results"><h2>No matching ${noun}.</h2><p>Try another search or clear your filters.</p><button class="button quiet" data-action="clear">Clear filters</button></div>`; }
 
-function render() {
+function render(motion = '') {
   const view = currentView();
   document.querySelectorAll('[data-view]').forEach(link => {
     if (link.dataset.view === view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
@@ -78,34 +85,64 @@ function render() {
   document.title = `${{ notebook: 'My notebook', vocabulary: 'Vocabulary', practice: 'Flashcards' }[view]} — en-bot`;
   if (!loaded) return;
   $('#view').innerHTML = `<div class="view-content">${view === 'notebook' ? notebook() : view === 'vocabulary' ? vocabulary() : practice()}</div>`;
-  if (view === 'notebook') renderSessions();
+  if (view === 'notebook') renderSessions({ followLink: true });
   if (view === 'vocabulary') renderVocabulary();
+  if (motion && view === 'practice') animateIn($('.flashcard'), motion);
 }
 
 function notebook() {
-  const last = sessions[0];
-  return heading('A little more, every day.', 'Your conversations, discoveries, and the words worth keeping.', '<a href="#practice" class="button primary">Practice with flashcards</a>')
-    + `<section class="welcome"><div><h2>A conversation becomes a collection.</h2><p>Every word you bring and every idea we explore finds a place here. Come back, make connections, and see how far you have come.</p></div><div class="loop-diagram" aria-label="Collect, explore, revisit"><span>Collect</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4"/></svg><span>Explore</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4"/></svg><span>Revisit</span></div></section>`
-    + `<div class="notebook-layout"><section aria-labelledby="history-heading"><div class="section-heading"><h2 id="history-heading">The learning journal</h2><span>${sessions.length} ${sessions.length === 1 ? 'session' : 'sessions'}</span></div>${sessions.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning sessions" placeholder="Find a conversation or a word…" value="${escape(filters.notebook.query)}"></label><label class="filter-label">Date <input id="session-date" type="date" aria-label="Filter sessions by date" value="${escape(filters.notebook.date)}"></label></div><div id="session-results" aria-live="polite"></div>` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>Your first page is waiting.</h3><p>Bring a word, a phrase, or a question to your next AI session in this repository. We will turn it into a note you can return to.</p><div class="sample-prompt"><small>A prompt to try · not a saved lesson</small><blockquote>“Help me understand a phrase I came across today.”</blockquote></div><p class="fine-print">Your real learning history will appear here.</p></div>`}</section><aside class="notebook-margin" aria-label="Notebook overview"><section class="margin-note"><h3>Inside your notebook</h3><dl class="ledger"><div><dt>Learning points</dt><dd>${entries.length}</dd></div><div><dt>Conversations</dt><dd>${sessions.length}</dd></div><div><dt>Ready to revisit</dt><dd>${dueEntries().length}</dd></div></dl></section><section class="margin-note"><h3>${last ? 'Last opened chapter' : 'Small steps, lasting words'}</h3><p>${last ? escape(dayLabel(last.date)) + '<br>' + escape(last.title) : 'No perfect starting point needed. One useful phrase is enough for your first page.'}</p><a class="button quiet" href="#vocabulary">Explore vocabulary</a></section><section class="margin-note"><h3>Always connected</h3><p>Your notes live in this repository. Push an update to main, and GitHub Pages publishes it here.</p></section></aside></div>`;
+  return `<section class="notebook-page" aria-labelledby="notebook-title">
+    <div class="notebook-heading"><h1 id="notebook-title">My notebook</h1><a href="#practice" class="button secondary">Practice flashcards</a></div>
+    ${sessions.length ? `<div class="toolbar"><label class="search">${searchIcon}<input id="session-search" type="search" aria-label="Search learning sessions" placeholder="Search your notes…" value="${escape(filters.notebook.query)}"></label><label class="filter-label">Date <input id="session-date" type="date" aria-label="Filter sessions by date" value="${escape(filters.notebook.date)}"></label></div><p id="session-status" class="sr-only" role="status"></p><div id="session-results"></div>` : `<div class="empty-notebook"><h3>No notes yet.</h3><p>Bring a word or phrase to an AI conversation in this repository. Your saved lesson will appear here.</p></div>`}
+  </section>`;
 }
 
-function renderSessions() {
+function sessionBody(session) {
+  return `<p class="session-summary">${escape(session.summary)}</p>`
+    + (session.entryIds.length ? `<h3>Words & ideas</h3><div class="chips">${session.entryIds.map(chip).join('')}</div>` : '')
+    + (session.exchanges.length ? '<h3>The conversation</h3>' + session.exchanges.map(exchange => `<div class="exchange"><span>${exchange.role === 'user' ? 'You' : 'en-bot'}</span><p>${escape(exchange.text)}</p></div>`).join('') : '')
+    + (session.reviews?.length ? `<h3>Practice notes</h3>${session.reviews.map(review => `<p class="preserve-lines">${escape(entryById(review.entryId)?.term || review.entryId)} · ${escape(review.result)}${review.note ? ' — ' + escape(review.note) : ''}</p>`).join('')}` : '');
+}
+
+function populateSession(detail) {
+  const body = detail.querySelector('.session-body');
+  const session = sessionIndex.get(detail.dataset.sessionId);
+  if (!session || body.dataset.loaded) return;
+  body.innerHTML = sessionBody(session);
+  body.dataset.loaded = 'true';
+}
+
+function renderSessions({ followLink = false } = {}) {
   if (!$('#session-results')) return;
   const { query, date } = filters.notebook;
-  const matching = sessions.filter(session => (!date || session.date === date) && JSON.stringify([session.title, session.summary, session.exchanges, session.entryIds.map(id => entryById(id)?.term || '')]).toLowerCase().includes(query.toLowerCase()));
+  const search = query.trim().toLowerCase();
+  const matching = sessions.filter(session => (!date || session.date === date) && (!search || JSON.stringify([session.title, session.summary, session.exchanges, session.entryIds.map(id => entryById(id)?.term || '')]).toLowerCase().includes(search)));
+  const targetId = location.hash.split('/').slice(1).join('/');
+  if (followLink) {
+    const targetIndex = matching.findIndex(session => session.id === targetId);
+    if (targetIndex >= 0) visibleSessionCount = Math.max(visibleSessionCount, targetIndex + 1);
+  }
+  const visible = matching.slice(0, visibleSessionCount);
+  $('#session-status').textContent = matching.length ? `Showing ${visible.length} of ${matching.length} ${matching.length === 1 ? 'session' : 'sessions'}` : 'No matching sessions.';
   let month = '';
-  $('#session-results').innerHTML = matching.map(session => {
+  $('#session-results').innerHTML = visible.map(session => {
     const group = session.date.slice(0, 7);
-    const heading = group !== month ? `<h3 class="year-heading">${escape(new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'Asia/Shanghai' }).format(new Date(`${session.date}T12:00:00+08:00`)))}</h3>` : '';
+    const heading = group !== month ? `<h2 class="year-heading">${escape(new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'Asia/Shanghai' }).format(new Date(`${session.date}T12:00:00+08:00`)))}</h2>` : '';
     month = group;
     const day = session.date.slice(8);
     const monthName = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'Asia/Shanghai' }).format(new Date(`${session.date}T12:00:00+08:00`));
-    return `${heading}<details class="session" id="session-${escape(session.id)}"><summary><time class="date-stamp" datetime="${escape(session.date)}" aria-label="${escape(dayLabel(session.date))}"><span>${escape(monthName)}</span><strong>${escape(day)}</strong></time><div><h3 class="session-title">${escape(session.title)}</h3><p class="session-summary">${escape(session.summary)}</p><p class="session-meta">${session.entryIds.length} learning ${session.entryIds.length === 1 ? 'point' : 'points'}${session.reviews?.length ? ` · ${session.reviews.length} reviews` : ''}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="session-body">${session.entryIds.length ? `<h3>Words & ideas</h3><div class="chips">${session.entryIds.map(chip).join('')}</div>` : ''}${session.exchanges.length ? '<h3>The conversation</h3>' + session.exchanges.map(exchange => `<div class="exchange"><span>${exchange.role === 'user' ? 'You' : 'en-bot'}</span><p>${escape(exchange.text)}</p></div>`).join('') : ''}${session.reviews?.length ? `<h3>Practice notes</h3>${session.reviews.map(review => `<p class="preserve-lines">${escape(entryById(review.entryId)?.term || review.entryId)} · ${escape(review.result)}${review.note ? ' — ' + escape(review.note) : ''}</p>`).join('')}` : ''}</div></details>`;
+    const open = openSessions.has(session.id);
+    return `${heading}<details class="session" id="session-${escape(session.id)}" data-session-id="${escape(session.id)}"${open ? ' open' : ''}>
+      <summary><time class="date-stamp" datetime="${escape(session.date)}" aria-label="${escape(dayLabel(session.date))}"><span>${escape(monthName)}</span><strong>${escape(day)}</strong></time><div><h3 class="session-title">${escape(session.title)}</h3><p class="session-meta">${session.entryIds.length} learning ${session.entryIds.length === 1 ? 'point' : 'points'}${session.reviews?.length ? ` · ${session.reviews.length} reviews` : ''}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="session-body"${open ? ' data-loaded="true"' : ''}>${open ? sessionBody(session) : ''}</div>
+    </details>`;
   }).join('') || noResults('sessions');
-  const targetId = location.hash.split('/').slice(1).join('/');
-  if (targetId) {
+  if (matching.length > SESSION_BATCH_SIZE) {
+    $('#session-results').insertAdjacentHTML('beforeend', `<div class="session-pagination"><p class="muted">Showing ${visible.length} of ${matching.length} sessions</p>${visible.length < matching.length ? '<button class="button secondary" data-action="earlier-sessions">Show earlier sessions</button>' : ''}</div>`);
+  }
+  if (followLink && targetId) {
     const detail = document.getElementById(`session-${targetId}`);
-    if (detail) { detail.open = true; detail.scrollIntoView({ block: 'start' }); }
+    if (detail) { openSessions.add(targetId); populateSession(detail); detail.open = true; detail.scrollIntoView({ block: 'start' }); }
   }
 }
 
@@ -127,7 +164,7 @@ function openEntry(id) {
   if (!entry) return;
   const history = sessions.filter(session => session.entryIds.includes(entry.id));
   $('#entry-content').innerHTML = `<h2 id="entry-title">${escape(entry.term)}</h2><p class="entry-meta">${escape([entry.pronunciation, entry.partOfSpeech, entry.kind.replaceAll('-', ' '), entry.origin === 'user' ? 'From you' : 'An extra discovery'].filter(Boolean).join(' · '))}</p><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples.length ? `<section class="entry-section"><h3>In a sentence</h3><ul>${entry.examples.map(example => `<li class="preserve-lines">${escape(example)}</li>`).join('')}</ul></section>` : ''}${entry.notes.length ? `<section class="entry-section"><h3>A closer look</h3><ul>${entry.notes.map(note => `<li class="preserve-lines">${escape(note)}</li>`).join('')}</ul></section>` : ''}${entry.relatedIds.length ? `<section class="entry-section"><h3>Make a connection</h3><div class="chips">${entry.relatedIds.map(chip).join('')}</div></section>` : ''}${entry.tags.length ? `<p class="entry-meta">${entry.tags.map(tag => '#' + escape(tag)).join(' · ')}</p>` : ''}<div class="entry-history">Collected ${escape(timestampDay(entry.createdAt))} · Updated ${escape(timestampDay(entry.updatedAt))}<br>${history.map(session => `<a href="#notebook/${escape(session.id)}" data-session-link>${escape(session.title)} · ${escape(dayLabel(session.date))}</a>`).join('')}</div>`;
-  if (!$('#entry-dialog').open) $('#entry-dialog').showModal();
+  if (!$('#entry-dialog').open) { $('#entry-dialog').showModal(); animateIn($('#entry-dialog'), 'dialog'); }
 }
 
 function startPractice() {
@@ -169,7 +206,8 @@ async function rate(result) {
     }
     catch { storageAvailable = false; notify('Your review is recorded in this tab, but browser storage is unavailable. Export your history before closing the page.'); }
   }
-  deckIndex++; revealed = false; ratingBusy = false; updateCounters(); render();
+  deckIndex++; revealed = false; ratingBusy = false; updateCounters(); render('card');
+  celebrateReview(result);
   const next = document.querySelector('[data-action="reveal"]') || document.querySelector('[data-action="restart"]');
   next?.focus();
 }
@@ -184,29 +222,41 @@ function exportReviews() {
 document.addEventListener('click', event => {
   const entry = event.target.closest('[data-entry]');
   if (entry) { openEntry(entry.dataset.entry); return; }
-  if (event.target.closest('[data-session-link]')) { $('#entry-dialog').close(); filters.notebook = { query: '', date: '' }; render(); return; }
+  if (event.target.closest('[data-session-link]')) { $('#entry-dialog').close(); filters.notebook = { query: '', date: '' }; visibleSessionCount = SESSION_BATCH_SIZE; render(); return; }
   const rating = event.target.closest('[data-rating]');
   if (rating) { rate(rating.dataset.rating); return; }
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'retry') refresh(true);
-  if (action === 'reveal') { revealed = true; render(); $('.ratings button')?.focus(); }
-  if (action === 'restart') { startPractice(); render(); }
+  if (action === 'reveal') { revealed = true; render('reveal'); $('.ratings button')?.focus(); }
+  if (action === 'restart') { startPractice(); render('card'); }
   if (action === 'export') exportReviews();
-  if (action === 'clear') { filters[currentView()] = currentView() === 'notebook' ? { query: '', date: '' } : { query: '', kind: '' }; render(); }
+  if (action === 'earlier-sessions') {
+    const previousCount = $('#session-results').querySelectorAll('.session').length;
+    visibleSessionCount += SESSION_BATCH_SIZE;
+    renderSessions();
+    $('#session-results').querySelectorAll('.session summary')[previousCount]?.focus();
+  }
+  if (action === 'clear') { filters[currentView()] = currentView() === 'notebook' ? { query: '', date: '' } : { query: '', kind: '' }; visibleSessionCount = SESSION_BATCH_SIZE; render(); }
 });
+document.addEventListener('toggle', event => {
+  const detail = event.target;
+  if (!(detail instanceof HTMLDetailsElement) || !detail.matches('.session[data-session-id]') || !detail.isConnected) return;
+  if (detail.open) { openSessions.add(detail.dataset.sessionId); populateSession(detail); animateIn(detail.querySelector('.session-body'), 'reveal'); }
+  else openSessions.delete(detail.dataset.sessionId);
+}, true);
 document.addEventListener('input', event => {
-  if (event.target.id === 'session-search') { filters.notebook.query = event.target.value; renderSessions(); }
+  if (event.target.id === 'session-search') { filters.notebook.query = event.target.value; visibleSessionCount = SESSION_BATCH_SIZE; renderSessions(); }
   if (event.target.id === 'vocab-search') { filters.vocabulary.query = event.target.value; renderVocabulary(); }
 });
 document.addEventListener('change', event => {
-  if (event.target.id === 'session-date') { filters.notebook.date = event.target.value; renderSessions(); }
+  if (event.target.id === 'session-date') { filters.notebook.date = event.target.value; visibleSessionCount = SESSION_BATCH_SIZE; renderSessions(); }
   if (event.target.id === 'kind-filter') { filters.vocabulary.kind = event.target.value; renderVocabulary(); }
-  if (event.target.id === 'practice-mode') { practiceMode = event.target.value; startPractice(); render(); }
+  if (event.target.id === 'practice-mode') { practiceMode = event.target.value; startPractice(); render('card'); }
 });
 $('#close-entry').addEventListener('click', () => $('#entry-dialog').close());
 $('#entry-dialog').addEventListener('click', event => { if (event.target === $('#entry-dialog')) { const bounds = event.target.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close(); } });
 $('#refresh').addEventListener('click', () => refresh(true));
-window.addEventListener('hashchange', () => { if ($('#entry-dialog').open) $('#entry-dialog').close(); render(); });
+window.addEventListener('hashchange', () => { if ($('#entry-dialog').open) $('#entry-dialog').close(); render('card'); });
 window.addEventListener('storage', event => {
   if (event.key !== STORAGE_KEY || !storageAvailable) return;
   try { mergeStoredProgress(); updateCounters(); }
@@ -214,5 +264,6 @@ window.addEventListener('storage', event => {
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+initMotion();
 render();
 refresh();

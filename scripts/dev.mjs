@@ -7,7 +7,8 @@ const args = process.argv.slice(2);
 if (args.length && (args.length !== 2 || args[0] !== '--port')) throw new Error('Usage: npm run dev -- [--port 4173]');
 const port = Number(args[1] ?? 4173);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Port must be an integer between 1 and 65535.');
-const root = ROOT;
+// Normalize the trailing slash before checking directory boundaries.
+const root = resolve(ROOT);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const server = createServer(async (request, response) => {
   try {
