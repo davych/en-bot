@@ -1,0 +1,34 @@
+@layer motion {
+  .page-draw-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .page-draw-glow,
+  .page-draw-stroke {
+    fill: none;
+    stroke: var(--draw-color, var(--motion-ink));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+  .page-draw-glow {
+    stroke-width: 7;
+    filter: blur(4px);
+    opacity: .7;
+  }
+  .page-draw-stroke {
+    stroke-width: 2.4;
+    filter: drop-shadow(0 2px 5px #7c3aed65);
+  }
+  .page-draw-route.page-draw-stroke { stroke-width: 3; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-draw-layer { display: none; }
+  }
+}

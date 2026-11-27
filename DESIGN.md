@@ -41,9 +41,20 @@ The motion direction draws from React Bits' Click Spark, Spotlight Card, and Til
 - Effects are on by default without a visible switch. Legacy motion preferences no longer disable them; review storage is unchanged. System reduced-motion preference still provides an automatic static fallback, and focus, active, loading, and disclosure states remain usable.
 - Clicking controls or non-editable page space produces a large multicolor burst with two expanding shockwave rings and a brief center flash. Keyboard activation uses the control's center. Text selection and form controls are excluded; effects never capture pointer events or delay actions.
 - Purple, pink, cyan, and gold are used for transient particles. Reading text and the notebook's core palette retain their established colors. Fine-pointer hover adds a broad spotlight to journal summaries and vocabulary rows, and a glossy multicolor surface to the practice flashcard. Flashcard tilt reaches nine degrees; touch interaction does not simulate hover.
-- Revealing an answer turns the flashcard dramatically into view. New cards deal into position; expanded lesson bodies and entry dialogs use shorter, interruptible transitions. Buttons rise on hover and compress on press; primary buttons catch a passing sheen. There is no repeated full-page entrance.
+- Revealing an answer turns the flashcard dramatically into view. New cards deal into position; expanded lesson bodies and entry dialogs use shorter, interruptible transitions. Buttons rise on hover and compress on press; primary buttons catch a passing sheen. Routine interactions do not replay the page entrance.
 - Good and Easy review ratings trigger 52- and 72-piece confetti bursts after the actual review action. Effects do not alter saved ratings, review intervals, or learning history.
 - CSS lives in `web/motion.css`; the effect controller lives in `web/motion.js`. Decorative work stops when the page is hidden. Particles are temporary, with at most three concurrent burst groups and 160 transient effect elements; there is no permanent animation loop.
+
+## Page drawing entrance
+
+Entering the notebook is an authored drawing sequence: neon routes lead into outlines measured from the actual interface, and content is revealed in sync with the progressing strokes. A broad glow and a crisp purple, cyan, or pink line share each path. The sequence lasts roughly 1.5 seconds and then removes its SVG overlay completely.
+
+- The navigation shell starts drawing immediately at boot. Once learning data arrives, the active view draws its heading, toolbar, and first visible rows. Switching between notebook, vocabulary, and practice replays the content sequence.
+- Switching sections starts at the top; direct lesson links immediately position and prioritize the requested record before measuring its outline, including records beyond the first batch.
+- Search, filters, pagination, answer reveals, ratings, and background refreshes cancel any current entrance without replaying it. Practice retains its own flip and deal feedback.
+- Outlines follow visible element bounds and are clipped to the viewport. The sequence animates a bounded set of elements, not the full history. The SVG is decorative, has no pointer hit area, and does not change layout or block keyboard focus.
+- Content is visible by default, including when animation support is unavailable. Cancellation, interaction, reduced motion, hidden pages, scrolling, or resizing restore the static page and remove temporary effects. No preloader hides the notebook while waiting for data.
+- The implementation is isolated in `web/entrance.js` and `web/entrance.css` and adds no dependencies or permanent animation loop.
 
 ## Delivery
 

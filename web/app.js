@@ -1,11 +1,13 @@
 import { STORAGE_KEY, intervals, validateProgress, latestReviews, isDue, makeExport } from './review.js';
 import { initMotion, animateIn, celebrateReview } from './motion.js';
+import { playPageEntrance, cancelPageEntrance } from './entrance.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const searchIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>';
 const bookIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 13h15a8 8 0 0 1 8 8v32a11 11 0 0 0-11-7H11zM34 21a8 8 0 0 1 8-8h11v33H45a11 11 0 0 0-11 7M18 23h9M18 29h9M41 23h6M41 29h6"/></svg>';
 let entries = [], sessions = [], loaded = false, loading = false;
+let renderedView = '';
 let entryIndex = new Map(), sessionIndex = new Map();
 const SESSION_BATCH_SIZE = 12;
 let visibleSessionCount = SESSION_BATCH_SIZE;
@@ -70,7 +72,11 @@ async function refresh(manual = false) {
   } catch (error) {
     $('#sync-status').textContent = 'Could not refresh';
     if (loaded) notify('Could not check for updates. Your loaded notes are still available. Use Refresh to try again.');
-    else $('#view').innerHTML = `<section class="load-error"><h1>Your notebook could not load.</h1><p>Check your connection and try again. If you are running locally, start the preview with <code>npm run dev</code>.</p><button class="button primary" data-action="retry">Try again</button></section>`;
+    else {
+      cancelPageEntrance();
+      $('#view').innerHTML = `<section class="load-error"><h1>Your notebook could not load.</h1><p>Check your connection and try again. If you are running locally, start the preview with <code>npm run dev</code>.</p><button class="button primary" data-action="retry">Try again</button></section>`;
+      playPageEntrance();
+    }
   } finally { loading = false; $('#refresh').disabled = false; }
 }
 
@@ -84,10 +90,16 @@ function render(motion = '') {
   });
   document.title = `${{ notebook: 'My notebook', vocabulary: 'Vocabulary', practice: 'Flashcards' }[view]} — en-bot`;
   if (!loaded) return;
+  const firstPage = !renderedView;
+  const entering = view !== renderedView;
+  cancelPageEntrance();
+  if (entering && !firstPage) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   $('#view').innerHTML = `<div class="view-content">${view === 'notebook' ? notebook() : view === 'vocabulary' ? vocabulary() : practice()}</div>`;
   if (view === 'notebook') renderSessions({ followLink: true });
   if (view === 'vocabulary') renderVocabulary();
-  if (motion && view === 'practice') animateIn($('.flashcard'), motion);
+  renderedView = view;
+  if (entering) playPageEntrance({ shell: firstPage });
+  else if (motion && view === 'practice') animateIn($('.flashcard'), motion);
 }
 
 function notebook() {
@@ -114,6 +126,7 @@ function populateSession(detail) {
 
 function renderSessions({ followLink = false } = {}) {
   if (!$('#session-results')) return;
+  cancelPageEntrance();
   const { query, date } = filters.notebook;
   const search = query.trim().toLowerCase();
   const matching = sessions.filter(session => (!date || session.date === date) && (!search || JSON.stringify([session.title, session.summary, session.exchanges, session.entryIds.map(id => entryById(id)?.term || '')]).toLowerCase().includes(search)));
@@ -142,7 +155,7 @@ function renderSessions({ followLink = false } = {}) {
   }
   if (followLink && targetId) {
     const detail = document.getElementById(`session-${targetId}`);
-    if (detail) { openSessions.add(targetId); populateSession(detail); detail.open = true; detail.scrollIntoView({ block: 'start' }); }
+    if (detail) { openSessions.add(targetId); populateSession(detail); detail.open = true; detail.scrollIntoView({ block: 'start', behavior: 'instant' }); }
   }
 }
 
@@ -154,6 +167,7 @@ function vocabulary() {
 
 function renderVocabulary() {
   if (!$('#vocabulary-results')) return;
+  cancelPageEntrance();
   const { query, kind } = filters.vocabulary;
   const matching = entries.filter(entry => (!kind || entry.kind === kind) && JSON.stringify([entry.term, entry.definition, entry.tags, entry.notes, entry.examples, entry.partOfSpeech]).toLowerCase().includes(query.toLowerCase())).toSorted((a, b) => a.term.localeCompare(b.term));
   $('#vocabulary-results').innerHTML = `<p class="muted">${matching.length} of ${entries.length} learning points</p><div class="vocab-list">${matching.map(entry => `<button class="vocab-row" data-entry="${escape(entry.id)}"><span><strong>${escape(entry.term)}</strong><small>${escape(entry.kind.replaceAll('-', ' '))}${entry.partOfSpeech ? ' · ' + escape(entry.partOfSpeech) : ''}</small></span><p>${escape(entry.definition)}</p><span class="origin">${entry.origin === 'user' ? 'From you' : 'An extra discovery'}</span></button>`).join('') || noResults('learning points')}</div>`;
@@ -241,7 +255,10 @@ document.addEventListener('click', event => {
 document.addEventListener('toggle', event => {
   const detail = event.target;
   if (!(detail instanceof HTMLDetailsElement) || !detail.matches('.session[data-session-id]') || !detail.isConnected) return;
-  if (detail.open) { openSessions.add(detail.dataset.sessionId); populateSession(detail); animateIn(detail.querySelector('.session-body'), 'reveal'); }
+  if (detail.open) {
+    openSessions.add(detail.dataset.sessionId); populateSession(detail);
+    if (!document.querySelector('.page-draw-layer')) animateIn(detail.querySelector('.session-body'), 'reveal');
+  }
   else openSessions.delete(detail.dataset.sessionId);
 }, true);
 document.addEventListener('input', event => {
@@ -265,5 +282,6 @@ window.addEventListener('storage', event => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(() => { if (!document.hidden) refresh(); }, 60000);
 initMotion();
+playPageEntrance({ shell: true });
 render();
 refresh();
