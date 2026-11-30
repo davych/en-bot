@@ -251,6 +251,26 @@
           ]
         }
       ]
+    },
+    {
+      "id": "2026-11-30-vanish",
+      "date": "2026-11-30",
+      "title": "Using vanish and disappear",
+      "summary": "Learned how to describe something suddenly going out of sight or no longer being present, and compared vanish with disappear.",
+      "entryIds": [
+        "vanish",
+        "disappear"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "New word. vanish"
+        },
+        {
+          "role": "assistant",
+          "text": "**Vanish** /ˈvæn.ɪʃ/ is an intransitive verb. It means to go out of sight or stop being present, often suddenly or unexpectedly. [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/vanish)\n\n- *My draft vanished when the app crashed.*\n- *My doubts vanished when I saw the results.*\n\n**Disappear** is the more neutral word and works for gradual changes too. *The fog gradually disappeared as the sun rose.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/disappear)"
+        }
+      ]
     }
   ]
 }
