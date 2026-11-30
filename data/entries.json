@@ -838,6 +838,58 @@
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
       "updatedAt": "2026-11-27T12:51:13.529Z"
+    },
+    {
+      "id": "strengthen",
+      "term": "strengthen",
+      "kind": "word",
+      "partOfSpeech": "verb",
+      "pronunciation": "/ˈstreŋθən/",
+      "definition": "To make something stronger.",
+      "examples": [
+        "These exercises strengthen your back muscles.",
+        "Regular feedback can strengthen trust within a team."
+      ],
+      "notes": [
+        "Use it for physical strength or for things like trust and skills."
+      ],
+      "tags": [
+        "work",
+        "skills"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "concrete-way",
+        "count-on-you"
+      ],
+      "createdAt": "2026-11-30T06:19:54.715Z",
+      "updatedAt": "2026-11-30T06:19:54.715Z"
+    },
+    {
+      "id": "concrete-way",
+      "term": "concrete way",
+      "kind": "phrase",
+      "partOfSpeech": "noun phrase",
+      "definition": "A specific method you can describe or put into practice.",
+      "examples": [
+        "One concrete way to strengthen your writing is to replace vague claims with specific examples.",
+        "The team supported new hires in a concrete way by pairing each one with a mentor."
+      ],
+      "notes": [
+        "Use 'a concrete way to + verb' to introduce the method.",
+        "Use 'in a concrete way' to describe how someone did something."
+      ],
+      "tags": [
+        "work",
+        "reasoning"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "strengthen",
+        "in-theory"
+      ],
+      "createdAt": "2026-11-30T06:19:54.715Z",
+      "updatedAt": "2026-11-30T06:19:54.715Z"
     }
   ]
 }

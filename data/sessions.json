@@ -152,6 +152,26 @@
           "displayDate": "2026-10-23"
         }
       ]
+    },
+    {
+      "id": "2026-11-30-strengthen-and-concrete-way",
+      "date": "2026-11-30",
+      "title": "Strengthen and concrete way",
+      "summary": "Learned how to use strengthen and how to describe a specific method with concrete way.",
+      "entryIds": [
+        "strengthen",
+        "concrete-way"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "New words: strengthen, concrete way"
+        },
+        {
+          "role": "assistant",
+          "text": "### Strengthen /ˈstreŋθən/\n\n**Verb.** To make something stronger. You can use it for physical strength or for things like trust and skills.\n\n- These exercises strengthen your back muscles.\n- Regular feedback can strengthen trust within a team.\n\n### Concrete way\n\n**Noun phrase.** A specific method you can describe or put into practice. Use **a concrete way to + verb** to introduce the method. Use **in a concrete way** to describe how someone did something.\n\n- One concrete way to strengthen your writing is to replace vague claims with specific examples.\n- The team supported new hires in a concrete way by pairing each one with a mentor."
+        }
+      ]
     }
   ]
 }
