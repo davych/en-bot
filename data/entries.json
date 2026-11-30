@@ -611,7 +611,8 @@
       "pronunciation": "US /ˈspɪlˌoʊ.vɚ/",
       "definition": "An effect that spreads beyond the activity, area, group, or period where it began.",
       "examples": [
-        "The delay had spillover effects on the next release."
+        "The delay had spillover effects on the next release.",
+        "An outage in billing had spillover effects on customer support."
       ],
       "notes": [
         "The noun is one word; spillover effects is a common combination."
@@ -620,10 +621,12 @@
         "effects",
         "work"
       ],
-      "relatedIds": [],
+      "relatedIds": [
+        "spill-over"
+      ],
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
-      "updatedAt": "2026-11-27T12:51:13.529Z"
+      "updatedAt": "2026-11-30T08:33:30.492Z"
     },
     {
       "id": "concentrate-on",
@@ -894,6 +897,242 @@
       ],
       "createdAt": "2026-11-30T06:19:54.715Z",
       "updatedAt": "2026-11-30T06:19:54.715Z"
+    },
+    {
+      "id": "afterwards",
+      "term": "afterwards",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "definition": "Later than the event or time just mentioned.",
+      "examples": [
+        "We finished the demo and went for coffee afterwards."
+      ],
+      "notes": [
+        "It can go at the beginning or end of a clause.",
+        "The form afterwards is especially common in British English."
+      ],
+      "tags": [
+        "time"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "afterward"
+      ],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z",
+      "pronunciation": "UK /ˈɑːf.tə.wədz/"
+    },
+    {
+      "id": "afterward",
+      "term": "afterward",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "definition": "Later than the event or time just mentioned.",
+      "examples": [
+        "We finished the demo and went for coffee afterward."
+      ],
+      "notes": [
+        "This form is more common in American English."
+      ],
+      "tags": [
+        "time"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "afterwards"
+      ],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z",
+      "pronunciation": "US /ˈæf.tɚ.wɚd/"
+    },
+    {
+      "id": "whatever-side",
+      "term": "whatever side",
+      "kind": "phrase",
+      "partOfSpeech": "clause opener",
+      "definition": "Used to say that the outcome or point still applies regardless of the side someone takes.",
+      "examples": [
+        "Whatever side you’re on, we all want a fair outcome."
+      ],
+      "notes": [
+        "Write whatever as one word in this use."
+      ],
+      "tags": [
+        "choices",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "whichever-side"
+      ],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z"
+    },
+    {
+      "id": "whichever-side",
+      "term": "whichever side",
+      "kind": "phrase",
+      "partOfSpeech": "phrase with a determiner",
+      "definition": "Any one of the sides available in a known set of options.",
+      "examples": [
+        "Sit on whichever side of the table you prefer."
+      ],
+      "notes": [
+        "Whichever is natural when the possible sides are already known."
+      ],
+      "tags": [
+        "choices",
+        "conversation"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "whatever-side"
+      ],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z"
+    },
+    {
+      "id": "a-little-bit-more-in-depth",
+      "term": "a little bit more in depth",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "In slightly more detail.",
+      "examples": [
+        "Could we discuss that a little bit more in depth?"
+      ],
+      "notes": [
+        "Use this to ask for a closer look at a topic. Write in depth as two words when it describes how you discuss or examine something."
+      ],
+      "tags": [
+        "discussion",
+        "investigation",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "in-depth",
+        "dig-into-it-a-little"
+      ],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z"
+    },
+    {
+      "id": "in-depth",
+      "term": "in-depth",
+      "kind": "word",
+      "partOfSpeech": "adjective",
+      "definition": "Thorough and detailed.",
+      "examples": [
+        "We need an in-depth review."
+      ],
+      "notes": [
+        "Hyphenate in-depth when it describes a noun that follows it."
+      ],
+      "tags": [
+        "discussion",
+        "investigation",
+        "work"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "a-little-bit-more-in-depth"
+      ],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z"
+    },
+    {
+      "id": "on-the-verge",
+      "term": "on the verge of",
+      "kind": "idiom",
+      "partOfSpeech": "idiomatic phrase",
+      "definition": "Very close to doing or experiencing something, or to something happening.",
+      "examples": [
+        "The team is on the verge of signing the deal.",
+        "The company was on the verge of collapse."
+      ],
+      "notes": [
+        "Use on the verge of followed by an -ing form or a noun."
+      ],
+      "tags": [
+        "time",
+        "change"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z"
+    },
+    {
+      "id": "spill-over",
+      "term": "spill over",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To flow past the edge of a container, spread beyond an original area or group, or continue into a later time.",
+      "examples": [
+        "The tub filled until water spilled over.",
+        "The meeting spilled over into our lunch break."
+      ],
+      "notes": [
+        "Use spill over into to name the other period, place, or area affected. Spill over is written as two words."
+      ],
+      "tags": [
+        "effects",
+        "time",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "spillover"
+      ],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z"
+    },
+    {
+      "id": "delta-change",
+      "term": "delta change",
+      "kind": "usage",
+      "partOfSpeech": "technical wording",
+      "definition": "Wording that may refer to a difference between two values. In this numerical sense, delta alone expresses the change.",
+      "examples": [
+        "Sign-ups rose from 80 to 92, so the delta was +12."
+      ],
+      "notes": [
+        "Use delta in technical conversation or change in everyday language. The phrase delta change can be redundant in this sense."
+      ],
+      "tags": [
+        "data",
+        "change"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "delta"
+      ],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z"
+    },
+    {
+      "id": "delta",
+      "term": "delta",
+      "kind": "word",
+      "partOfSpeech": "noun",
+      "definition": "In a numerical comparison, the difference between a later value and an earlier value.",
+      "examples": [
+        "Sign-ups rose from 80 to 92, so the delta was +12."
+      ],
+      "notes": [
+        "Write Δ for delta in formulas. For a signed change over time, subtract the earlier value from the later value."
+      ],
+      "tags": [
+        "data",
+        "change"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "delta-change"
+      ],
+      "createdAt": "2026-11-30T08:33:30.492Z",
+      "updatedAt": "2026-11-30T08:33:30.492Z",
+      "pronunciation": "/ˈdel.tə/"
     }
   ]
 }

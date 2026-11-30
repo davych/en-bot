@@ -191,6 +191,66 @@
           "text": "The spelling is **apparently**.\n\n**Spelling tip.** Break it into **ap · par · ent · ly**. It has two **p**’s and one **r**.\n\n**Apparently** /əˈpær.ənt.li/ is an adverb. Use it when you’re passing on something you heard or saying what the evidence suggests. It leaves room for uncertainty.\n\n- *Apparently, the client moved the deadline to Friday.*\n- *The lights are on, so apparently someone’s still in the office.*"
         }
       ]
+    },
+    {
+      "id": "2026-11-30-afterwards-to-delta",
+      "date": "2026-11-30",
+      "title": "Time, choices, and change",
+      "summary": "Learned expressions for sequencing, choosing a side, discussing more detail, describing imminent events and spreading effects, and reporting numerical change.",
+      "entryIds": [
+        "afterwards",
+        "afterward",
+        "whatever-side",
+        "whichever-side",
+        "a-little-bit-more-in-depth",
+        "in-depth",
+        "on-the-verge",
+        "spill-over",
+        "spillover",
+        "delta-change",
+        "delta"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "New vocabulary: afterwards , what ever side.  a little bit more in depth, on the verge. spill over , delta change"
+        },
+        {
+          "role": "assistant",
+          "text": "1. **Afterwards** (adverb, UK /ˈɑːf.tə.wədz/) means **after the event just mentioned**. *We finished the demo and went for coffee afterwards.* In American English, **afterward** is more common. *We finished the demo and went for coffee afterward.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/afterwards)\n\n2. **Whatever side**. I’ve read “what ever side” as **whatever side**, with *whatever* written as one word. It can introduce a clause meaning “regardless of the side.” *Whatever side you’re on, we all want a fair outcome.* When choosing from known options, **whichever side** is natural. *Sit on whichever side of the table you prefer.* [Cambridge Grammar](https://dictionary.cambridge.org/us/grammar/british-grammar/however)\n\n3. **A little bit more in depth** (adverbial phrase) means **in slightly more detail**. *Could we discuss that a little bit more in depth?* Use the adjective **in-depth** before a noun. *We need an in-depth review.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/in-depth?topic=detailed-and-careful)\n\n4. **On the verge of** (idiom) means **very close to something happening**. Use a noun or an **-ing** form after *of*. *The company was on the verge of collapse.* *The team is on the verge of signing the deal.* [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/on-the-verge-of?q=on+the+verge)\n\n5. **Spill over** (phrasal verb) means **to overflow, spread beyond a boundary, or run past an expected end time**. *The tub filled until water spilled over.* *The meeting spilled over into our lunch break.* You already learned **spillover**, the one-word noun for an effect that spreads. *An outage in billing had spillover effects on customer support.* [Spill over](https://dictionary.cambridge.org/dictionary/english/spill-over?topic=continue-and-last), [Spillover](https://dictionary.cambridge.org/dictionary/english/spillover)\n\n6. **Delta change**. If you mean the numerical difference between two values, **delta** (noun, /ˈdel.tə/, written **Δ** in formulas) already expresses the change. In a before-and-after comparison, subtract the earlier value from the later one. *Sign-ups rose from 80 to 92, so the delta was +12.* In everyday English, you can simply say *We had 12 more sign-ups.* [OpenStax](https://openstax.org/books/college-physics-2e/pages/2-section-summary)"
+        }
+      ],
+      "notes": [
+        {
+          "id": "2026-11-30-afterwards-to-delta-note-1",
+          "title": "Time and choices",
+          "entryIds": [
+            "afterwards",
+            "afterward",
+            "whatever-side",
+            "whichever-side"
+          ]
+        },
+        {
+          "id": "2026-11-30-afterwards-to-delta-note-2",
+          "title": "Detail and what’s about to happen",
+          "entryIds": [
+            "a-little-bit-more-in-depth",
+            "in-depth",
+            "on-the-verge"
+          ]
+        },
+        {
+          "id": "2026-11-30-afterwards-to-delta-note-3",
+          "title": "Spreading effects and numerical change",
+          "entryIds": [
+            "spill-over",
+            "spillover",
+            "delta-change",
+            "delta"
+          ]
+        }
+      ]
     }
   ]
 }
