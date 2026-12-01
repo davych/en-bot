@@ -1414,6 +1414,78 @@
       ],
       "createdAt": "2026-12-01T01:50:49.691Z",
       "updatedAt": "2026-12-01T01:50:49.691Z"
+    },
+    {
+      "id": "rule-in",
+      "term": "rule in",
+      "kind": "phrasal-verb",
+      "pronunciation": "/ruːl ɪn/",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To decide that an option is viable or will go ahead. In medicine, to establish a diagnosis based on evidence.",
+      "examples": [
+        "The doctor ordered another test to help rule in the suspected infection.",
+        "The mayor declined to rule in or rule out a fare increase."
+      ],
+      "notes": [],
+      "tags": [
+        "decisions",
+        "diagnosis",
+        "evidence"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "rule-out",
+        "cant-rule-out",
+        "infer"
+      ],
+      "createdAt": "2026-12-01T01:53:23.813Z",
+      "updatedAt": "2026-12-01T01:53:23.813Z"
+    },
+    {
+      "id": "rule-out",
+      "term": "rule out",
+      "kind": "phrasal-verb",
+      "pronunciation": "/ruːl aʊt/",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To exclude a possibility or remove an option from consideration.",
+      "examples": [
+        "The logs helped us rule out a network issue."
+      ],
+      "notes": [],
+      "tags": [
+        "decisions",
+        "evidence"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "rule-in",
+        "cant-rule-out",
+        "figure-out"
+      ],
+      "createdAt": "2026-12-01T01:53:23.813Z",
+      "updatedAt": "2026-12-01T01:53:23.813Z"
+    },
+    {
+      "id": "cant-rule-out",
+      "term": "can't rule out",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "Used to say that something is still possible because there is not enough evidence or information to dismiss it.",
+      "examples": [
+        "We can’t rule out a problem with the server yet."
+      ],
+      "notes": [],
+      "tags": [
+        "uncertainty",
+        "evidence"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "rule-out",
+        "rule-in"
+      ],
+      "createdAt": "2026-12-01T01:53:23.813Z",
+      "updatedAt": "2026-12-01T01:53:23.813Z"
     }
   ]
 }

@@ -357,6 +357,27 @@
           "text": "**Blindly** /ˈblaɪnd.li/ is an adverb. [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/blindly)\n\n- **Figurative** — Without thinking it through or checking. *Don’t blindly copy a command from a tutorial. Figure out what it does first.*\n- **Literal** — Without being able to see. *When the lights went out, I reached blindly for my phone.*\n\nThe figurative use often suggests that someone should have thought more carefully or checked first."
         }
       ]
+    },
+    {
+      "id": "2026-12-01-rule-in-rule-out",
+      "date": "2026-12-01",
+      "title": "Ruling possibilities in and out",
+      "summary": "Compared accepting or establishing a possibility, excluding it, and leaving it open.",
+      "entryIds": [
+        "rule-in",
+        "rule-out",
+        "cant-rule-out"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "Rule in and rule out"
+        },
+        {
+          "role": "assistant",
+          "text": "**Rule in** and **rule out** are phrasal verbs.\n\n- **Rule in** /ruːl ɪn/ means to decide that an option is viable or will go ahead. In medicine, it means to establish a diagnosis. *The doctor ordered another test to help rule in the suspected infection.* [Collins Dictionary](https://www.collinsdictionary.com/dictionary/english/rule-in) · [NICE](https://www.nice.org.uk/Media/Default/About/what-we-do/NICE-guidance/NICE-diagnostics-guidance/Diagnostics-assessment-programme-manual.pdf#page=24)\n- **Rule out** /ruːl aʊt/ means to exclude a possibility or remove an option from consideration. *The logs helped us rule out a network issue.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/rule-out)\n\n**Can’t rule out** leaves the possibility open. *We can’t rule out a problem with the server yet.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/rule-out)"
+        }
+      ]
     }
   ]
 }
