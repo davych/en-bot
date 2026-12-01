@@ -1389,6 +1389,31 @@
       ],
       "createdAt": "2026-12-01T01:49:43.287Z",
       "updatedAt": "2026-12-01T01:49:43.287Z"
+    },
+    {
+      "id": "blindly",
+      "term": "blindly",
+      "kind": "word",
+      "pronunciation": "/ˈblaɪnd.li/",
+      "partOfSpeech": "adverb",
+      "definition": "Without thinking carefully about what you are doing or checking first. Literally, without being able to see.",
+      "examples": [
+        "Don’t blindly copy a command from a tutorial. Figure out what it does first.",
+        "When the lights went out, I reached blindly for my phone."
+      ],
+      "notes": [
+        "The figurative use often suggests criticism of someone’s lack of care or judgment."
+      ],
+      "tags": [
+        "judgment",
+        "sight"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "figure-out"
+      ],
+      "createdAt": "2026-12-01T01:50:49.691Z",
+      "updatedAt": "2026-12-01T01:50:49.691Z"
     }
   ]
 }
