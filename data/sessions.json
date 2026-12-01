@@ -318,6 +318,26 @@
           "text": "**Stack guess** is unclear on its own. In a software context, it could mean a guess about which technologies an app uses. If you share the original sentence, I can help pin down the meaning.\n\n**Tech stack** /tek stæk/ (noun phrase) means the set of technologies used to build and run an app or website. *Can you guess what tech stack this site uses?* [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/stack)\n\n**Take a guess** /teɪk ə ɡes/ (verb phrase) means to offer an answer when you’re unsure. *I don’t know the answer, but I’ll take a guess.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/guess)"
         }
       ]
+    },
+    {
+      "id": "2026-12-01-against",
+      "date": "2026-12-01",
+      "title": "Common uses of against",
+      "summary": "Learned how against expresses opposition, competition, contact, and protection, and how to use it before an -ing verb.",
+      "entryIds": [
+        "against",
+        "against-plus-ing"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "New word: against"
+        },
+        {
+          "role": "assistant",
+          "text": "**Against** /əˈɡenst/ is a preposition with several common uses. [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/against?topic=opposing-and-against)\n\n- **Opposition** — You disagree with an idea or plan. *To be honest, I’m against the new policy.*\n- **Competition** — You face an opponent. *We’re playing against last year’s champions.*\n- **Contact** — Something touches or rests on a surface. *She leaned her bike against the fence.*\n- **Protection** — Something helps prevent harm. *Regular backups protect against permanent data loss.*\n\nWhen a verb comes directly after **against**, use its **-ing** form. *I’m against raising the price.* [Cambridge Grammar](https://dictionary.cambridge.org/uk/grammar/british-grammar/prepositions-and-particles)"
+        }
+      ]
     }
   ]
 }

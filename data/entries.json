@@ -1342,6 +1342,53 @@
       ],
       "createdAt": "2026-12-01T01:48:08.957Z",
       "updatedAt": "2026-12-01T01:48:08.957Z"
+    },
+    {
+      "id": "against",
+      "term": "against",
+      "kind": "word",
+      "pronunciation": "/əˈɡenst/",
+      "partOfSpeech": "preposition",
+      "definition": "Used to show opposition to an idea or plan, competition with an opponent, contact with a surface, or protection from harm.",
+      "examples": [
+        "To be honest, I’m against the new policy.",
+        "We’re playing against last year’s champions.",
+        "She leaned her bike against the fence.",
+        "Regular backups protect against permanent data loss."
+      ],
+      "notes": [],
+      "tags": [
+        "prepositions",
+        "opinions",
+        "competition"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "against-plus-ing",
+        "to-be-honest"
+      ],
+      "createdAt": "2026-12-01T01:49:43.287Z",
+      "updatedAt": "2026-12-01T01:49:43.287Z"
+    },
+    {
+      "id": "against-plus-ing",
+      "term": "against + -ing",
+      "kind": "grammar",
+      "definition": "Use the -ing form when a verb comes directly after the preposition against.",
+      "examples": [
+        "I’m against raising the price."
+      ],
+      "notes": [],
+      "tags": [
+        "prepositions",
+        "verb forms"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "against"
+      ],
+      "createdAt": "2026-12-01T01:49:43.287Z",
+      "updatedAt": "2026-12-01T01:49:43.287Z"
     }
   ]
 }
