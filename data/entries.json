@@ -1486,6 +1486,58 @@
       ],
       "createdAt": "2026-12-01T01:53:23.813Z",
       "updatedAt": "2026-12-01T01:53:23.813Z"
+    },
+    {
+      "id": "pilot",
+      "term": "pilot",
+      "kind": "word",
+      "pronunciation": "/ˈpaɪ.lət/",
+      "partOfSpeech": "noun, verb, adjective",
+      "definition": "A person who flies an aircraft, or a small test to see whether something is ready for wider use. As a verb, to fly an aircraft or to test something with a limited group or in a limited setting. Before a noun, done as a test.",
+      "examples": [
+        "The pilot landed the plane safely.",
+        "She piloted the helicopter over the city.",
+        "We’re running a pilot with 20 customers.",
+        "We’ll pilot the new feature with 20 customers before making it available to everyone.",
+        "The city launched a pilot program for free weekend buses on two routes."
+      ],
+      "notes": [
+        "Stress the first syllable, which sounds like “pie.”"
+      ],
+      "tags": [
+        "aviation",
+        "product development",
+        "testing"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "pilot-program"
+      ],
+      "createdAt": "2026-12-01T03:03:44.656Z",
+      "updatedAt": "2026-12-01T03:03:44.656Z"
+    },
+    {
+      "id": "pilot-program",
+      "term": "pilot program",
+      "kind": "phrase",
+      "partOfSpeech": "noun phrase",
+      "definition": "A program tried on a small scale before deciding whether to expand it.",
+      "examples": [
+        "The city launched a pilot program for free weekend buses on two routes."
+      ],
+      "notes": [
+        "Pilot comes before the noun program and means “done as a test.”"
+      ],
+      "tags": [
+        "testing",
+        "programs"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "pilot"
+      ],
+      "createdAt": "2026-12-01T03:03:44.656Z",
+      "updatedAt": "2026-12-01T03:03:44.656Z"
     }
   ]
 }

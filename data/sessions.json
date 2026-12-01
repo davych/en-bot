@@ -378,6 +378,26 @@
           "text": "**Rule in** and **rule out** are phrasal verbs.\n\n- **Rule in** /ruːl ɪn/ means to decide that an option is viable or will go ahead. In medicine, it means to establish a diagnosis. *The doctor ordered another test to help rule in the suspected infection.* [Collins Dictionary](https://www.collinsdictionary.com/dictionary/english/rule-in) · [NICE](https://www.nice.org.uk/Media/Default/About/what-we-do/NICE-guidance/NICE-diagnostics-guidance/Diagnostics-assessment-programme-manual.pdf#page=24)\n- **Rule out** /ruːl aʊt/ means to exclude a possibility or remove an option from consideration. *The logs helped us rule out a network issue.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/rule-out)\n\n**Can’t rule out** leaves the possibility open. *We can’t rule out a problem with the server yet.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/rule-out)"
         }
       ]
+    },
+    {
+      "id": "2026-12-01-pilot",
+      "date": "2026-12-01",
+      "title": "Pilot in flying and testing",
+      "summary": "Learned how pilot can refer to flying or small-scale testing, and how it is used in pilot program.",
+      "entryIds": [
+        "pilot",
+        "pilot-program"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "**pilot**"
+        },
+        {
+          "role": "assistant",
+          "text": "**Pilot** /ˈpaɪ.lət/ sounds like **PIE-luht**, with stress on the first syllable. [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/pilot)\n\n- **Flying.** A **pilot** is someone who flies an aircraft. To **pilot** an aircraft is to fly it. *The pilot landed the plane safely.* *She piloted the helicopter over the city.* [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/pilot)\n\n- **Testing.** A **pilot** is a small test to see whether something is ready for wider use. To **pilot** something is to test it with a limited group or in a limited setting. *We’re running a pilot with 20 customers.* *We’ll pilot the new feature with 20 customers before making it available to everyone.* [Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-365/frontline/scale-pilot-to-your-frontline-organization?view=o365-worldwide) · [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/pilot)\n\n- A **pilot program** is a program tried on a small scale before deciding whether to expand it. Here, **pilot** is an adjective meaning “done as a test.” *The city launched a pilot program for free weekend buses on two routes.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/pilot)"
+        }
+      ]
     }
   ]
 }
