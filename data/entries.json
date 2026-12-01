@@ -1274,6 +1274,74 @@
       ],
       "createdAt": "2026-12-01T01:40:56.608Z",
       "updatedAt": "2026-12-01T01:41:20.484Z"
+    },
+    {
+      "id": "stack-guess",
+      "term": "stack guess",
+      "kind": "usage",
+      "definition": "A wording whose meaning depends on context. In software, it could be a brief label for a guess about the technologies an app or website uses.",
+      "examples": [
+        "The slide showed “Stack Guess” above a list of tools the team thought the site might use."
+      ],
+      "notes": [
+        "The example illustrates a possible use as a label. The original sentence would help confirm the intended meaning."
+      ],
+      "tags": [
+        "meaning",
+        "software"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "tech-stack",
+        "take-a-guess",
+        "ambiguity"
+      ],
+      "createdAt": "2026-12-01T01:48:08.957Z",
+      "updatedAt": "2026-12-01T01:48:08.957Z"
+    },
+    {
+      "id": "tech-stack",
+      "term": "tech stack",
+      "kind": "phrase",
+      "pronunciation": "/tek stæk/",
+      "partOfSpeech": "countable noun phrase",
+      "definition": "The set of technologies used to build and run an app or website.",
+      "examples": [
+        "Can you guess what tech stack this site uses?"
+      ],
+      "notes": [],
+      "tags": [
+        "software"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "stack-guess"
+      ],
+      "createdAt": "2026-12-01T01:48:08.957Z",
+      "updatedAt": "2026-12-01T01:48:08.957Z"
+    },
+    {
+      "id": "take-a-guess",
+      "term": "take a guess",
+      "kind": "phrase",
+      "pronunciation": "/teɪk ə ɡes/",
+      "partOfSpeech": "verb phrase",
+      "definition": "To offer an answer when you are unsure whether it is correct.",
+      "examples": [
+        "I don’t know the answer, but I’ll take a guess."
+      ],
+      "notes": [],
+      "tags": [
+        "conversation",
+        "uncertainty"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "stack-guess",
+        "infer"
+      ],
+      "createdAt": "2026-12-01T01:48:08.957Z",
+      "updatedAt": "2026-12-01T01:48:08.957Z"
     }
   ]
 }

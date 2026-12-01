@@ -297,6 +297,27 @@
           "text": "**Ambiguity** /ˌæm.bɪˈɡjuː.ə.ti/ (noun) means that something can be understood in more than one way. *There’s some ambiguity in “Let’s meet next Friday.” Does that mean this coming Friday or the Friday after?* [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/ambiguity)\n\n**Mixed kinds** (noun phrase) can describe several types grouped together. *The bag contains mixed kinds of candy.* **A mix of** is a natural everyday way to describe the combination. *The bag contains a mix of chocolates and gummies.* [Cambridge Dictionary on mixed](https://dictionary.cambridge.org/dictionary/english/mixed) · [Cambridge Dictionary on mix](https://dictionary.cambridge.org/dictionary/english/mix)\n\n**Infer** /ɪnˈfɝː/ (verb) means to reach a conclusion from clues or evidence. A useful pattern is **infer from [evidence] that [conclusion]**. *I inferred from the lights still being on that someone was working late.* The past tense is **inferred**, with two r’s. [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/infer)"
         }
       ]
+    },
+    {
+      "id": "2026-12-01-stack-guess",
+      "date": "2026-12-01",
+      "title": "Stack guess, tech stack, and take a guess",
+      "summary": "Considered a possible software reading of “stack guess” and learned two related expressions.",
+      "entryIds": [
+        "stack-guess",
+        "tech-stack",
+        "take-a-guess"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "New word: **stack guess**"
+        },
+        {
+          "role": "assistant",
+          "text": "**Stack guess** is unclear on its own. In a software context, it could mean a guess about which technologies an app uses. If you share the original sentence, I can help pin down the meaning.\n\n**Tech stack** /tek stæk/ (noun phrase) means the set of technologies used to build and run an app or website. *Can you guess what tech stack this site uses?* [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/stack)\n\n**Take a guess** /teɪk ə ɡes/ (verb phrase) means to offer an answer when you’re unsure. *I don’t know the answer, but I’ll take a guess.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/guess)"
+        }
+      ]
     }
   ]
 }
