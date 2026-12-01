@@ -602,6 +602,65 @@
           "text": "It means the team plans to let ten people try the new app first, to see how well it works. Here, “pilot” means to test something with a small group."
         }
       ]
+    },
+    {
+      "id": "2026-12-01-pilot-with-inside-or-outside-participants-122726925",
+      "date": "2026-12-01",
+      "title": "Who can take part in a pilot",
+      "summary": "The learner recognized that pilot means to test and learned that a pilot can involve people inside or outside the organization.",
+      "entryIds": [
+        "pilot",
+        "internal-test",
+        "external-test"
+      ],
+      "exchanges": [
+        {
+          "role": "assistant",
+          "text": "That means the team will first try the app with ten people to see how it works."
+        },
+        {
+          "role": "user",
+          "text": "So that means uh pilot is test"
+        },
+        {
+          "role": "assistant",
+          "text": "Yes, here it means to test with a small group."
+        },
+        {
+          "role": "user",
+          "text": "internal test"
+        },
+        {
+          "role": "assistant",
+          "text": "It can be internal or external. It is a small tryout before a wider release."
+        }
+      ],
+      "reviews": [
+        {
+          "entryId": "pilot",
+          "result": "hard",
+          "note": "Identified the meaning as testing after an example and needed clarification about who can participate."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-speaking-from-time-to-time-122726925",
+      "date": "2026-12-01",
+      "title": "Speaking practice with from time to time",
+      "summary": "Revisited a saved expression for something that happens sometimes and prompted the learner to repeat one sentence.",
+      "entryIds": [
+        "from-time-to-time"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "Okay. Keep doing"
+        },
+        {
+          "role": "assistant",
+          "text": "“From time to time” means “sometimes.” Say this once at your own pace: “I walk to work from time to time.”"
+        }
+      ]
     }
   ]
 }

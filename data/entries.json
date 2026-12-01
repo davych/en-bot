@@ -682,7 +682,8 @@
       "partOfSpeech": "adverbial phrase",
       "definition": "Occasionally, rather than regularly or continuously.",
       "examples": [
-        "I work from a cafe from time to time."
+        "I work from a cafe from time to time.",
+        "I walk to work from time to time."
       ],
       "notes": [
         "Describes frequency; it does not specify an exact schedule."
@@ -696,7 +697,7 @@
       ],
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
-      "updatedAt": "2026-11-27T12:51:13.529Z"
+      "updatedAt": "2026-12-01T12:27:26.925Z"
     },
     {
       "id": "onwards",
@@ -1675,6 +1676,54 @@
       ],
       "createdAt": "2026-12-01T12:23:29.888Z",
       "updatedAt": "2026-12-01T12:23:29.888Z"
+    },
+    {
+      "id": "internal-test",
+      "term": "internal test",
+      "kind": "phrase",
+      "partOfSpeech": "noun phrase",
+      "definition": "In product development, a test carried out with people inside the organization.",
+      "examples": [
+        "We ran an internal test with ten employees."
+      ],
+      "notes": [
+        "A pilot can use an internal group."
+      ],
+      "tags": [
+        "testing",
+        "product development"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "pilot",
+        "external-test"
+      ],
+      "createdAt": "2026-12-01T12:27:26.925Z",
+      "updatedAt": "2026-12-01T12:27:26.925Z"
+    },
+    {
+      "id": "external-test",
+      "term": "external test",
+      "kind": "phrase",
+      "partOfSpeech": "noun phrase",
+      "definition": "In product development, a test that involves people outside the organization.",
+      "examples": [
+        "We ran an external test with ten customers."
+      ],
+      "notes": [
+        "A pilot can use an external group."
+      ],
+      "tags": [
+        "testing",
+        "product development"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "pilot",
+        "internal-test"
+      ],
+      "createdAt": "2026-12-01T12:27:26.925Z",
+      "updatedAt": "2026-12-01T12:27:26.925Z"
     }
   ]
 }
