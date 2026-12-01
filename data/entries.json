@@ -1538,6 +1538,142 @@
       ],
       "createdAt": "2026-12-01T03:03:44.656Z",
       "updatedAt": "2026-12-01T03:03:44.656Z"
+    },
+    {
+      "id": "interrupt",
+      "term": "interrupt",
+      "kind": "word",
+      "partOfSpeech": "verb",
+      "definition": "To start speaking or doing something before another person has finished, breaking the flow of what they were doing.",
+      "examples": [
+        "Please don't interrupt me while I'm talking."
+      ],
+      "notes": [],
+      "tags": [
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "throw-someone-off",
+        "jump-in"
+      ],
+      "createdAt": "2026-12-01T12:22:06.056Z",
+      "updatedAt": "2026-12-01T12:22:06.056Z"
+    },
+    {
+      "id": "throw-someone-off",
+      "term": "throw someone off",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To make someone lose their focus, confidence, or sense of what they were doing.",
+      "examples": [
+        "The sudden interruption threw me off."
+      ],
+      "notes": [
+        "“It throws me off” is a natural way to explain how an interruption affects you."
+      ],
+      "tags": [
+        "conversation",
+        "focus"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "interrupt",
+        "finish-your-thought"
+      ],
+      "createdAt": "2026-12-01T12:22:06.056Z",
+      "updatedAt": "2026-12-01T12:22:06.056Z"
+    },
+    {
+      "id": "finish-your-thought",
+      "term": "finish your thought",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "To complete the idea you are expressing before someone else speaks or the topic changes.",
+      "examples": [
+        "Please let me finish my thought before you jump in."
+      ],
+      "notes": [
+        "Change the possessive to match the speaker, as in “finish my thought”."
+      ],
+      "tags": [
+        "conversation"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "interrupt",
+        "jump-in"
+      ],
+      "createdAt": "2026-12-01T12:22:06.056Z",
+      "updatedAt": "2026-12-01T12:22:06.056Z"
+    },
+    {
+      "id": "jump-in",
+      "term": "jump in",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To enter a conversation suddenly or start speaking while a discussion is in progress.",
+      "examples": [
+        "Please let me finish my thought before you jump in."
+      ],
+      "notes": [],
+      "tags": [
+        "conversation"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "interrupt",
+        "finish-your-thought"
+      ],
+      "createdAt": "2026-12-01T12:22:06.056Z",
+      "updatedAt": "2026-12-01T12:22:06.056Z"
+    },
+    {
+      "id": "rule-meaning-in-rule-out",
+      "term": "rule (in “rule out”)",
+      "kind": "usage",
+      "partOfSpeech": "verb in a phrasal verb",
+      "definition": "The verb rule contributes the idea of making a decision. The full phrasal verb rule out means to exclude a possibility or option.",
+      "examples": [
+        "The test results let us rule out a problem with the cable."
+      ],
+      "notes": [
+        "Learn the meaning of rule out as a whole expression."
+      ],
+      "tags": [
+        "decisions",
+        "evidence"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "rule-out",
+        "cant-rule-out"
+      ],
+      "createdAt": "2026-12-01T12:23:29.888Z",
+      "updatedAt": "2026-12-01T12:23:29.888Z"
+    },
+    {
+      "id": "a-an-before-singular-countable-noun",
+      "term": "a/an with a singular countable noun",
+      "kind": "grammar",
+      "partOfSpeech": "article pattern",
+      "definition": "Use a or an with a singular countable noun phrase when you mean one nonspecific person, thing, or instance.",
+      "examples": [
+        "We can’t rule out a server issue yet."
+      ],
+      "notes": [
+        "In “a server issue,” issue is the singular countable noun and server describes it."
+      ],
+      "tags": [
+        "articles",
+        "grammar"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "cant-rule-out"
+      ],
+      "createdAt": "2026-12-01T12:23:29.888Z",
+      "updatedAt": "2026-12-01T12:23:29.888Z"
     }
   ]
 }

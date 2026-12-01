@@ -398,6 +398,154 @@
           "text": "**Pilot** /ˈpaɪ.lət/ sounds like **PIE-luht**, with stress on the first syllable. [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/pilot)\n\n- **Flying.** A **pilot** is someone who flies an aircraft. To **pilot** an aircraft is to fly it. *The pilot landed the plane safely.* *She piloted the helicopter over the city.* [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/pilot)\n\n- **Testing.** A **pilot** is a small test to see whether something is ready for wider use. To **pilot** something is to test it with a limited group or in a limited setting. *We’re running a pilot with 20 customers.* *We’ll pilot the new feature with 20 customers before making it available to everyone.* [Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-365/frontline/scale-pilot-to-your-frontline-organization?view=o365-worldwide) · [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/pilot)\n\n- A **pilot program** is a program tried on a small scale before deciding whether to expand it. Here, **pilot** is an adjective meaning “done as a test.” *The city launched a pilot program for free weekend buses on two routes.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/pilot)"
         }
       ]
+    },
+    {
+      "id": "2026-12-01-asking-someone-to-let-me-finish-122206056",
+      "date": "2026-12-01",
+      "title": "Asking someone to let you finish speaking",
+      "summary": "Learned how to ask someone to stop interrupting and explain how interruptions affect concentration.",
+      "entryIds": [
+        "interrupt",
+        "throw-someone-off",
+        "finish-your-thought",
+        "jump-in"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "When I when I'm speaking and you all always interrupt me. So how to express do not make me stuck like when I'm speaking, you always interrupt me or the speak this"
+        },
+        {
+          "role": "assistant",
+          "text": "Please don't interrupt me while I'm talking. It throws me off."
+        },
+        {
+          "role": "assistant",
+          "text": "Please let me finish my thought before you jump in."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-speaking-practice-possibilities-122206056",
+      "date": "2026-12-01",
+      "title": "Speaking practice with possibilities",
+      "summary": "Started a spoken fill-in-the-blank exercise using an expression from the notebook about possibilities.",
+      "entryIds": [
+        "rule-out",
+        "cant-rule-out"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "In my current directory, you can find something in my source code. I need practice um, and I need you uh, show them to me, and help me practice step by step"
+        },
+        {
+          "role": "assistant",
+          "text": "Step 1. Say the whole sentence. The server might still be causing the problem. Which phrase from your notebook fits the blank? “We can’t ___ a server issue yet.”"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-speaking-feedback-possibilities-122230875",
+      "date": "2026-12-01",
+      "title": "Practicing rule out after a missed recall",
+      "summary": "Revealed rule out after the learner could not recall it and prompted them to say the full sentence.",
+      "entryIds": [
+        "rule-out",
+        "cant-rule-out"
+      ],
+      "exchanges": [
+        {
+          "role": "assistant",
+          "text": "The server might still be causing the problem. Which phrase from your notebook fits the blank? “We can’t ___ a server issue yet.”"
+        },
+        {
+          "role": "user",
+          "text": "Okay, I don't know. I have no idea"
+        },
+        {
+          "role": "assistant",
+          "text": "The phrase is “rule out.” It means to exclude a possibility. If we can’t rule something out, it’s still possible. Step 2. Say it slowly once: “We can’t rule out a server issue yet.”"
+        }
+      ],
+      "reviews": [
+        {
+          "entryId": "rule-out",
+          "result": "again",
+          "note": "The learner said they did not know the phrase before the answer was revealed."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-speaking-positive-rule-out-122329888",
+      "date": "2026-12-01",
+      "title": "Using rule out in a new situation",
+      "summary": "Reviewed the meaning of rule in rule out, corrected the article in the spoken sentence, and prompted practice with the positive form.",
+      "entryIds": [
+        "rule-out",
+        "cant-rule-out",
+        "rule-meaning-in-rule-out",
+        "a-an-before-singular-countable-noun"
+      ],
+      "exchanges": [
+        {
+          "role": "assistant",
+          "text": "Say: “We can’t rule out a server issue yet.”"
+        },
+        {
+          "role": "user",
+          "text": "We can't rule out server issue yet"
+        },
+        {
+          "role": "user",
+          "text": "What's the rule of the meaning"
+        },
+        {
+          "role": "assistant",
+          "text": "You used “rule out” correctly. Here, “rule” carries the idea of making a decision, and “rule out” means to decide something can be excluded. If we can’t rule it out, it’s still possible."
+        },
+        {
+          "role": "user",
+          "text": "Okay, Let's keep doing"
+        },
+        {
+          "role": "assistant",
+          "text": "Add “a” before “server issue” in your last sentence: “We can’t rule out a server issue yet.” Step 3. You checked the charging cable and confirmed it works. Use the same phrase to finish this sentence aloud: “We can ___ a problem with the cable.”"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-speaking-pilot-a-feature-122412136",
+      "date": "2026-12-01",
+      "title": "Speaking practice with pilot",
+      "summary": "Switched vocabulary at the learner’s request and prompted a sentence using pilot as a verb.",
+      "entryIds": [
+        "rule-out",
+        "a-an-before-singular-countable-noun",
+        "pilot"
+      ],
+      "exchanges": [
+        {
+          "role": "assistant",
+          "text": "Say, “We ruled out a server issue.”"
+        },
+        {
+          "role": "user",
+          "text": "No, no, no. I mean, uh, we can practice on some other words or phrase."
+        },
+        {
+          "role": "assistant",
+          "text": "Make sure to say “a server issue.” Now let’s try it in a new situation. Say, “We can ___ a problem with the cable,” because you checked it and it’s fine."
+        },
+        {
+          "role": "user",
+          "text": "What's? What's, what's this? I, I, I have no idea"
+        },
+        {
+          "role": "assistant",
+          "text": "The cable prompt was another example of the same phrase. Let’s switch to “pilot,” a different word from your notebook. As a verb, pilot means to try something with a small group before offering it more widely. Your team wants to try a new app with ten people. Use pilot in a sentence that starts with “We’re going to…”"
+        }
+      ]
     }
   ]
 }
