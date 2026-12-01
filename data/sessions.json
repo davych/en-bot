@@ -271,6 +271,32 @@
           "text": "**Vanish** /ˈvæn.ɪʃ/ is an intransitive verb. It means to go out of sight or stop being present, often suddenly or unexpectedly. [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/vanish)\n\n- *My draft vanished when the app crashed.*\n- *My doubts vanished when I saw the results.*\n\n**Disappear** is the more neutral word and works for gradual changes too. *The fog gradually disappeared as the sun rose.* [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/disappear)"
         }
       ]
+    },
+    {
+      "id": "2026-12-01-ambiguity-mixed-kinds-infer",
+      "date": "2026-12-01",
+      "title": "Ambiguity, mixed kinds, and infer",
+      "summary": "Learned how to describe multiple interpretations, grouped types, and conclusions drawn from evidence. Confirmed the spelling of infer.",
+      "entryIds": [
+        "ambiguity",
+        "mixed-kinds",
+        "a-mix-of",
+        "infer"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "New words: ambiguity, mixed kinds, infere"
+        },
+        {
+          "role": "user",
+          "text": "I meant infer. That was a typo."
+        },
+        {
+          "role": "assistant",
+          "text": "**Ambiguity** /ˌæm.bɪˈɡjuː.ə.ti/ (noun) means that something can be understood in more than one way. *There’s some ambiguity in “Let’s meet next Friday.” Does that mean this coming Friday or the Friday after?* [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/ambiguity)\n\n**Mixed kinds** (noun phrase) can describe several types grouped together. *The bag contains mixed kinds of candy.* **A mix of** is a natural everyday way to describe the combination. *The bag contains a mix of chocolates and gummies.* [Cambridge Dictionary on mixed](https://dictionary.cambridge.org/dictionary/english/mixed) · [Cambridge Dictionary on mix](https://dictionary.cambridge.org/dictionary/english/mix)\n\n**Infer** /ɪnˈfɝː/ (verb) means to reach a conclusion from clues or evidence. A useful pattern is **infer from [evidence] that [conclusion]**. *I inferred from the lights still being on that someone was working late.* The past tense is **inferred**, with two r’s. [Cambridge Dictionary](https://dictionary.cambridge.org/us/dictionary/english/infer)"
+        }
+      ]
     }
   ]
 }

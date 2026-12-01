@@ -1182,6 +1182,98 @@
       "relatedIds": [
         "vanish"
       ]
+    },
+    {
+      "id": "ambiguity",
+      "term": "ambiguity",
+      "kind": "word",
+      "partOfSpeech": "countable or uncountable noun",
+      "pronunciation": "/ˌæm.bɪˈɡjuː.ə.ti/",
+      "definition": "The possibility of understanding something in more than one way, or a particular instance of this.",
+      "examples": [
+        "There’s some ambiguity in “Let’s meet next Friday.” Does that mean this coming Friday or the Friday after?"
+      ],
+      "notes": [
+        "Use 'some ambiguity' for the general problem and 'ambiguities' for individual instances."
+      ],
+      "tags": [
+        "meaning",
+        "communication"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "infer"
+      ],
+      "createdAt": "2026-12-01T01:40:56.608Z",
+      "updatedAt": "2026-12-01T01:40:56.608Z"
+    },
+    {
+      "id": "mixed-kinds",
+      "term": "mixed kinds",
+      "kind": "phrase",
+      "partOfSpeech": "noun phrase",
+      "definition": "Several types of things grouped or combined together.",
+      "examples": [
+        "The bag contains mixed kinds of candy."
+      ],
+      "notes": [
+        "Use 'mixed kinds of' before saying what the types are. 'A mix of' is a natural way to describe the combination."
+      ],
+      "tags": [
+        "variety"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "a-mix-of"
+      ],
+      "createdAt": "2026-12-01T01:40:56.608Z",
+      "updatedAt": "2026-12-01T01:40:56.608Z"
+    },
+    {
+      "id": "a-mix-of",
+      "term": "a mix of",
+      "kind": "phrase",
+      "partOfSpeech": "noun phrase pattern",
+      "definition": "A combination of the things, people, or types named after 'of'.",
+      "examples": [
+        "The bag contains a mix of chocolates and gummies."
+      ],
+      "notes": [],
+      "tags": [
+        "variety"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "mixed-kinds"
+      ],
+      "createdAt": "2026-12-01T01:40:56.608Z",
+      "updatedAt": "2026-12-01T01:40:56.608Z"
+    },
+    {
+      "id": "infer",
+      "term": "infer",
+      "kind": "word",
+      "partOfSpeech": "verb",
+      "pronunciation": "/ɪnˈfɝː/",
+      "definition": "To reach a conclusion based on clues or evidence.",
+      "examples": [
+        "I inferred from the lights still being on that someone was working late."
+      ],
+      "notes": [
+        "The learner confirmed that 'infere' was a typo for 'infer'.",
+        "Use 'infer from [evidence] that [conclusion]'. The past tense 'inferred' has two r’s."
+      ],
+      "tags": [
+        "evidence",
+        "spelling"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "apparently",
+        "ambiguity"
+      ],
+      "createdAt": "2026-12-01T01:40:56.608Z",
+      "updatedAt": "2026-12-01T01:41:20.484Z"
     }
   ]
 }
