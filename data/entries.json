@@ -136,7 +136,8 @@
       "partOfSpeech": "adverbial phrase",
       "definition": "Immediately, without waiting.",
       "examples": [
-        "I'll send you the file right away."
+        "I'll send you the file right away.",
+        "Please call me right away."
       ],
       "notes": [
         "Natural in everyday and workplace conversation."
@@ -151,7 +152,7 @@
       ],
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
-      "updatedAt": "2026-11-27T12:51:13.529Z"
+      "updatedAt": "2026-12-01T12:31:13.689Z"
     },
     {
       "id": "spot",
@@ -309,10 +310,15 @@
       "partOfSpeech": "phrasal verb",
       "definition": "To discover or learn a fact or piece of information.",
       "examples": [
-        "I'll find out when the next train leaves."
+        "I'll find out when the next train leaves.",
+        "I’ll find out when the store opens.",
+        "I found out the meeting was canceled.",
+        "While researching a technical topic, I found out a few things I didn’t know.",
+        "I found out why the app was crashing."
       ],
       "notes": [
-        "Often focuses on obtaining information, whereas figure out often emphasizes understanding or solving something. Their uses can overlap."
+        "Often focuses on obtaining information, whereas figure out often emphasizes understanding or solving something. Their uses can overlap.",
+        "Use found out for information you learned in the past."
       ],
       "tags": [
         "investigation",
@@ -328,7 +334,7 @@
       ],
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
-      "updatedAt": "2026-11-27T12:51:13.529Z"
+      "updatedAt": "2026-12-01T12:31:41.398Z"
     },
     {
       "id": "send-out",
@@ -1724,6 +1730,76 @@
       ],
       "createdAt": "2026-12-01T12:27:26.925Z",
       "updatedAt": "2026-12-01T12:27:26.925Z"
+    },
+    {
+      "id": "run-into",
+      "term": "run into",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To encounter a problem, difficulty, or obstacle unexpectedly.",
+      "examples": [
+        "We ran into a problem during the pilot."
+      ],
+      "notes": [
+        "Ran into is the past form and describes a problem that already happened."
+      ],
+      "tags": [
+        "conversation",
+        "problems"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "pilot"
+      ],
+      "createdAt": "2026-12-01T12:31:13.689Z",
+      "updatedAt": "2026-12-01T12:31:13.689Z"
+    },
+    {
+      "id": "walk-to-work",
+      "term": "walk to work",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "To go to your workplace on foot.",
+      "examples": [
+        "I walk to work from time to time.",
+        "I sometimes walk to work."
+      ],
+      "notes": [
+        "Walk is the action. Work is the destination. To practice the ending, say “to work.”"
+      ],
+      "tags": [
+        "conversation",
+        "transport"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "from-time-to-time",
+        "simple-present-for-habits"
+      ],
+      "createdAt": "2026-12-01T12:31:13.689Z",
+      "updatedAt": "2026-12-01T12:31:13.689Z"
+    },
+    {
+      "id": "simple-present-for-habits",
+      "term": "simple present for habits",
+      "kind": "grammar",
+      "partOfSpeech": "verb tense",
+      "definition": "Use the simple present to describe what someone usually, regularly, or sometimes does.",
+      "examples": [
+        "I sometimes walk to work."
+      ],
+      "notes": [],
+      "tags": [
+        "grammar",
+        "frequency"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "from-time-to-time",
+        "walk-to-work"
+      ],
+      "createdAt": "2026-12-01T12:31:13.689Z",
+      "updatedAt": "2026-12-01T12:31:13.689Z"
     }
   ]
 }

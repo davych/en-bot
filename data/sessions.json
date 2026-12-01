@@ -661,6 +661,225 @@
           "text": "“From time to time” means “sometimes.” Say this once at your own pace: “I walk to work from time to time.”"
         }
       ]
+    },
+    {
+      "id": "2026-12-01-speaking-run-into-a-problem-123113689",
+      "date": "2026-12-01",
+      "title": "Speaking practice with run into",
+      "summary": "Practiced using the past form ran into for a problem that happened during a pilot.",
+      "entryIds": [
+        "run-into",
+        "pilot"
+      ],
+      "exchanges": [
+        {
+          "role": "assistant",
+          "text": "Say: “We ran into a problem during the pilot.”"
+        },
+        {
+          "role": "user",
+          "text": "We are going to have a problem during the pilot"
+        },
+        {
+          "role": "assistant",
+          "text": "Swap “going to have” with “ran into.” Try again: “We ran into a problem during the pilot.”"
+        },
+        {
+          "role": "user",
+          "text": "We ran into a problem during the pilot"
+        },
+        {
+          "role": "assistant",
+          "text": "You repeated the sentence correctly."
+        }
+      ],
+      "reviews": [
+        {
+          "entryId": "run-into",
+          "result": "hard",
+          "note": "Needed a correction on the first attempt, then said the model sentence correctly."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-speaking-walk-to-work-123113689",
+      "date": "2026-12-01",
+      "title": "Speaking about a habit with walk to work",
+      "summary": "Clarified an example of from time to time and practiced the sentence and its ending in smaller parts.",
+      "entryIds": [
+        "from-time-to-time",
+        "walk-to-work",
+        "simple-present-for-habits"
+      ],
+      "exchanges": [
+        {
+          "role": "assistant",
+          "text": "“From time to time” means sometimes. Say, “I walk to work from time to time.”"
+        },
+        {
+          "role": "user",
+          "text": "I walk to"
+        },
+        {
+          "role": "user",
+          "text": "walk to walk"
+        },
+        {
+          "role": "assistant",
+          "text": "Try saying, “I walk to work from time to time.”"
+        },
+        {
+          "role": "user",
+          "text": "I walk to work from time to time, walk to work from time to time, what's this means"
+        },
+        {
+          "role": "assistant",
+          "text": "You said it correctly. It means you sometimes go to work on foot."
+        },
+        {
+          "role": "user",
+          "text": "Sometimes go to work on foot, okay. This means uh, I'm going walk to walk from time to time"
+        },
+        {
+          "role": "user",
+          "text": ". Also, also I can say I'm going to uh, I'm going to work to work sometimes, right"
+        },
+        {
+          "role": "assistant",
+          "text": "For a habit, say “I sometimes walk to work.” Walk tells how you get there."
+        },
+        {
+          "role": "user",
+          "text": "Um, um, sometimes walk to walk"
+        },
+        {
+          "role": "assistant",
+          "text": "The last word is work. Say the one word “work.”"
+        },
+        {
+          "role": "user",
+          "text": "Work, work"
+        },
+        {
+          "role": "assistant",
+          "text": "Now say “I sometimes walk to work.”"
+        },
+        {
+          "role": "user",
+          "text": "I sometimes walk to walk"
+        },
+        {
+          "role": "assistant",
+          "text": "You got “work” on its own. Now try just the last two words, “to work.”"
+        },
+        {
+          "role": "user",
+          "text": "To work, uh no no no, I I I want to try another new round"
+        }
+      ],
+      "reviews": [
+        {
+          "entryId": "from-time-to-time",
+          "result": "hard",
+          "note": "Repeated the full model sentence and asked for its meaning."
+        },
+        {
+          "entryId": "walk-to-work",
+          "result": "hard",
+          "note": "Needed help with the last word in the full sentence and then repeated the ending “to work” correctly."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-speaking-right-away-123113689",
+      "date": "2026-12-01",
+      "title": "Speaking practice with right away",
+      "summary": "Repeated a request with right away and confirmed that it means now, without waiting.",
+      "entryIds": [
+        "right-away"
+      ],
+      "exchanges": [
+        {
+          "role": "assistant",
+          "text": "Here “right away” means immediately. Say: “Please call me right away.”"
+        },
+        {
+          "role": "user",
+          "text": "Please call me right away"
+        },
+        {
+          "role": "user",
+          "text": "So what's the meaning, uh, right away"
+        },
+        {
+          "role": "assistant",
+          "text": "You said it correctly. “Right away” means now, without waiting."
+        }
+      ],
+      "reviews": [
+        {
+          "entryId": "right-away",
+          "result": "hard",
+          "note": "Repeated the model correctly and asked for the phrase’s meaning."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-speaking-find-out-123113689",
+      "date": "2026-12-01",
+      "title": "Speaking practice with find out",
+      "summary": "Started a new round with a sentence using find out to mean learn a fact.",
+      "entryIds": [
+        "find-out"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "Okay. Next round"
+        },
+        {
+          "role": "assistant",
+          "text": "“Find out” means to learn something you didn’t know. Say this once: “I’ll find out when the store opens.”"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-using-find-out-in-research-123141398",
+      "date": "2026-12-01",
+      "title": "Using find out when researching a topic",
+      "summary": "Used find out for learning a fact and transferred the expression to a new research situation.",
+      "entryIds": [
+        "find-out"
+      ],
+      "exchanges": [
+        {
+          "role": "assistant",
+          "text": "“Find out” means learn something you didn’t know. Say: “I found out the meeting was canceled.”"
+        },
+        {
+          "role": "user",
+          "text": "I found out that meeting was canceled"
+        },
+        {
+          "role": "assistant",
+          "text": "That’s correct."
+        },
+        {
+          "role": "user",
+          "text": "So can we say, if I'm doing some research on some technical, and I find find out some new things, can I say that"
+        },
+        {
+          "role": "assistant",
+          "text": "Yes. “Find out” fits when your research helps you learn something new. “While researching a technical topic, I found out a few things I didn’t know.” A more specific example is “I found out why the app was crashing.” Use “found out” when you learned it in the past."
+        }
+      ],
+      "reviews": [
+        {
+          "entryId": "find-out",
+          "result": "good",
+          "note": "Used find out appropriately in a new research context after repeating the model sentence."
+        }
+      ]
     }
   ]
 }
