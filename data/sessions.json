@@ -546,6 +546,62 @@
           "text": "The cable prompt was another example of the same phrase. Let’s switch to “pilot,” a different word from your notebook. As a verb, pilot means to try something with a small group before offering it more widely. Your team wants to try a new app with ten people. Use pilot in a sentence that starts with “We’re going to…”"
         }
       ]
+    },
+    {
+      "id": "2026-12-01-pilot-a-new-app-meaning-122608973",
+      "date": "2026-12-01",
+      "title": "What it means to pilot an app",
+      "summary": "Distinguished pilot from rule out and explained a model sentence about testing an app with ten people.",
+      "entryIds": [
+        "pilot",
+        "rule-out"
+      ],
+      "exchanges": [
+        {
+          "role": "assistant",
+          "text": "Try this sentence: “They piloted the new system last week.” Repeat it after me."
+        },
+        {
+          "role": "user",
+          "text": "The pilot"
+        },
+        {
+          "role": "assistant",
+          "text": "“Pilot” as a verb."
+        },
+        {
+          "role": "user",
+          "text": "pilot"
+        },
+        {
+          "role": "assistant",
+          "text": "Now try: “We’re going to…” and finish it with “pilot” for testing a new app with ten people."
+        },
+        {
+          "role": "user",
+          "text": "But you just mentioned we can blank a problem with the cable. That means pilot? Right? I'm confusing"
+        },
+        {
+          "role": "assistant",
+          "text": "The example about the cable used “rule out.” Now we’re practicing “pilot.”"
+        },
+        {
+          "role": "user",
+          "text": "So what do you mean? What, what should I speak with you"
+        },
+        {
+          "role": "assistant",
+          "text": "Say: “We’re going to pilot the new app with ten people.”"
+        },
+        {
+          "role": "user",
+          "text": "What's the meaning of we are going to pilot the new app with ten people"
+        },
+        {
+          "role": "assistant",
+          "text": "It means the team plans to let ten people try the new app first, to see how well it works. Here, “pilot” means to test something with a small group."
+        }
+      ]
     }
   ]
 }
