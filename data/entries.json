@@ -1800,6 +1800,102 @@
       ],
       "createdAt": "2026-12-01T12:31:13.689Z",
       "updatedAt": "2026-12-01T12:31:13.689Z"
+    },
+    {
+      "id": "from-this-time-onward",
+      "term": "from this time onward",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "Starting now and continuing into the future.",
+      "examples": [
+        "From this time onward, all requests must be submitted in writing."
+      ],
+      "notes": [
+        "Grammatical but formal; 'from now on' is more natural in everyday conversation."
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "from-now-on",
+        "onwards"
+      ],
+      "tags": [
+        "time",
+        "progress"
+      ],
+      "createdAt": "2026-12-02T03:05:39.266Z",
+      "updatedAt": "2026-12-02T03:05:39.266Z"
+    },
+    {
+      "id": "from-now-on",
+      "term": "from now on",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "Starting now and continuing into the future.",
+      "examples": [
+        "From now on, I'll practice English every day."
+      ],
+      "notes": [
+        "A natural everyday alternative to 'from this time onward'."
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "from-this-time-onward"
+      ],
+      "tags": [
+        "time",
+        "progress"
+      ],
+      "createdAt": "2026-12-02T03:05:39.266Z",
+      "updatedAt": "2026-12-02T03:05:39.266Z"
+    },
+    {
+      "id": "moving-onward",
+      "term": "moving onward",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "Continuing ahead in a physical direction or continuing despite difficulties.",
+      "examples": [
+        "Despite the setbacks, we kept moving onward."
+      ],
+      "notes": [
+        "Can sound literary or motivational. It does not automatically mean 'from now on'."
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "moving-forward",
+        "onwards"
+      ],
+      "tags": [
+        "time",
+        "progress"
+      ],
+      "createdAt": "2026-12-02T03:05:39.266Z",
+      "updatedAt": "2026-12-02T03:05:39.266Z"
+    },
+    {
+      "id": "moving-forward",
+      "term": "moving forward",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase; adverbial phrase",
+      "definition": "Continuing to make progress; also used to introduce what will happen in the future.",
+      "examples": [
+        "We're moving forward with the project.",
+        "Moving forward, we'll review the plan every Friday."
+      ],
+      "notes": [
+        "Common in workplace discussions. The meaning depends on the sentence."
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "moving-onward",
+        "from-now-on"
+      ],
+      "tags": [
+        "time",
+        "progress"
+      ],
+      "createdAt": "2026-12-02T03:05:39.266Z",
+      "updatedAt": "2026-12-02T03:05:39.266Z"
     }
   ]
 }

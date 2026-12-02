@@ -880,6 +880,28 @@
           "note": "Used find out appropriately in a new research context after repeating the model sentence."
         }
       ]
+    },
+    {
+      "id": "2026-12-02-onward-and-moving-forward",
+      "date": "2026-12-02",
+      "title": "From now on and moving onward",
+      "summary": "Learned two onward expressions and their common alternatives, distinguishing future time from continued progress.",
+      "entryIds": [
+        "from-this-time-onward",
+        "from-now-on",
+        "moving-onward",
+        "moving-forward"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "Add new vocabulary: “from this time onward” (starting now and continuing into the future) and “moving onward” (continuing ahead)."
+        },
+        {
+          "role": "assistant",
+          "text": "**From this time onward** — an adverbial phrase meaning “starting now and continuing into the future.” It is grammatical but sounds formal. Example: “From this time onward, all requests must be submitted in writing.”\n\n**From now on** — a more natural everyday phrase with the same meaning. Example: “From now on, I'll practice English every day.”\n\n**Moving onward** — a verb phrase meaning “continuing ahead,” either physically or figuratively. It can sound literary or motivational. Example: “Despite the setbacks, we kept moving onward.” It does not automatically mean “from now on.”\n\n**Moving forward** — a common alternative for continuing to make progress; in workplace discussions, it can also mean “in the future.” Examples: “We're moving forward with the project.” “Moving forward, we'll review the plan every Friday.”"
+        }
+      ]
     }
   ]
 }
