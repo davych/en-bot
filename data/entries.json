@@ -1896,6 +1896,58 @@
       ],
       "createdAt": "2026-12-02T03:05:39.266Z",
       "updatedAt": "2026-12-02T03:05:39.266Z"
+    },
+    {
+      "id": "refund",
+      "term": "refund",
+      "kind": "word",
+      "pronunciation": "Noun: /ˈriːfʌnd/; verb: /rɪˈfʌnd/",
+      "partOfSpeech": "countable noun; verb",
+      "definition": "Money returned to someone, usually after a purchase is returned or a service is canceled; as a verb, to return money.",
+      "examples": [
+        "The store offers full refunds within 30 days.",
+        "I'd like a refund for this damaged item.",
+        "The airline refunded my ticket."
+      ],
+      "notes": [
+        "Refunds is the plural noun form of refund; it can also be the third-person singular present verb form, as in: The store refunds delivery charges.",
+        "Common noun patterns: get a refund, ask for a refund, issue a refund.",
+        "The noun has first-syllable stress (REfund); the verb has second-syllable stress (reFUND)."
+      ],
+      "tags": [
+        "shopping",
+        "money"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-02T06:53:23.598Z",
+      "updatedAt": "2026-12-02T06:53:23.598Z"
+    },
+    {
+      "id": "forge",
+      "term": "forge",
+      "kind": "word",
+      "pronunciation": "American English: /fɔːrdʒ/",
+      "partOfSpeech": "verb",
+      "definition": "To make a fake document or signature to deceive someone; to build or develop something strong, such as a relationship; or to shape metal by heating and hammering it.",
+      "examples": [
+        "Someone forged my signature on the contract.",
+        "The two teams forged a strong partnership.",
+        "The blacksmith forged a knife from steel."
+      ],
+      "notes": [
+        "The meaning depends on the object: forge a signature means fake it; forge a partnership means build it.",
+        "The relationship-building sense is often formal."
+      ],
+      "tags": [
+        "work",
+        "relationships",
+        "manufacturing"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-02T06:53:23.598Z",
+      "updatedAt": "2026-12-02T06:53:23.598Z"
     }
   ]
 }
