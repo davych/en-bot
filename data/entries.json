@@ -1948,6 +1948,71 @@
       "relatedIds": [],
       "createdAt": "2026-12-02T06:53:23.598Z",
       "updatedAt": "2026-12-02T06:53:23.598Z"
+    },
+    {
+      "id": "wise",
+      "term": "wise",
+      "kind": "word",
+      "pronunciation": "/waɪz/",
+      "partOfSpeech": "adjective",
+      "definition": "Showing good judgment when making a choice or giving advice.",
+      "examples": [
+        "It was wise to pilot the app with ten people before launching it."
+      ],
+      "notes": [],
+      "tags": [
+        "decisions"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "pilot"
+      ],
+      "createdAt": "2026-12-10T07:30:31.792Z",
+      "updatedAt": "2026-12-10T07:30:31.792Z"
+    },
+    {
+      "id": "readiness",
+      "term": "readiness",
+      "kind": "word",
+      "pronunciation": "/ˈrɛdinəs/",
+      "partOfSpeech": "uncountable noun",
+      "definition": "The state of being prepared for something.",
+      "examples": [
+        "The pilot helped us assess the team’s readiness for launch."
+      ],
+      "notes": [
+        "Start with ready, change the y to i, and add -ness to get readiness."
+      ],
+      "tags": [
+        "preparation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "ready"
+      ],
+      "createdAt": "2026-12-10T07:30:31.792Z",
+      "updatedAt": "2026-12-10T07:30:31.792Z"
+    },
+    {
+      "id": "ready",
+      "term": "ready",
+      "kind": "word",
+      "pronunciation": "/ˈrɛdi/",
+      "partOfSpeech": "adjective",
+      "definition": "Prepared for something that is about to happen.",
+      "examples": [
+        "Is the team ready for launch?"
+      ],
+      "notes": [],
+      "tags": [
+        "preparation"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "readiness"
+      ],
+      "createdAt": "2026-12-10T07:30:31.792Z",
+      "updatedAt": "2026-12-10T07:30:31.792Z"
     }
   ]
 }

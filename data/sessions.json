@@ -922,6 +922,27 @@
           "text": "**Refunds** — the plural of **refund** (noun, /ˈriːfʌnd/): money returned to you, usually because you return a purchase or cancel a service. Common patterns: **get a refund**, **ask for a refund**, and **issue a refund**.\nExample: “The store offers full refunds within 30 days.”\nExample: “I'd like a refund for this damaged item.”\n**Refund** is also a verb (/rɪˈfʌnd/), meaning to return money: “The airline refunded my ticket.” Notice the different stress: **RE**fund (noun), re**FUND** (verb).\n\n**Forge** — a verb (/fɔːrdʒ/ in American English) with several meanings:\n- **Make a fake document or signature to deceive someone:** “Someone forged my signature on the contract.”\n- **Build or develop something strong**, especially a relationship or agreement: “The two teams forged a strong partnership.” This use is often formal.\n- **Shape metal by heating and hammering it:** “The blacksmith forged a knife from steel.”\n\nContext helps: **forge a signature** means fake it; **forge a partnership** means build it."
         }
       ]
+    },
+    {
+      "id": "2026-12-10-wise-and-readiness",
+      "date": "2026-12-10",
+      "title": "Wise choices and readiness for launch",
+      "summary": "Using wise to describe a decision and forming the noun readiness from the adjective ready.",
+      "entryIds": [
+        "wise",
+        "readiness",
+        "ready"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "wise, readness"
+        },
+        {
+          "role": "assistant",
+          "text": "**Wise** /waɪz/ is an adjective meaning “showing good judgment.” *It was wise to pilot the app with ten people before launching it.*\n\nBy “readness,” I think you meant **readiness** /ˈrɛdinəs/, an uncountable noun meaning “the state of being prepared.” *The pilot helped us assess the team’s readiness for launch.*\n\n**Ready** is the adjective. *Is the team ready for launch?* To spell the noun, change the **y** in *ready* to **i** and add **-ness** → *readiness*."
+        }
+      ]
     }
   ]
 }
