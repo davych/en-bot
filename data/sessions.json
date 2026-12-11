@@ -963,6 +963,26 @@
           "text": "**benchmark** /ˈbentʃmɑrk/ (US)\n\nAs a **noun**, a benchmark is a standard you use for comparison. *The old app loads in two seconds. We use that time as our benchmark.*\n\nIn computing, a **benchmark** can also be a test that measures performance. *We ran a benchmark to see how quickly the new app loads.*\n\nAs a **verb**, to benchmark something is to measure its performance so you can compare it. *We benchmarked the new app **against** the old one on the same phone.* Here, **against** tells you which app you’re using for comparison."
         }
       ]
+    },
+    {
+      "id": "2026-12-11-reveals",
+      "date": "2026-12-11",
+      "title": "What a benchmark reveals",
+      "summary": "Used reveal to say what a benchmark shows and what a detective tells the reader. Compared when to use reveals or reveal to match the subject.",
+      "entryIds": [
+        "reveal",
+        "third-person-singular-in-the-simple-present"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "reveals"
+        },
+        {
+          "role": "assistant",
+          "text": "**Reveals** /rɪˈviːlz/ is a form of the verb **reveal**. If something reveals a fact, it makes that fact known.\n\n*This benchmark **reveals** that the app loads twice as fast after the update.*\n\n*In the last chapter, the detective **reveals** the killer’s name.*\n\nIn the simple present, one benchmark **reveals** something. With a plural subject, use **reveal**. *These benchmarks **reveal** the same improvement.*"
+        }
+      ]
     }
   ]
 }

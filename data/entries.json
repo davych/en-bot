@@ -2045,6 +2045,54 @@
       ],
       "createdAt": "2026-12-11T02:24:53.226Z",
       "updatedAt": "2026-12-11T02:24:53.226Z"
+    },
+    {
+      "id": "reveal",
+      "term": "reveal",
+      "kind": "word",
+      "pronunciation": "/rɪˈviːl/",
+      "partOfSpeech": "verb",
+      "definition": "To make something known or visible that was previously unknown or hidden.",
+      "examples": [
+        "This benchmark reveals that the app loads twice as fast after the update.",
+        "In the last chapter, the detective reveals the killer’s name."
+      ],
+      "notes": [
+        "The form “reveals” is pronounced /rɪˈviːlz/."
+      ],
+      "tags": [
+        "information"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "third-person-singular-in-the-simple-present",
+        "benchmark"
+      ],
+      "createdAt": "2026-12-11T02:26:23.804Z",
+      "updatedAt": "2026-12-11T02:26:23.804Z"
+    },
+    {
+      "id": "third-person-singular-in-the-simple-present",
+      "term": "third-person singular in the simple present",
+      "kind": "grammar",
+      "partOfSpeech": "subject–verb agreement",
+      "definition": "In the simple present, most verbs take an -s ending with he, she, it, or a singular noun as the subject. With a plural noun as the subject, use the base form.",
+      "examples": [
+        "This benchmark reveals that the app loads twice as fast after the update.",
+        "These benchmarks reveal the same improvement."
+      ],
+      "notes": [],
+      "tags": [
+        "grammar",
+        "verbs"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "reveal",
+        "simple-present-for-habits"
+      ],
+      "createdAt": "2026-12-11T02:26:23.804Z",
+      "updatedAt": "2026-12-11T02:26:23.804Z"
     }
   ]
 }
