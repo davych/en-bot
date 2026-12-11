@@ -2093,6 +2093,75 @@
       ],
       "createdAt": "2026-12-11T02:26:23.804Z",
       "updatedAt": "2026-12-11T02:26:23.804Z"
+    },
+    {
+      "id": "neither",
+      "term": "neither",
+      "kind": "word",
+      "partOfSpeech": "determiner and pronoun",
+      "pronunciation": "/ˈniːðər/ or /ˈnaɪðər/",
+      "definition": "Not one and not the other of two people or things.",
+      "examples": [
+        "We ran two tests. Neither test reveals why the app is slow.",
+        "“Which day works for you, Monday or Tuesday?” “Neither. I’m away both days.”"
+      ],
+      "notes": [
+        "Use neither before a singular noun or on its own when the two options are clear."
+      ],
+      "tags": [
+        "choices",
+        "negation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "neither-nor",
+        "neither-can-i",
+        "reveal"
+      ],
+      "createdAt": "2026-12-11T02:33:31.869Z",
+      "updatedAt": "2026-12-11T02:33:31.869Z"
+    },
+    {
+      "id": "neither-nor",
+      "term": "neither … nor …",
+      "kind": "grammar",
+      "partOfSpeech": "paired conjunction",
+      "definition": "A pair of words that links two options and says that a statement is false for each one.",
+      "examples": [
+        "Neither Monday nor Tuesday works for me."
+      ],
+      "notes": [],
+      "tags": [
+        "choices",
+        "negation"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "neither"
+      ],
+      "createdAt": "2026-12-11T02:33:31.869Z",
+      "updatedAt": "2026-12-11T02:33:31.869Z"
+    },
+    {
+      "id": "neither-can-i",
+      "term": "neither can I",
+      "kind": "phrase",
+      "partOfSpeech": "reply expressing agreement",
+      "definition": "A reply that means the speaker is also unable to do what someone has just said they cannot do.",
+      "examples": [
+        "“I can’t meet on Monday.” “Neither can I.”"
+      ],
+      "notes": [],
+      "tags": [
+        "conversation",
+        "agreement"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "neither"
+      ],
+      "createdAt": "2026-12-11T02:33:31.869Z",
+      "updatedAt": "2026-12-11T02:33:31.869Z"
     }
   ]
 }

@@ -983,6 +983,27 @@
           "text": "**Reveals** /rɪˈviːlz/ is a form of the verb **reveal**. If something reveals a fact, it makes that fact known.\n\n*This benchmark **reveals** that the app loads twice as fast after the update.*\n\n*In the last chapter, the detective **reveals** the killer’s name.*\n\nIn the simple present, one benchmark **reveals** something. With a plural subject, use **reveal**. *These benchmarks **reveal** the same improvement.*"
         }
       ]
+    },
+    {
+      "id": "2026-12-11-neither",
+      "date": "2026-12-11",
+      "title": "When neither option works",
+      "summary": "Used neither for two options, linked them with neither … nor …, and used “Neither can I” in conversation.",
+      "entryIds": [
+        "neither",
+        "neither-nor",
+        "neither-can-i"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "neither"
+        },
+        {
+          "role": "assistant",
+          "text": "**Neither** (/ˈniːðər/ or /ˈnaɪðər/) means **“not one and not the other”** when you’re talking about two things.\n\nUse **neither** before a singular noun. *We ran two tests. **Neither test reveals** why the app is slow.* You can also use it on its own. *“Which day works for you, Monday or Tuesday?” “**Neither.** I’m away both days.”*\n\nUse **neither … nor …** to name both options. *Neither Monday nor Tuesday works for me.*\n\nIn conversation, **“Neither can I”** means “I can’t do that either.” *“I can’t meet on Monday.” “Neither can I.”*"
+        }
+      ]
     }
   ]
 }
