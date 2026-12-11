@@ -1024,6 +1024,26 @@
           "text": "**Eventually** /ɪˈven.tʃu.ə.li/ is an adverb meaning **after some time or effort**. Use it when something happens after a wait or a series of attempts. For future events, it leaves the timing open.\n\n- After three failed attempts, we **eventually** got the app to start.\n- We’ll find a solution **eventually**.\n\n**Right away**, from your earlier speaking practice, means **immediately**. *I’ll send you the file right away.*"
         }
       ]
+    },
+    {
+      "id": "2026-12-11-scope-creep",
+      "date": "2026-12-11",
+      "title": "Scope creep in project work",
+      "summary": "Learned scope creep for unplanned growth in a project and scope for the work the project is expected to cover.",
+      "entryIds": [
+        "scope-creep",
+        "scope"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "scope creep"
+        },
+        {
+          "role": "assistant",
+          "text": "**Scope creep** /skoʊp kriːp/ is an uncountable noun phrase. It happens when work gets added beyond what the team agreed to do, often bit by bit, without revising the plan to account for it. [Project management glossary](https://www.cscce.org/glossary/scope-creep/)\n\n- We agreed to build a booking page. Then we kept adding user accounts, text reminders, and dashboards without updating the schedule. That’s **scope creep**.\n- We review new requests before adding them to the plan to help **prevent scope creep**.\n\n**Scope** means the work a project is expected to cover. *The scope of the first release includes a booking page and email confirmations.*"
+        }
+      ]
     }
   ]
 }

@@ -2187,6 +2187,55 @@
       ],
       "createdAt": "2026-12-11T09:17:00.795Z",
       "updatedAt": "2026-12-11T09:17:00.795Z"
+    },
+    {
+      "id": "scope-creep",
+      "term": "scope creep",
+      "kind": "phrase",
+      "partOfSpeech": "uncountable noun phrase",
+      "pronunciation": "/skoʊp kriːp/ (US)",
+      "definition": "The expansion of a project beyond the work originally agreed, without revising the plan to account for the added work.",
+      "examples": [
+        "We agreed to build a booking page. Then we kept adding user accounts, text reminders, and dashboards without updating the schedule. That’s scope creep.",
+        "We review new requests before adding them to the plan to help prevent scope creep."
+      ],
+      "notes": [
+        "Common in project discussions. The extra work often accumulates through a series of small additions."
+      ],
+      "tags": [
+        "work",
+        "projects"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "scope"
+      ],
+      "createdAt": "2026-12-11T09:43:56.561Z",
+      "updatedAt": "2026-12-11T09:43:56.561Z"
+    },
+    {
+      "id": "scope",
+      "term": "scope",
+      "kind": "word",
+      "partOfSpeech": "noun",
+      "pronunciation": "/skoʊp/ (US)",
+      "definition": "The work a project is expected to cover.",
+      "examples": [
+        "The scope of the first release includes a booking page and email confirmations."
+      ],
+      "notes": [
+        "In project discussions, use it to describe what work a project or release is expected to include."
+      ],
+      "tags": [
+        "work",
+        "projects"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "scope-creep"
+      ],
+      "createdAt": "2026-12-11T09:43:56.561Z",
+      "updatedAt": "2026-12-11T09:43:56.561Z"
     }
   ]
 }
