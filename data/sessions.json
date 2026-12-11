@@ -1006,6 +1006,25 @@
       ]
     },
     {
+      "id": "2026-12-11-groundwork",
+      "date": "2026-12-11",
+      "title": "Groundwork for a project",
+      "summary": "Learned groundwork as the preparation that makes later work possible, including its common uncountable use.",
+      "entryIds": [
+        "groundwork"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "Groundwork"
+        },
+        {
+          "role": "assistant",
+          "text": "**Groundwork** /ˈɡraʊndˌwɝːk/ (US) is a noun meaning the basic preparation or early work that makes a later plan, project, or achievement possible. It is usually uncountable, so say “some groundwork” or “the groundwork,” not “a groundwork.”\n\nExamples: “The team did the groundwork before launching the new app.” “Her research laid the groundwork for future studies.” The common pattern **lay the groundwork for something** means to prepare the way for it."
+        }
+      ]
+    },
+    {
       "id": "2026-12-11-eventually",
       "date": "2026-12-11",
       "title": "Using eventually for later outcomes",

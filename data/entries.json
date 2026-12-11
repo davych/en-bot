@@ -2164,6 +2164,30 @@
       "updatedAt": "2026-12-11T02:33:31.869Z"
     },
     {
+      "id": "groundwork",
+      "term": "groundwork",
+      "kind": "word",
+      "partOfSpeech": "noun",
+      "pronunciation": "/ˈɡraʊndˌwɝːk/ (US)",
+      "definition": "The basic preparation or early work that makes a later plan, project, or achievement possible.",
+      "examples": [
+        "The team did the groundwork before launching the new app.",
+        "Her research laid the groundwork for future studies."
+      ],
+      "notes": [
+        "Usually uncountable: say “some groundwork” or “the groundwork,” not “a groundwork.”",
+        "Often used in the expression “lay the groundwork for something.”"
+      ],
+      "tags": [
+        "work",
+        "projects"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-11T06:54:13.946Z",
+      "updatedAt": "2026-12-11T06:54:13.946Z"
+    },
+    {
       "id": "eventually",
       "term": "eventually",
       "kind": "word",
