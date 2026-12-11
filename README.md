@@ -65,10 +65,10 @@ See [the data format and example draft](docs/data-format.md) for the exact struc
 Keep the existing GitHub Pages configuration: **Deploy from a branch → main → / (root)**. Publication uses the root `index.html`, static assets in `web/`, canonical learning data in `data/`, and the root `.nojekyll` file. No custom Actions workflow, dependency installation, or build step is required.
 
 1. In **Settings → Pages**, keep **Source: Deploy from a branch**, **Branch: main**, and **Folder: / (root)**.
-2. The initial publication and routine learning-note commits and pushes to `main` are authorized. The AI publishes saved learning changes when GitHub access is available, keeping unrelated work out of the commit and push.
+2. After each learning save, the AI verifies the saved records and automatically commits and pushes all pending learning changes to `main` before replying. This includes verified lessons left local by an earlier session. Routine learning-note pushes are already authorized.
 3. GitHub Pages' built-in branch publishing updates the site after the push completes successfully.
 
-The project URL is [davych.github.io/en-bot/](https://davych.github.io/en-bot/). The latest content appears after branch publication succeeds. Learning sessions save to repository files during the conversation, then routine learning-note updates are committed and pushed without asking again for each lesson. If authentication, network access, or remote conflicts prevent a normal push, the notes remain local and the AI reports that publication has not completed. Unrelated work and repository visibility changes are outside this standing authorization.
+The latest content appears after GitHub Pages deployment succeeds. If authentication, network access, or remote conflicts prevent a push, the AI keeps the notes local, reports the blocker, and retries the pending lessons at the next learning save. Visit [the English learning notebook](https://davych.github.io/en-bot/).
 
 Published learning notes may be publicly readable; keep private material out of the published data.
 
