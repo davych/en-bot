@@ -943,6 +943,26 @@
           "text": "**Wise** /waɪz/ is an adjective meaning “showing good judgment.” *It was wise to pilot the app with ten people before launching it.*\n\nBy “readness,” I think you meant **readiness** /ˈrɛdinəs/, an uncountable noun meaning “the state of being prepared.” *The pilot helped us assess the team’s readiness for launch.*\n\n**Ready** is the adjective. *Is the team ready for launch?* To spell the noun, change the **y** in *ready* to **i** and add **-ness** → *readiness*."
         }
       ]
+    },
+    {
+      "id": "2026-12-11-benchmark",
+      "date": "2026-12-11",
+      "title": "Benchmarking an app",
+      "summary": "Used benchmark as a standard, a performance test, and a verb. Revisited against in a comparison between two apps.",
+      "entryIds": [
+        "benchmark",
+        "against"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "benchmark"
+        },
+        {
+          "role": "assistant",
+          "text": "**benchmark** /ˈbentʃmɑrk/ (US)\n\nAs a **noun**, a benchmark is a standard you use for comparison. *The old app loads in two seconds. We use that time as our benchmark.*\n\nIn computing, a **benchmark** can also be a test that measures performance. *We ran a benchmark to see how quickly the new app loads.*\n\nAs a **verb**, to benchmark something is to measure its performance so you can compare it. *We benchmarked the new app **against** the old one on the same phone.* Here, **against** tells you which app you’re using for comparison."
+        }
+      ]
     }
   ]
 }

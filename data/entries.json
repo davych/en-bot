@@ -1361,21 +1361,26 @@
         "To be honest, I’m against the new policy.",
         "We’re playing against last year’s champions.",
         "She leaned her bike against the fence.",
-        "Regular backups protect against permanent data loss."
+        "Regular backups protect against permanent data loss.",
+        "We benchmarked the new app against the old one on the same phone."
       ],
-      "notes": [],
+      "notes": [
+        "When comparing performance, “against” introduces the standard or item used for comparison."
+      ],
       "tags": [
         "prepositions",
         "opinions",
-        "competition"
+        "competition",
+        "comparison"
       ],
       "origin": "user",
       "relatedIds": [
         "against-plus-ing",
-        "to-be-honest"
+        "to-be-honest",
+        "benchmark"
       ],
       "createdAt": "2026-12-01T01:49:43.287Z",
-      "updatedAt": "2026-12-01T01:49:43.287Z"
+      "updatedAt": "2026-12-11T02:24:53.226Z"
     },
     {
       "id": "against-plus-ing",
@@ -2013,6 +2018,33 @@
       ],
       "createdAt": "2026-12-10T07:30:31.792Z",
       "updatedAt": "2026-12-10T07:30:31.792Z"
+    },
+    {
+      "id": "benchmark",
+      "term": "benchmark",
+      "kind": "word",
+      "pronunciation": "/ˈbentʃmɑrk/ (US)",
+      "partOfSpeech": "countable noun and transitive verb",
+      "definition": "A standard used for comparison, or a test that measures performance. As a verb, to measure performance so you can compare it.",
+      "examples": [
+        "The old app loads in two seconds. We use that time as our benchmark.",
+        "We ran a benchmark to see how quickly the new app loads.",
+        "We benchmarked the new app against the old one on the same phone."
+      ],
+      "notes": [
+        "When you benchmark one thing against another, the thing after “against” is your point of comparison."
+      ],
+      "tags": [
+        "comparison",
+        "performance",
+        "computing"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "against"
+      ],
+      "createdAt": "2026-12-11T02:24:53.226Z",
+      "updatedAt": "2026-12-11T02:24:53.226Z"
     }
   ]
 }
