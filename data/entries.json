@@ -2162,6 +2162,31 @@
       ],
       "createdAt": "2026-12-11T02:33:31.869Z",
       "updatedAt": "2026-12-11T02:33:31.869Z"
+    },
+    {
+      "id": "eventually",
+      "term": "eventually",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "pronunciation": "/ɪˈven.tʃu.ə.li/",
+      "definition": "At a later point, after some time or effort.",
+      "examples": [
+        "After three failed attempts, we eventually got the app to start.",
+        "We’ll find a solution eventually."
+      ],
+      "notes": [
+        "Often suggests a wait or a series of attempts.",
+        "For future events, it leaves the timing open."
+      ],
+      "tags": [
+        "time"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "right-away"
+      ],
+      "createdAt": "2026-12-11T09:17:00.795Z",
+      "updatedAt": "2026-12-11T09:17:00.795Z"
     }
   ]
 }

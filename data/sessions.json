@@ -1004,6 +1004,26 @@
           "text": "**Neither** (/ˈniːðər/ or /ˈnaɪðər/) means **“not one and not the other”** when you’re talking about two things.\n\nUse **neither** before a singular noun. *We ran two tests. **Neither test reveals** why the app is slow.* You can also use it on its own. *“Which day works for you, Monday or Tuesday?” “**Neither.** I’m away both days.”*\n\nUse **neither … nor …** to name both options. *Neither Monday nor Tuesday works for me.*\n\nIn conversation, **“Neither can I”** means “I can’t do that either.” *“I can’t meet on Monday.” “Neither can I.”*"
         }
       ]
+    },
+    {
+      "id": "2026-12-11-eventually",
+      "date": "2026-12-11",
+      "title": "Using eventually for later outcomes",
+      "summary": "Learned how eventually describes an outcome after time or effort and revisited right away.",
+      "entryIds": [
+        "eventually",
+        "right-away"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "eventually"
+        },
+        {
+          "role": "assistant",
+          "text": "**Eventually** /ɪˈven.tʃu.ə.li/ is an adverb meaning **after some time or effort**. Use it when something happens after a wait or a series of attempts. For future events, it leaves the timing open.\n\n- After three failed attempts, we **eventually** got the app to start.\n- We’ll find a solution **eventually**.\n\n**Right away**, from your earlier speaking practice, means **immediately**. *I’ll send you the file right away.*"
+        }
+      ]
     }
   ]
 }
