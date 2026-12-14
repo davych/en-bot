@@ -113,10 +113,13 @@
       "partOfSpeech": "prepositional phrase",
       "definition": "With regard to a particular aspect or way of considering something.",
       "examples": [
-        "In terms of cost, this option is better."
+        "In terms of cost, this option is better.",
+        "In terms of battery life, the cheaper laptop is better.",
+        "In terms of saving time, the train is our best option."
       ],
       "notes": [
-        "Follow it with a noun or an -ing form: in terms of cost; in terms of saving time."
+        "Follow it with a noun or an -ing form: in terms of cost; in terms of saving time.",
+        "Keep the plural “terms.” The phrase is useful when comparing options on a specific point, such as cost or battery life."
       ],
       "tags": [
         "work",
@@ -127,7 +130,8 @@
       ],
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
-      "updatedAt": "2026-11-27T12:51:13.529Z"
+      "updatedAt": "2026-12-14T07:43:30.631Z",
+      "pronunciation": "/ɪn ˈtɝmz əv/"
     },
     {
       "id": "right-away",
@@ -764,7 +768,8 @@
       "partOfSpeech": "adverbial phrase",
       "definition": "When considered in the particular way that has just been described.",
       "examples": [
-        "The tool saves us time. In that sense, it has been a success."
+        "The tool saves us time. In that sense, it has been a success.",
+        "The cheaper laptop lasts two hours longer. In that sense, it’s the better choice."
       ],
       "notes": [
         "Refers back to a specific interpretation or perspective. In terms of introduces the aspect being discussed; in that sense refers back to a way of viewing it."
@@ -779,7 +784,7 @@
       ],
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
-      "updatedAt": "2026-11-27T12:51:13.529Z"
+      "updatedAt": "2026-12-14T07:43:30.631Z"
     },
     {
       "id": "struggle-to",

@@ -1063,6 +1063,26 @@
           "text": "**Scope creep** /skoʊp kriːp/ is an uncountable noun phrase. It happens when work gets added beyond what the team agreed to do, often bit by bit, without revising the plan to account for it. [Project management glossary](https://www.cscce.org/glossary/scope-creep/)\n\n- We agreed to build a booking page. Then we kept adding user accounts, text reminders, and dashboards without updating the schedule. That’s **scope creep**.\n- We review new requests before adding them to the plan to help **prevent scope creep**.\n\n**Scope** means the work a project is expected to cover. *The scope of the first release includes a booking page and email confirmations.*"
         }
       ]
+    },
+    {
+      "id": "2026-12-14-in-terms-of",
+      "date": "2026-12-14",
+      "title": "Using “in terms of” to compare options",
+      "summary": "Reviewed how “in terms of” names a comparison criterion and how “in that sense” refers back to a point already made.",
+      "entryIds": [
+        "in-terms-of",
+        "in-that-sense"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "in terms of"
+        },
+        {
+          "role": "assistant",
+          "text": "**In terms of** /ɪn ˈtɝmz əv/ is a prepositional phrase. Use it to name the specific aspect you’re discussing or judging. In your earlier example, “In terms of cost, this option is better,” **cost** is the basis for the comparison.\n\n- “In terms of battery life, the cheaper laptop is better.”\n- “In terms of saving time, the train is our best option.”\n\nKeep the plural **terms**. After **of**, you can use a noun phrase like **battery life** or an **-ing** form like **saving time**.\n\n**In that sense** refers back to a point you’ve already made. “The cheaper laptop lasts two hours longer. In that sense, it’s the better choice.”"
+        }
+      ]
     }
   ]
 }
