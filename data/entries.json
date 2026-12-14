@@ -2265,6 +2265,80 @@
       ],
       "createdAt": "2026-12-11T09:43:56.561Z",
       "updatedAt": "2026-12-11T09:43:56.561Z"
+    },
+    {
+      "id": "come-up",
+      "term": "come up",
+      "pronunciation": "/kʌm ˈʌp/",
+      "definition": "To be mentioned in conversation, to happen unexpectedly, or to be approaching in time.",
+      "examples": [
+        "The deadline came up in the meeting.",
+        "Something came up, so I need to reschedule.",
+        "The deadline is coming up."
+      ],
+      "notes": [
+        "The past form is “came up.” When a topic is mentioned, the topic is the subject of “come up.” “Is coming up” often describes an event or deadline that is getting closer."
+      ],
+      "tags": [
+        "conversation",
+        "work",
+        "time"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "bring-up",
+        "come-up-with"
+      ],
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "createdAt": "2026-12-14T09:43:59.997Z",
+      "updatedAt": "2026-12-14T09:43:59.997Z"
+    },
+    {
+      "id": "bring-up",
+      "term": "bring up",
+      "definition": "To mention a topic or introduce it into a conversation.",
+      "examples": [
+        "Maya brought up the deadline."
+      ],
+      "notes": [
+        "With this meaning, the person who mentions the topic is the subject. The past form is “brought up.”"
+      ],
+      "tags": [
+        "conversation",
+        "work"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "come-up"
+      ],
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "createdAt": "2026-12-14T09:43:59.997Z",
+      "updatedAt": "2026-12-14T09:43:59.997Z"
+    },
+    {
+      "id": "come-up-with",
+      "term": "come up with",
+      "definition": "To think of an idea, plan, or solution.",
+      "examples": [
+        "We came up with a way to finish on time."
+      ],
+      "notes": [
+        "Put the idea, plan, or solution after “with.”"
+      ],
+      "tags": [
+        "work",
+        "problem-solving"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "come-up"
+      ],
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "createdAt": "2026-12-14T09:43:59.997Z",
+      "updatedAt": "2026-12-14T09:43:59.997Z"
     }
   ]
 }
