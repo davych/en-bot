@@ -5,6 +5,7 @@ import { selectControl, dateControl, initControls, closeControls } from './contr
 import { filterButton, initFilters, closeFilters, isFilterOpen } from './filters.js';
 import { openDialog, closeDialog, isDialogClosing } from './dialogs.js';
 import { readingText } from './reading.js';
+import { mountGame } from './game.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -37,7 +38,16 @@ try {
 const dayLabel = date => new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/Shanghai' }).format(new Date(`${date}T12:00:00+08:00`));
 const timestampDay = timestamp => new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/Shanghai' }).format(new Date(timestamp));
 const timeLabel = timestamp => new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' }).format(new Date(timestamp));
-const currentView = () => ['notebook', 'vocabulary', 'practice'].includes(location.hash.slice(1).split('/')[0]) ? location.hash.slice(1).split('/')[0] : 'notebook';
+const views = {
+  notebook: { title: 'My notebook', content: notebook },
+  vocabulary: { title: 'Vocabulary', content: vocabulary },
+  practice: { title: 'Flashcards', content: practice },
+  game: { title: 'Night Express', content: () => '<section class="express" aria-labelledby="express-title"></section>' }
+};
+function currentView() {
+  const name = location.hash.slice(1).split('/')[0];
+  return Object.hasOwn(views, name) ? name : 'notebook';
+}
 const entryById = id => entryIndex.get(id);
 const allReviews = () => latestReviews(sessions, progress.events);
 const dueEntries = () => { const latest = allReviews(); return entries.filter(entry => isDue(entry.id, latest)); };
@@ -134,7 +144,7 @@ function render(motion = '') {
   document.querySelectorAll('[data-view]').forEach(link => {
     if (link.dataset.view === view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
-  document.title = `${{ notebook: 'My notebook', vocabulary: 'Vocabulary', practice: 'Flashcards' }[view]} — en-bot`;
+  document.title = `${views[view].title} — en-bot`;
   if (!loaded) return;
   const firstPage = !renderedView;
   const entering = view !== renderedView;
@@ -142,9 +152,10 @@ function render(motion = '') {
   closeControls();
   closeFilters();
   if (entering && !firstPage) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  $('#view').innerHTML = `<div class="view-content">${view === 'notebook' ? notebook() : view === 'vocabulary' ? vocabulary() : practice()}</div>`;
+  $('#view').innerHTML = `<div class="view-content">${views[view].content()}</div>`;
   if (view === 'notebook') renderSessions({ followLink: true });
   if (view === 'vocabulary') renderVocabulary();
+  if (view === 'game') mountGame($('.express'), { entries, reviews: allReviews(), recentIds: sessions[0]?.entryIds, escape });
   renderedView = view;
   if (entering) playPageEntrance({ shell: firstPage });
   else if (motion && view === 'practice') animateIn($('.flashcard'), motion);

@@ -36,7 +36,13 @@ Georgia retains the notebook's reading voice in page titles, vocabulary, and fla
 - Vocabulary is a searchable alphabetical list, with English definitions and links to the original sessions.
 - Flashcards reveal the explanation on request. A learner supplies the rating; simply viewing a card never counts as remembering it.
 - The initial notebook stays empty until real learning material is supplied. Example prompts are labeled as prompts, and counts reflect actual records.
-- The fixed desktop rail becomes a safe-area-aware three-tab bottom navigation in the compact layout (up to 960px, including phones in landscape). The brand and refresh control share a short, non-sticky top row; duplicate practice shortcuts are omitted because the bottom tab remains available.
+- The fixed desktop rail becomes a safe-area-aware four-tab bottom navigation in the compact layout (up to 960px, including phones in landscape). The brand and refresh control share a short, non-sticky top row. Game follows Flashcards on both layouts.
+
+## Night Express
+
+The Game tab opens a journey of up to five stops drawn from saved words, phrases, phrasal verbs, and idioms. Each stop shows a definition and, when the expression occurs verbatim, a sentence with a gap. Choosing letters or words in order moves the train across the illustrated valley. The Hint button places one tile. Each unaided, error-free stop earns a star.
+
+After solving a stop, the learner can read the complete example or open the existing vocabulary dialog. At the end, the learner can replay just the stops that needed help. Switching tabs within the notebook preserves the journey until a page reload. Game results leave flashcard ratings and scheduling unchanged.
 
 ## Phone reading
 

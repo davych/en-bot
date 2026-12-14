@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 220">
+  <title>The viaduct and the little station at the end of the line</title>
+  <defs>
+    <pattern id="arches" width="108" height="48" patternUnits="userSpaceOnUse" y="173">
+      <path fill="#0b1a2e" d="M0 0h108v48H97C92 1 16 1 11 48H0Z"/>
+      <path d="M7 48c5-52 89-52 94 0M0 40h9m90 0h9M0 44h10m88 0h10" fill="none" stroke="#253c53" stroke-width="2"/>
+      <path fill="#142840" d="M0 12h8v4l-2 2v20H0Zm108 0h-8v4l2 2v20h6Z"/>
+    </pattern>
+    <radialGradient id="lamp">
+      <stop stop-color="#ffde89" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffac63" stop-opacity="0"/>
+    </radialGradient>
+    <g id="window">
+      <rect width="9" height="18" fill="#ffd187"/>
+      <path stroke="#6a463e" d="M4.5 0v18M0 6h9"/>
+    </g>
+  </defs>
+  <path fill="url(#arches)" d="M0 173h1000v47H0z"/>
+  <path fill="#091527" d="M0 173h1000v13H0z"/>
+  <path stroke="#405873" stroke-width="2" d="M0 177h1000"/>
+  <path stroke="#94b8c6" d="M0 173h1000"/>
+  <path stroke="#1d354c" stroke-width="3" stroke-dasharray="3 6" d="M0 181h1000"/>
+  <path stroke="#517087" stroke-dasharray="5 49" d="M0 185h1000"/>
+
+  <path fill="#16253a" d="M891 173v-40h96v40ZM970 113h8v18h-8Z"/>
+  <path fill="#0b172b" d="M884 135l15-19h79l18 19Z"/>
+  <path fill="#365574" d="M884 135l15-19h79l18 19-19-17h-77Z"/>
+  <path fill="#634441" d="M895 140h82v31h-82z"/>
+  <path stroke="#362c36" stroke-width="3" d="M899 141h78m-78 25h78"/>
+  <use xlink:href="#window" x="901" y="145"/>
+  <use xlink:href="#window" x="916" y="145"/>
+  <use xlink:href="#window" x="960" y="145"/>
+  <path fill="#252c42" d="M923 167v-47l17-20 17 20v47Z"/>
+  <path stroke="#0a192a" stroke-width="6" fill="none" d="m917 124 23-26 23 26"/>
+  <path stroke="#7597a7" stroke-width="1.5" fill="none" d="m915 122 25-28 25 28"/>
+  <circle cx="940" cy="121" r="8.5" fill="#ffda89" stroke="#0d1626" stroke-width="3"/>
+  <path stroke="#263347" stroke-width="1.5" fill="none" d="M940 115v6l4 2"/>
+  <path fill="#ffba6c" d="M933 145h14v22h-14Z"/>
+  <path stroke="#502f32" stroke-width="2" d="M940 145v22m-7-15h14"/>
+  <path fill="#0a1628" d="M877 140l10-8h102l10 8H877Zm6 1h4v29h-4Zm96 0h4v29h-4Z"/>
+  <path stroke="#ffcc7f" d="M879 140h117"/>
+  <path fill="#0b1729" d="M850 168h150v5H850Zm16-46h2v46h-2Zm-3-2 4-7 4 7Z"/>
+  <circle cx="867" cy="123" r="22" fill="url(#lamp)"/>
+  <path fill="#fff4c5" d="M864 120h6l-1 6h-4Z"/>
+  <path stroke="#8c8174" d="M850 168h150"/>
+</svg>

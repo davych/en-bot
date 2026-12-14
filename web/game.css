@@ -1,0 +1,189 @@
+@layer components {
+  .express {
+    --window-light: #ffdb96;
+    --key-face: #e8f0fb;
+    --key-edge: #9cadc5;
+    --key-ink: #16253a;
+    --ticket-inset: clamp(16px, 4vw, 40px);
+    max-width: 860px;
+    margin: 0 auto;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .express .notebook-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .express-route { display: flex; align-items: center; color: var(--edge); }
+  .express-route span { display: flex; align-items: center; }
+  .express-route span + span::before { content: ''; width: clamp(8px, 2vw, 24px); border-top: 1px solid var(--line); margin: 0 4px; }
+  .express-route .current, .express-route .complete { color: var(--accent); }
+  .express-route .complete svg { stroke-width: 2.5; }
+  .express .earned { color: var(--window-light); }
+  .express .earned svg { fill: currentColor; }
+
+  .express-ticket {
+    background: var(--surface-finish);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-align: center;
+  }
+  .express-ticket p { margin-inline: auto; }
+  /* All three layers meet at the rail, 173 units down a 220-unit panorama. */
+  .express-scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 220;
+    min-height: 120px;
+    overflow: hidden;
+    background: url('./night-rail.svg') right bottom / cover no-repeat,
+                url('./night-valley.svg') 56% center / cover no-repeat var(--control);
+  }
+  .express-track { position: absolute; inset: 0 max(22%, 120px) 0 2%; transform: translateX(calc(100% * var(--distance))); }
+  .express-track img { position: absolute; left: 0; bottom: 21.36%; height: 43.64%; width: auto; }
+  .express-board { padding: 12px var(--ticket-inset) 28px; }
+  .express-meta, .express-stamp, .express-instruction, .express-rule { font-size: .9375rem; color: var(--muted); }
+  .express-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+  .express-meta .button { gap: 6px; font-size: inherit; padding-block: 10px; min-height: 44px; }
+  .express .button.quiet:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px; }
+  .express-clue {
+    max-width: 44ch;
+    margin: 12px auto 0;
+    font: clamp(1.375rem, 2.4vw, 1.75rem)/1.4 var(--serif);
+    color: var(--accent-dark);
+  }
+  .express-clue p { text-wrap: balance; }
+  .express-example { color: var(--muted); font-style: italic; margin: 12px auto 0; line-height: 1.65; }
+  .express-answer, .express-bank, .express-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .express-answer { margin: 24px 0; color: var(--accent-dark); font: 1.875rem/1.35 var(--serif); }
+  .express-slot {
+    min-width: min(100%, max(2em, calc(var(--length) * .48em)));
+    max-width: 100%;
+    min-height: 1.4em;
+    border-bottom: 2px solid var(--edge);
+  }
+  .express-slot:empty { border-color: var(--window-light); }
+  .express-slot:empty ~ .express-slot { border-color: var(--edge); }
+  .spelling .express-answer { gap: 6px; }
+  .spelling .express-slot { min-width: 0; width: 1em; }
+
+  /* The perforation separates the clue from the tray without making a second card. */
+  .express-instruction {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: none;
+  }
+  .express-instruction::before, .express-instruction::after {
+    content: '';
+    flex: 1;
+    border-top: 1px dashed var(--edge);
+  }
+  .express-bank { margin: 20px auto 0; gap: 12px 10px; }
+  .express-tile {
+    min-width: 48px;
+    min-height: 52px;
+    max-width: 100%;
+    display: grid;
+    place-content: center;
+    padding: 6px 16px;
+    background: var(--key-face);
+    color: var(--key-ink);
+    border: 1px solid var(--accent-dark);
+    border-bottom: 4px solid var(--key-edge);
+    border-radius: 8px;
+    font: 1.375rem/1.3 var(--serif);
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
+  }
+  .spelling .express-tile { padding-inline: 8px; font-size: 1.625rem; }
+  .express-tile:disabled {
+    border: 1px dashed var(--line);
+    background: var(--control);
+    color: transparent;
+    opacity: 1;
+    cursor: default;
+  }
+  .express-tile.incorrect { background: var(--warning-bg); border-color: var(--warning-ink); color: var(--warning-ink); }
+  .express-tile:enabled:active { transform: translateY(2px); }
+  .express-rule { margin: 16px auto 0; text-align: center; }
+
+  .express-stamp { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-weight: 600; }
+  .express-arrival h2 { margin: 12px 0 4px; font: 400 clamp(2rem, 4vw, 2.75rem)/1.2 var(--serif); }
+  .express-definition { margin-top: 20px; font-size: 1.125rem; }
+  .express-actions { margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--edge); gap: 12px 24px; }
+  .express-actions .button { font-size: 1rem; white-space: normal; }
+  .express-recap { margin-top: 20px; }
+  .express-recap button {
+    display: grid;
+    grid-template-columns: 24px minmax(120px, 1fr) minmax(0, 2fr) 24px;
+    gap: 16px;
+    text-align: left;
+    width: 100%;
+    padding: 16px 8px;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .express-recap button:last-child { border: 0; }
+  .express-recap button:hover { background: var(--surface-hover); }
+  .express-recap button:active { background: var(--wash); }
+  .express-recap strong { color: var(--ink); font: 1.375rem/1.3 var(--serif); }
+  .express-recap svg { display: block; }
+  .express-recap + .express-actions { margin-top: 0; }
+}
+
+@layer motion {
+  @media (hover: hover) and (pointer: fine) {
+    .express-tile:enabled:not(.incorrect):hover { background: var(--accent-dark); border-bottom-color: var(--accent); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .express-track.departed { transition: transform 720ms cubic-bezier(.35, 0, .2, 1); }
+    .express-tile { transition: transform 140ms var(--motion-ease); }
+    .express-slot.placed, .express-arrival, .express-puzzle { animation: express-enter 240ms var(--motion-ease); }
+    .express-tile.incorrect { animation: express-shake 250ms ease-out; }
+    .express-stamp.earned svg { animation: express-star 500ms var(--motion-ease); }
+  }
+  @keyframes express-enter { from { opacity: .3; transform: translateY(6px); } }
+  @keyframes express-shake { 25%, 75% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+  @keyframes express-star { from { transform: rotate(-30deg); } 45% { transform: rotate(8deg) scale(1.4); } }
+}
+
+@layer responsive {
+  @media (max-width: 960px) {
+    .express .notebook-heading { display: flex; align-items: center; margin-bottom: 16px; }
+    .express-example { font-size: 1.0625rem; }
+    .express-clue { margin-top: 8px; }
+    .express-board { padding-block: 4px 24px; }
+    .express-answer { font-size: 1.625rem; margin: 16px 0 20px; }
+    .express-bank { margin-top: 16px; gap: 10px 8px; }
+  }
+  @media (max-width: 600px) {
+    .express { --ticket-inset: 16px; }
+    .express-route svg { width: 18px; height: 18px; }
+    .express-route span + span::before { margin: 0 2px; }
+    .express-answer { gap: 8px; }
+    .spelling .express-answer { font-size: clamp(1.125rem, 5.2vw, 1.5rem); gap: 4px; }
+    .express-tile { min-width: 44px; min-height: 48px; font-size: 1.25rem; padding: 6px 12px; }
+    .spelling .express-tile { font-size: 1.5rem; }
+    .express-recap button { grid-template-columns: 20px 1fr 20px; gap: 8px 12px; padding-inline: 0; }
+    .express-recap strong { grid-area: 1 / 2; }
+    .express-recap button > span:nth-child(3) { grid-area: 2 / 2 / 3 / 4; }
+    .express-actions { gap: 12px; }
+    .express-actions .button { padding-inline: 12px; }
+  }
+  @media (max-width: 380px) {
+    .express .notebook-heading h1 { font-size: 1.75rem; }
+    .express-route span + span::before { width: 4px; }
+    .express-route svg { width: 16px; height: 16px; }
+    .express-meta, .express-instruction { font-size: .875rem; }
+    .express-clue { font-size: 1.25rem; }
+  }
+}

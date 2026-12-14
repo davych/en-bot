@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260 96">
+  <title>Midnight blue steam locomotive and a carriage with golden windows</title>
+  <defs>
+    <linearGradient id="beam">
+      <stop stop-color="#fff4ae" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#ffe291" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="carriage" x2="0" y2="1">
+      <stop stop-color="#476687"/>
+      <stop offset=".15" stop-color="#213854"/>
+      <stop offset="1" stop-color="#111c31"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#ffb357"/>
+      <stop offset="1" stop-color="#fff3c3"/>
+    </linearGradient>
+    <g id="wheel">
+      <circle r="7.5" fill="#0a1022" stroke="#7791a3" stroke-width="1.4"/>
+      <circle r="5.8" fill="#88403b"/>
+      <path stroke="#111c2a" stroke-width="1.7" d="M-6 0H6M0-6V6m-4-2 8-8m0 8-8-8"/>
+      <circle r="2.2" fill="#efb776"/>
+    </g>
+    <g id="axle">
+      <circle r="4" fill="#0b182a" stroke="#60768c"/>
+      <circle r="1.5" fill="#a5b3bd"/>
+    </g>
+  </defs>
+  <!-- The smoke curls back above the carriage, leaving the mountain ridge visible. -->
+  <path fill="#d0e3ed" opacity=".34" d="M166 58q5-11-6-14-5-12-18-10-10-15-24-10-13-16-36-11Q66 4 31 8q26 1 41 12 14 10 34 8 11 12 27 9 6 10 18 9 12 1 15 12Z"/>
+  <path fill="#cddfea" opacity=".48" d="M166 57q1-9-13-10-1-8-14-6-3-9-19-9-6-8-24-8 17 9 25 10 1 8 14 8 7 8 15 7 9 1 16 8Z"/>
+  <path fill="url(#beam)" d="m183 73 77-20v43h-16l-61-20Z"/>
+  <path fill="#0b1428" d="M8 80h176v10H8zM2 58q0-4 8-4h84q7 0 7 5v2H2Zm101 0h32v24h-32Z"/>
+  <path fill="url(#carriage)" d="M6 59h91v25H6zm100 0h26v24h-26Zm23 6h48l4 5v11h-52Z"/>
+  <path fill="#0b1629" d="M103 60v-5q16-4 32 0v5Zm37 6v-4a4 4 0 0 1 8 0v4Zm20 0v-5l-4-8h19l-4 8v5ZM178 64h4v16h-4Z"/>
+  <path fill="url(#light)" d="M12 64h7v10h-7Zm10 0h7v10h-7Zm10 0h7v10h-7Zm10 0h7v10h-7Zm10 0h7v10h-7Zm10 0h7v10h-7Zm10 0h7v10h-7Zm10 0h7v10h-7ZM110 62h8v11h-8Zm10 0h8v11h-8Z"/>
+  <path stroke="#d09252" d="M6 61h91M6 77h91m9 0h26m0-10h45m-47 10h47m-31-11v11m12-11v11m-2-24h19"/>
+  <path stroke="#94b5c8" d="M5 55h91m8 0h30"/>
+  <path fill="#b95c42" d="M5 81h93v3H5zm98-1h83v4h-83ZM172 87h12l7 8h-7Z"/>
+  <path fill="#fff1bd" d="M181 69h4l1 4v3l-1 3h-4Z"/>
+  <circle cx="184" cy="74" r="7" fill="#ffe597" opacity=".23"/>
+  <g transform="translate(0 91)">
+    <use xlink:href="#axle" x="16"/>
+    <use xlink:href="#axle" x="26"/>
+    <use xlink:href="#axle" x="76"/>
+    <use xlink:href="#axle" x="86"/>
+    <use xlink:href="#axle" x="169"/>
+    <use xlink:href="#axle" x="178"/>
+  </g>
+  <g transform="translate(0 87.5)">
+    <use xlink:href="#wheel" x="116"/>
+    <use xlink:href="#wheel" x="135"/>
+    <use xlink:href="#wheel" x="154"/>
+    <path stroke="#bcc3c4" stroke-width="2" stroke-linecap="round" d="M116 2h38l10-4"/>
+  </g>
+</svg>
