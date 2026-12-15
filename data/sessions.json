@@ -1163,6 +1163,26 @@
           "text": "**In short** is a discourse marker used to introduce the main point or conclusion briefly, usually after a longer explanation.\n\n- We tested three designs, but none was reliable. **In short,** we need a new approach.\n- The train is cheaper and faster. **In short,** it's the better choice.\n\nIt often begins the summary sentence and is followed by a comma."
         }
       ]
+    },
+    {
+      "id": "2026-12-15-in-terms-of-review",
+      "date": "2026-12-15",
+      "title": "Revisiting in terms of and in that sense",
+      "summary": "Revisited how in terms of names an aspect for discussion and how in that sense refers back to a point already made.",
+      "entryIds": [
+        "in-terms-of",
+        "in-that-sense"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "in terms of"
+        },
+        {
+          "role": "assistant",
+          "text": "**In terms of + noun or -ing form** names the aspect you’re discussing or comparing.\n\n- In terms of reliability, the newer model performed better.\n- In terms of reducing costs, this plan is more effective.\n\nKeep **terms** plural.\n\n**In that sense** refers back to a point you’ve already made: “The newer model has fewer failures. In that sense, it’s more reliable.”"
+        }
+      ]
     }
   ]
 }

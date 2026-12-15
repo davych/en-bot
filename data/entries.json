@@ -115,7 +115,9 @@
       "examples": [
         "In terms of cost, this option is better.",
         "In terms of battery life, the cheaper laptop is better.",
-        "In terms of saving time, the train is our best option."
+        "In terms of saving time, the train is our best option.",
+        "In terms of reliability, the newer model performed better.",
+        "In terms of reducing costs, this plan is more effective."
       ],
       "notes": [
         "Follow it with a noun or an -ing form: in terms of cost; in terms of saving time.",
@@ -130,7 +132,7 @@
       ],
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
-      "updatedAt": "2026-12-14T07:43:30.631Z",
+      "updatedAt": "2026-12-15T06:40:53Z",
       "pronunciation": "/ɪn ˈtɝmz əv/"
     },
     {
@@ -769,7 +771,8 @@
       "definition": "When considered in the particular way that has just been described.",
       "examples": [
         "The tool saves us time. In that sense, it has been a success.",
-        "The cheaper laptop lasts two hours longer. In that sense, it’s the better choice."
+        "The cheaper laptop lasts two hours longer. In that sense, it’s the better choice.",
+        "The newer model has fewer failures. In that sense, it's more reliable."
       ],
       "notes": [
         "Refers back to a specific interpretation or perspective. In terms of introduces the aspect being discussed; in that sense refers back to a way of viewing it."
@@ -784,7 +787,7 @@
       ],
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
-      "updatedAt": "2026-12-14T07:43:30.631Z"
+      "updatedAt": "2026-12-15T06:40:53Z"
     },
     {
       "id": "struggle-to",
