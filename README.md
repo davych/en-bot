@@ -1,89 +1,105 @@
-# en-bot
+<h1 align="center">en-bot</h1>
 
-A personal English notebook that grows with your AI conversations. Bring a word, a phrase, or a question; keep the explanation, connected expressions, examples, and practice history together, organized by the date you learned them.
+<p align="center">
+  A personal English notebook that turns conversations into lessons, flashcards, and a midnight train ride.
+</p>
 
-All learning content is in English. The notebook starts empty: setup does not count as a lesson.
+<p align="center">
+  <a href="https://davych.github.io/en-bot/#notebook"><strong>Open notebook</strong></a> ·
+  <a href="https://davych.github.io/en-bot/#vocabulary">Vocabulary</a> ·
+  <a href="https://davych.github.io/en-bot/#practice">Flashcards</a> ·
+  <a href="https://davych.github.io/en-bot/#game"><strong>Play Night Express</strong></a>
+</p>
 
-## Learn in an AI session
+[![Night Express crossing a viaduct under the aurora in Follow view](docs/screenshots/night-express.png)](https://davych.github.io/en-bot/#game)
 
-Open this repository in your AI coding assistant. [AGENTS.md](AGENTS.md) tells the assistant to retrieve earlier learning, teach in English, and save both your learning input and its response before finishing the turn. No special command is needed.
+## From a conversation to a lesson
 
-For example, you can say:
+Open this repository in an AI coding assistant that follows [AGENTS.md](AGENTS.md). Start with an ordinary question.
 
-> Help me learn “follow through.”
->
-> Show me my learning notes from this week, grouped by day.
->
-> Quiz me on my saved vocabulary. Wait for my answers before explaining.
+> What does “scope creep” mean? Show me how to use it in a project meeting.
 
-New learning points introduced by the assistant are saved too. Repeated expressions share an entry, while each new lesson or practice exchange adds to the history. The capture loop checks everything explicitly taught without recursively adding every word used in an explanation.
+The assistant checks your earlier notes, explains the expression in English, and saves the exchange. If the expression comes up again, the new lesson links to the same vocabulary entry. You can revisit both conversations without losing the original context.
 
-The assistant needs repository access for this to work. The website cannot capture conversations from other chats or save them to GitHub on its own.
+| When you want to… | Open | What you’ll find |
+| --- | --- | --- |
+| Reread a lesson | [My notebook](https://davych.github.io/en-bot/#notebook) | Dated notes with up to five learning points each. Search by text or pick a date. |
+| Look up an expression | [Vocabulary](https://davych.github.io/en-bot/#vocabulary) | Definitions, examples, pronunciation when available, and links to related expressions and earlier lessons. |
+| Check your recall | [Flashcards](https://davych.github.io/en-bot/#practice) | Reveal the explanation, then rate how well you remembered it. |
+| Practice spelling and word order | [Night Express](https://davych.github.io/en-bot/#game) | Up to five stops built from your saved words and phrases. |
 
-## Browse and review
+## Night Express
 
-Revisit a date in the learning journal to reread your input, the assistant's explanations, examples, and practice feedback together. Dates use `Asia/Shanghai`. Use the vocabulary view to find related learning points, or open flashcard practice to test your recall. Dated notes and word cards are both part of the review experience. The frontend reads the same JSON records that the AI maintains.
+Read the definition, then tap the letters or words in order. **Each correct tile moves the train.** An example sentence with a gap gives you context when the saved expression appears in it verbatim.
 
-Browser flashcard progress is local to that browser. Export your review history and give the file to a repository-enabled AI session, or import it directly:
+Solve a stop without hints or mistakes to earn a star. At each stop, read the complete example or open the full note. At the end, you can replay just the stops where you needed help. Game scores leave your flashcard schedule unchanged.
 
-```sh
-npm run import-reviews -- /path/to/review-export.json
-```
+<p align="center">
+  <img src="docs/screenshots/side.png" width="49%" alt="Side view of the locomotive approaching a glowing star">
+  <img src="docs/screenshots/aerial.png" width="49%" alt="Aerial view of the carriages following the curve of the bridge">
+</p>
+<p align="center"><em>Side and Aerial views. All three images are offline captures of the game’s 3D scene with the practice controls hidden.</em></p>
 
-Each review is imported once, even if exports overlap. Local reviews are not automatically synchronized across devices; the imported results reach Pages with the next publication.
+Drag to orbit the train or use the camera button to switch views. The expand button hides navigation. On phones, the puzzle sits below the train in portrait and beside it in landscape. An illustrated scene keeps the game playable when WebGL 2 is unavailable.
 
 ## Run locally
 
-The published site needs no installation or build. For an optional local preview, use Node.js 22 or newer:
+With Node.js 22 or newer, start the local server and open the address it prints.
 
 ```sh
 npm run dev
 ```
 
-Open the address printed by the development server. To use another port:
+No dependency installation or build is required. To change the port, run `npm run dev -- --port 4174`.
 
-```sh
-npm run dev -- --port 4174
-```
+<details>
+<summary><strong>Save lessons and import flashcard reviews</strong></summary>
 
-The server serves the repository root directly. Root `index.html` loads the files in `web/` and reads learning records from `data/`, using the same layout as GitHub Pages.
+The assistant needs repository access to save a lesson. The static website cannot read unrelated chats or write to GitHub. Lessons use the `Asia/Shanghai` time zone.
 
-`npm run build` remains available as an optional portable `dist/` export containing root `index.html`, `web/`, and `data/`. `npm run validate` is an optional data check. Both are permitted engineering tools; neither is needed for branch publication. The current user preference prohibits automated tests and browser automation unless explicitly requested.
-
-## Add a session
-
-An AI can prepare a JSON draft and import it with:
+Import a draft using the [data format and example](docs/data-format.md). The importer merges repeat entries and checks references. Inspect the saved entries and session afterward.
 
 ```sh
 npm run note -- /path/to/lesson.json
 ```
 
-See [the data format and example draft](docs/data-format.md) for the exact structure. The import merges repeat terms and checks references before changing the notebook. Read the saved JSON afterward to confirm the content and links. You can also edit the JSON files directly and inspect the changes manually.
+Flashcard ratings stay in the current browser until you export them. Give the export to a repository-enabled assistant or import it directly.
 
-## Publish from the main branch
+```sh
+npm run import-reviews -- /path/to/review-export.json
+```
 
-Keep the existing GitHub Pages configuration: **Deploy from a branch → main → / (root)**. Publication uses the root `index.html`, static assets in `web/`, canonical learning data in `data/`, and the root `.nojekyll` file. No custom Actions workflow, dependency installation, or build step is required.
+Each review event is imported once, even when exports overlap. Other devices can read the imported history after publication.
 
-1. In **Settings → Pages**, keep **Source: Deploy from a branch**, **Branch: main**, and **Folder: / (root)**.
-2. After each learning save, the AI verifies the saved records and automatically commits and pushes all pending learning changes to `main` before replying. This includes verified lessons left local by an earlier session. Routine learning-note pushes are already authorized.
-3. GitHub Pages' built-in branch publishing updates the site after the push completes successfully.
+</details>
 
-The latest content appears after GitHub Pages deployment succeeds. If authentication, network access, or remote conflicts prevent a push, the AI keeps the notes local, reports the blocker, and retries the pending lessons at the next learning save. Visit [the English learning notebook](https://davych.github.io/en-bot/).
+<details>
+<summary><strong>Publish with GitHub Pages</strong></summary>
 
-Published learning notes may be publicly readable; keep private material out of the published data.
+In **Settings → Pages**, keep **Deploy from a branch → main → / (root)**. GitHub Pages serves the root `index.html`, `.nojekyll`, `web/`, and `data/` directly. No custom workflow is required.
 
-GitHub documents [publishing from a branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch).
+After a learning save, the assistant verifies the records and pushes pending learning changes to `main`. If the push fails, the lessons remain local for the next save. The live site reflects the last successful Pages deployment.
 
-## Repository map
+**Privacy matters.** Published learning notes can be public. Keep credentials and unrelated private conversations out of the data.
+
+See GitHub’s [branch publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch).
+
+</details>
+
+<details>
+<summary><strong>Explore the source and optional tools</strong></summary>
 
 | Path | Purpose |
 | --- | --- |
-| `AGENTS.md` | Persistent instructions for future AI learning sessions |
-| `index.html` | GitHub Pages entry point, served from the repository root |
-| `.nojekyll` | Static branch-publication marker |
-| `data/entries.json` | Canonical vocabulary, phrases, grammar, and usage notes |
-| `data/sessions.json` | Learning exchanges and practice history |
-| `data/schema.json` | Reference schema for learning data and imports |
-| `web/` | Static learning and review interface |
-| `scripts/` | Import tools, optional data checks, portable export, and local preview |
-| `docs/data-format.md` | Record structure and import example |
+| [AGENTS.md](AGENTS.md) | How the assistant teaches, records lessons, and preserves history |
+| [DESIGN.md](DESIGN.md) | Visual system, interactions, and mobile layouts |
+| [data/sessions.json](data/sessions.json) | Complete exchanges, dated notes, and imported review history |
+| [data/entries.json](data/entries.json) | Shared vocabulary, examples, and usage notes |
+| [data/schema.json](data/schema.json) | Record and import formats |
+| [web/](web/) | Notebook, vocabulary, flashcards, and game interface |
+| [web/express/](web/express/) | Train models, railway, landscape, camera, and WebGL shaders |
+| [scripts/](scripts/) | Local preview, imports, validation, and portable export |
+
+Run `npm run validate` to check the data or `npm run build` to create a portable copy in `dist/`. Both are optional. Automated tests and browser automation require an explicit request under the current project preferences.
+
+</details>
