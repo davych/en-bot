@@ -100,6 +100,7 @@ function puzzle(stop, escape) {
     <div class="express-answer" aria-hidden="true">${pieces}</div>
     <p class="express-instruction" role="status" aria-atomic="true"><span class="sr-only"></span><span></span></p>
     <div class="express-bank">${tiles}</div>
+    <p class="express-rule">Solve without hints or mistakes to earn a star.</p>
   </div>`;
 }
 
@@ -139,14 +140,6 @@ function results(escape) {
   </div>`;
 }
 
-function moveTrain(root, stop) {
-  const fraction = stop ? stop.used.length / stop.pieces.length : 0;
-  const distance = (journey.index + fraction) / journey.stops.length;
-  const track = root.querySelector('.express-track');
-  track.classList.toggle('departed', distance > 0);
-  track.style.setProperty('--distance', distance);
-}
-
 function updateInstruction(board, stop, feedback = '') {
   const placed = stop.used.length;
   const status = board.querySelector('.express-instruction');
@@ -178,36 +171,65 @@ function placeTile(board, stop, button, hint) {
 
 export function mountGame(root, { entries, reviews, recentIds, escape }) {
   const catalog = entries.filter(entry => playableKinds.has(entry.kind) && entry.term.trim().length > 1);
-  root.innerHTML = `<div class="notebook-heading"><h1 id="express-title">Night Express</h1>
-    ${catalog.length ? '<div class="express-route" role="img"></div>' : ''}</div>`;
   if (!catalog.length) {
     journey = null;
-    root.insertAdjacentHTML('beforeend', '<div class="empty-notebook"><h3>No stops yet.</h3><p>Save a word or phrase in your notebook to start a journey.</p><a class="button quiet" href="#notebook">Back to your notebook</a></div>');
+    root.innerHTML = '<div class="empty-notebook"><h1 id="express-title">Night Express</h1><h3>No stops yet.</h3><p>Save a word or phrase in your notebook to start a journey.</p><a class="button quiet" href="#notebook">Back to your notebook</a></div>';
     return;
   }
   if (!journey) startJourney(catalog, selectEntries(catalog, reviews, recentIds));
-  root.insertAdjacentHTML('beforeend', `<div class="express-ticket">
-    <div class="express-scene" aria-hidden="true"><div class="express-track"><img src="./web/night-train.svg" alt=""></div></div>
-    <div class="express-board"></div>
-  </div><p class="express-rule">Solve each stop without hints or mistakes to earn a star.</p>`);
+  root.classList.add('express-stage');
+  root.innerHTML = `<div class="express-scene" aria-hidden="true">
+      <div class="express-valley"><div class="express-track"><img src="./web/night-train.svg" alt=""></div></div>
+    </div>
+    <header class="express-heading">
+      <h1 id="express-title">Night Express</h1>
+      <div class="express-route" role="img" title="Solve a stop without hints or mistakes to earn a star."></div>
+      <button class="express-camera" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11H2V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg><span></span></button>
+      <button class="express-expand" aria-label="Hide navigation" title="Hide navigation" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
+      </button>
+    </header>
+    <div class="express-orbit"></div>
+    <div class="express-deck"><div class="express-board"></div></div>`;
   const board = root.querySelector('.express-board');
+  const expand = root.querySelector('.express-expand');
+  const track = root.querySelector('.express-track');
+  let scene, progress, disposed = false;
+
+  function toggleNavigation() {
+    const expanded = root.classList.toggle('expanded');
+    expand.title = expanded ? 'Show navigation' : 'Hide navigation';
+    expand.setAttribute('aria-label', expand.title);
+    expand.setAttribute('aria-pressed', String(expanded));
+  }
+  expand.addEventListener('click', toggleNavigation);
+  function exitFocus(event) {
+    if (event.key === 'Escape' && root.classList.contains('expanded') && !document.querySelector('dialog[open]')) toggleNavigation();
+  }
+  document.addEventListener('keydown', exitFocus);
+
+  function moveTrain(stop) {
+    const fraction = stop ? stop.used.length / stop.pieces.length : 0;
+    progress = (journey.index + fraction) / journey.stops.length;
+    track.classList.toggle('departed', progress > 0);
+    track.style.setProperty('--distance', progress);
+    scene?.travel(progress, journey.stops.length, Boolean(stop && earnedStar(stop)));
+  }
 
   function draw(moveFocus = false) {
     const stop = journey.stops[journey.index];
     updateRoute(root);
-    moveTrain(root, stop);
+    moveTrain(stop);
     if (!stop) board.innerHTML = results(escape);
     else if (solved(stop)) board.innerHTML = arrival(stop, escape);
     else {
       board.innerHTML = puzzle(stop, escape);
       updateInstruction(board, stop);
     }
-    root.querySelector('.express-rule').hidden = !stop || solved(stop);
+    board.scrollTop = 0;
     if (moveFocus) {
       const prompt = board.querySelector('[tabindex="-1"]');
       prompt.focus({ preventScroll: true });
-      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start', behavior: 'instant' });
-      prompt.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
   }
 
@@ -229,7 +251,7 @@ export function mountGame(root, { entries, reviews, recentIds, escape }) {
       }
       const feedback = placeTile(board, stop, tile, hint);
       if (!solved(stop)) {
-        moveTrain(root, stop);
+        moveTrain(stop);
         updateInstruction(board, stop, feedback);
         if (event.detail === 0 && button.disabled) board.querySelector('[data-tile]:enabled')?.focus();
         return;
@@ -238,4 +260,12 @@ export function mountGame(root, { entries, reviews, recentIds, escape }) {
     draw(true);
   });
   draw();
+  import('./express/scene.js').then(({ openScene }) => {
+    if (!disposed) scene = openScene(root, progress, journey.stops.length);
+  }).catch(error => console.warn('Using the illustrated Night Express scene.', error));
+  return () => {
+    disposed = true;
+    document.removeEventListener('keydown', exitFocus);
+    scene?.dispose();
+  };
 }

@@ -13,6 +13,7 @@ const searchIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" 
 const bookIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 13h15a8 8 0 0 1 8 8v32a11 11 0 0 0-11-7H11zM34 21a8 8 0 0 1 8-8h11v33H45a11 11 0 0 0-11 7M18 23h9M18 29h9M41 23h6M41 29h6"/></svg>';
 let entries = [], sessions = [], notes = [], loaded = false, loading = false;
 let renderedView = '';
+let disposeGame;
 let entryIndex = new Map(), sessionIndex = new Map();
 const SESSION_BATCH_SIZE = 12;
 let visibleSessionCount = SESSION_BATCH_SIZE;
@@ -151,11 +152,13 @@ function render(motion = '') {
   cancelPageEntrance();
   closeControls();
   closeFilters();
+  disposeGame?.();
+  disposeGame = undefined;
   if (entering && !firstPage) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   $('#view').innerHTML = `<div class="view-content">${views[view].content()}</div>`;
   if (view === 'notebook') renderSessions({ followLink: true });
   if (view === 'vocabulary') renderVocabulary();
-  if (view === 'game') mountGame($('.express'), { entries, reviews: allReviews(), recentIds: sessions[0]?.entryIds, escape });
+  if (view === 'game') disposeGame = mountGame($('.express'), { entries, reviews: allReviews(), recentIds: sessions[0]?.entryIds, escape });
   renderedView = view;
   if (entering) playPageEntrance({ shell: firstPage });
   else if (motion && view === 'practice') animateIn($('.flashcard'), motion);

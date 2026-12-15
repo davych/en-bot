@@ -40,7 +40,13 @@ Georgia retains the notebook's reading voice in page titles, vocabulary, and fla
 
 ## Night Express
 
-The Game tab opens a journey of up to five stops drawn from saved words, phrases, phrasal verbs, and idioms. Each stop shows a definition and, when the expression occurs verbatim, a sentence with a gap. Choosing letters or words in order moves the train across the illustrated valley. The Hint button places one tile. Each unaided, error-free stop earns a star.
+The Game tab opens a journey of up to five stops drawn from saved words, phrases, phrasal verbs, and idioms. Each stop shows a definition and, when the expression occurs verbatim, a sentence with a gap. Choosing letters or words in order moves the train along a curved viaduct. The Hint button places one tile. Each unaided, error-free stop earns a star.
+
+The journey fills the workspace. A full-size WebGL 2 canvas continues behind the controls. Its camera frames the train in the space left by the prompt and the navigation. Drag the scenery or focus it and use the arrow keys to orbit. The camera button cycles through Follow, Side, and Aerial views. The expand button hides the notebook navigation until the learner toggles it again or presses Escape.
+
+Phones keep the tiles within reach at the bottom in portrait. Short landscape screens put the scenery on the left and the puzzle on the right. Long explanations and results scroll inside the answer area. The scene respects display cutouts and the system motion preference.
+
+The game loads the original models and shaders in `web/express/` on demand. It releases the graphics context on exit, stops rendering when idle or hidden, and retains the illustrated train if WebGL 2 is unavailable or the context is lost. The game needs no external assets or build step.
 
 After solving a stop, the learner can read the complete example or open the existing vocabulary dialog. At the end, the learner can replay just the stops that needed help. Switching tabs within the notebook preserves the journey until a page reload. Game results leave flashcard ratings and scheduling unchanged.
 

@@ -1,57 +1,157 @@
 @layer components {
-  .express {
+  .express-stage {
     --window-light: #ffdb96;
-    --key-face: #e8f0fb;
-    --key-edge: #9cadc5;
-    --key-ink: #16253a;
-    --ticket-inset: clamp(16px, 4vw, 40px);
-    max-width: 860px;
-    margin: 0 auto;
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-  }
-  .express .notebook-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-  .express-route { display: flex; align-items: center; color: var(--edge); }
-  .express-route span { display: flex; align-items: center; }
-  .express-route span + span::before { content: ''; width: clamp(8px, 2vw, 24px); border-top: 1px solid var(--line); margin: 0 4px; }
-  .express-route .current, .express-route .complete { color: var(--accent); }
-  .express-route .complete svg { stroke-width: 2.5; }
-  .express .earned { color: var(--window-light); }
-  .express .earned svg { fill: currentColor; }
-
-  .express-ticket {
-    background: var(--surface-finish);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    text-align: center;
-  }
-  .express-ticket p { margin-inline: auto; }
-  /* All three layers meet at the rail, 173 units down a 220-unit panorama. */
-  .express-scene {
+    --key-face: #e9f2ff;
+    --key-edge: #8fa6c8;
+    --key-ink: #14243e;
+    --night: #07112a;
+    --glass: #0c1835c9;
+    --frost: #b6d4ff4d;
+    --mist: #c7d9f4;
+    --inset: clamp(20px, 3vw, 48px);
+    isolation: isolate;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    text-align: center;
+    background: var(--night);
+    font-variant-numeric: tabular-nums;
+  }
+  .express-stage p { margin-inline: auto; }
+  .express-scene, .express-scene canvas, .express-scene::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .express-scene { z-index: -1; }
+  .express-scene::after {
+    content: '';
+    background: linear-gradient(#050c24b3, transparent 15%), radial-gradient(ellipse 85% 72% at 50% 40%, transparent 56%, #050a2138);
+  }
+  .express-valley {
+    position: absolute;
     width: 100%;
     aspect-ratio: 1000 / 220;
-    min-height: 120px;
-    overflow: hidden;
+    min-height: 132px;
+    max-height: 44%;
+    top: 10%;
     background: url('./night-rail.svg') right bottom / cover no-repeat,
                 url('./night-valley.svg') 56% center / cover no-repeat var(--control);
   }
-  .express-track { position: absolute; inset: 0 max(22%, 120px) 0 2%; transform: translateX(calc(100% * var(--distance))); }
+  .has-3d .express-valley { display: none; }
+  .express-track { position: absolute; inset: 0 max(22%, 132px) 0 2%; transform: translateX(calc(100% * var(--distance))); }
   .express-track img { position: absolute; left: 0; bottom: 21.36%; height: 43.64%; width: auto; }
-  .express-board { padding: 12px var(--ticket-inset) 28px; }
-  .express-meta, .express-stamp, .express-instruction, .express-rule { font-size: .9375rem; color: var(--muted); }
-  .express-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
-  .express-meta .button { gap: 6px; font-size: inherit; padding-block: 10px; min-height: 44px; }
-  .express .button.quiet:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px; }
-  .express-clue {
-    max-width: 44ch;
-    margin: 12px auto 0;
-    font: clamp(1.375rem, 2.4vw, 1.75rem)/1.4 var(--serif);
+
+  .express-heading {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: max(16px, env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right)) 0 max(var(--inset), env(safe-area-inset-left));
+  }
+  .express-heading h1 {
+    margin-right: auto;
+    font: italic 400 clamp(1.625rem, 2.65vw, 2.5rem)/1.2 var(--serif);
+    letter-spacing: -.04em;
     color: var(--accent-dark);
+    text-shadow: 0 2px 8px var(--night);
+  }
+  .express-heading button {
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--glass);
+    border: 1px solid var(--frost);
+    color: var(--accent-dark);
+    font-size: .875rem;
+  }
+  .express-heading button:hover { border-color: var(--accent); }
+  .express-heading button:active { background: var(--wash); }
+  .express-heading svg { width: 20px; height: 20px; }
+  .express-camera { padding-inline: 14px; }
+  .express-expand[aria-pressed="true"] path:first-child,
+  .express-expand[aria-pressed="false"] path:last-child { display: none; }
+  .express-route { display: flex; align-items: center; color: #b4c6ec; margin-right: 12px; filter: drop-shadow(0 1px 3px var(--night)); }
+  .express-route span { display: flex; align-items: center; }
+  .express-route span + span::before { content: ''; width: clamp(8px, 1.4vw, 24px); border-top: 1px solid var(--frost); margin: 0 5px; }
+  .express-route .current, .express-route .complete { color: var(--accent-dark); }
+  .express-route .current svg { fill: #ffffff30; stroke-width: 2; }
+  .express-route .complete svg { stroke-width: 2.5; }
+  .express .earned { color: var(--window-light); }
+  .express .earned svg { fill: currentColor; filter: drop-shadow(0 0 5px #ffc86d80); }
+  .express-orbit {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    user-select: none;
+    touch-action: pinch-zoom;
+  }
+  .has-3d .express-orbit { cursor: grab; }
+  .has-3d .express-orbit:active { cursor: grabbing; }
+  .express-orbit:focus-visible { outline-offset: -5px; }
+  .express-orbit span {
+    padding: 4px 12px;
+    background: var(--glass);
+    border-radius: 24px;
+    color: var(--mist);
+    font-size: .8125rem;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Keep the horizon and train clear of the controls. Long lessons scroll within the deck. */
+  .express-deck {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 58%;
+    background: linear-gradient(#07112abf, #07112aed);
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .express-deck::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: min(10vh, 96px);
+    pointer-events: none;
+    background: linear-gradient(transparent, #07112abf);
+  }
+  .express-board {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 8px var(--inset) 12px;
+    scroll-padding-block: 12px;
+    scrollbar-width: thin;
+  }
+  .express-puzzle, .express-arrival { margin: 0 auto; max-width: 920px; }
+  .express-meta, .express-stamp, .express-instruction, .express-rule { font-size: .9375rem; color: var(--mist); }
+  .express-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+  .express-meta .button { gap: 6px; font-size: inherit; padding: 8px 16px; min-height: 44px; background: var(--glass); border: 1px solid var(--frost); border-radius: 24px; }
+  .express-meta .button svg { color: var(--window-light); }
+  .express .button.quiet:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px; }
+  .express-clue, .express-definition {
+    max-width: 52ch;
+    margin: 4px auto 0;
+    font: 400 clamp(1.375rem, 2.25vw, 1.875rem)/1.36 var(--serif);
+    color: var(--accent-dark);
+    text-shadow: 0 1px 6px var(--night);
   }
   .express-clue p { text-wrap: balance; }
-  .express-example { color: var(--muted); font-style: italic; margin: 12px auto 0; line-height: 1.65; }
+  .express-example { color: var(--mist); font: italic 1.125rem/1.55 var(--serif); margin: 10px auto 0; }
   .express-answer, .express-bank, .express-actions {
     display: flex;
     align-items: center;
@@ -59,81 +159,71 @@
     flex-wrap: wrap;
     gap: 12px;
   }
-  .express-answer { margin: 24px 0; color: var(--accent-dark); font: 1.875rem/1.35 var(--serif); }
+  .express-answer { margin: 16px 0; color: var(--accent-dark); font: 1.875rem/1.35 var(--serif); }
   .express-slot {
     min-width: min(100%, max(2em, calc(var(--length) * .48em)));
     max-width: 100%;
     min-height: 1.4em;
-    border-bottom: 2px solid var(--edge);
+    border-bottom: 2px solid var(--key-edge);
   }
-  .express-slot:empty { border-color: var(--window-light); }
-  .express-slot:empty ~ .express-slot { border-color: var(--edge); }
+  .express-slot:empty { border-color: var(--window-light); box-shadow: 0 5px 8px -6px var(--window-light); }
+  .express-slot:empty ~ .express-slot { border-color: var(--edge); box-shadow: none; }
   .spelling .express-answer { gap: 6px; }
   .spelling .express-slot { min-width: 0; width: 1em; }
-
-  /* The perforation separates the clue from the tray without making a second card. */
-  .express-instruction {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    max-width: none;
-  }
-  .express-instruction::before, .express-instruction::after {
-    content: '';
-    flex: 1;
-    border-top: 1px dashed var(--edge);
-  }
-  .express-bank { margin: 20px auto 0; gap: 12px 10px; }
+  .express-instruction { position: relative; display: flex; align-items: center; gap: 16px; max-width: min(100%, 600px); }
+  .express-instruction::before, .express-instruction::after { content: ''; flex: 1; border-top: 1px solid var(--frost); }
+  .express-bank { margin: 16px auto 0; gap: 12px; perspective: 700px; }
   .express-tile {
-    min-width: 48px;
-    min-height: 52px;
+    min-width: 52px;
+    min-height: 56px;
     max-width: 100%;
     display: grid;
     place-content: center;
-    padding: 6px 16px;
-    background: var(--key-face);
+    padding: 6px 20px;
+    background: linear-gradient(175deg, var(--accent-dark), var(--key-face) 54%, #c0defb);
     color: var(--key-ink);
     border: 1px solid var(--accent-dark);
-    border-bottom: 4px solid var(--key-edge);
-    border-radius: 8px;
-    font: 1.375rem/1.3 var(--serif);
+    border-bottom: 5px solid var(--key-edge);
+    border-radius: 10px;
+    box-shadow: 0 5px 9px #020a1d80;
+    font: 1.4375rem/1.3 var(--serif);
     overflow-wrap: anywhere;
     touch-action: manipulation;
   }
   .spelling .express-tile { padding-inline: 8px; font-size: 1.625rem; }
   .express-tile:disabled {
-    border: 1px dashed var(--line);
-    background: var(--control);
+    border: 1px dashed var(--frost);
+    background: #020a1d55;
     color: transparent;
     opacity: 1;
     cursor: default;
+    box-shadow: none;
   }
   .express-tile.incorrect { background: var(--warning-bg); border-color: var(--warning-ink); color: var(--warning-ink); }
-  .express-tile:enabled:active { transform: translateY(2px); }
-  .express-rule { margin: 16px auto 0; text-align: center; }
-
-  .express-stamp { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-weight: 600; }
-  .express-arrival h2 { margin: 12px 0 4px; font: 400 clamp(2rem, 4vw, 2.75rem)/1.2 var(--serif); }
-  .express-definition { margin-top: 20px; font-size: 1.125rem; }
-  .express-actions { margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--edge); gap: 12px 24px; }
+  .express-tile:enabled:active { transform: translateY(3px); }
+  .express-rule { padding-top: 12px; font-size: .875rem; }
+  .express-stamp { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-weight: 600; }
+  .express-arrival h2 { margin: 8px 0 4px; font: 400 clamp(2rem, 4vw, 2.75rem)/1.2 var(--serif); }
+  .express-definition { margin-top: 16px; font-size: 1.375rem; }
+  .express-actions { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--frost); gap: 12px 24px; }
   .express-actions .button { font-size: 1rem; white-space: normal; }
-  .express-recap { margin-top: 20px; }
+  .express-actions .button.primary { --button-finish: linear-gradient(#365685, #1b3664); border-color: #8abce5; }
+  .express-recap { margin-top: 12px; }
   .express-recap button {
     display: grid;
     grid-template-columns: 24px minmax(120px, 1fr) minmax(0, 2fr) 24px;
     gap: 16px;
     text-align: left;
     width: 100%;
-    padding: 16px 8px;
+    padding: 12px 8px;
     align-items: center;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid var(--line);
-    color: var(--muted);
+    border-bottom: 1px solid var(--frost);
+    color: var(--mist);
   }
   .express-recap button:last-child { border: 0; }
-  .express-recap button:hover { background: var(--surface-hover); }
+  .express-recap button:hover { background: var(--glass); }
   .express-recap button:active { background: var(--wash); }
   .express-recap strong { color: var(--ink); font: 1.375rem/1.3 var(--serif); }
   .express-recap svg { display: block; }
@@ -142,48 +232,94 @@
 
 @layer motion {
   @media (hover: hover) and (pointer: fine) {
-    .express-tile:enabled:not(.incorrect):hover { background: var(--accent-dark); border-bottom-color: var(--accent); }
+    .express-tile:enabled:not(.incorrect):hover { border-bottom-color: var(--accent); box-shadow: 0 4px 22px #77cbff55; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .express-track.departed { transition: transform 720ms cubic-bezier(.35, 0, .2, 1); }
-    .express-tile { transition: transform 140ms var(--motion-ease); }
+    .express-tile { transition: transform 160ms var(--motion-ease); }
+    .express-tile:enabled:not(.incorrect):hover:not(:active) { transform: translateY(-4px) rotateX(8deg); }
     .express-slot.placed, .express-arrival, .express-puzzle { animation: express-enter 240ms var(--motion-ease); }
     .express-tile.incorrect { animation: express-shake 250ms ease-out; }
     .express-stamp.earned svg { animation: express-star 500ms var(--motion-ease); }
+    .express-orbit span { animation: express-fade 400ms ease-out 3s forwards; }
   }
   @keyframes express-enter { from { opacity: .3; transform: translateY(6px); } }
   @keyframes express-shake { 25%, 75% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
   @keyframes express-star { from { transform: rotate(-30deg); } 45% { transform: rotate(8deg) scale(1.4); } }
+  @keyframes express-fade { to { opacity: 0; } }
 }
 
 @layer responsive {
+  /* Only a playable journey takes over the workspace. The other routes and
+     the empty catalog keep the notebook chrome and document scrolling. */
+  .workspace:has(.express-stage) { height: 100dvh; min-height: 0; }
+  .workspace:has(.express-stage) .topbar { display: none; }
+  main:has(.express-stage) { padding: 0; max-width: none; min-height: 0; display: flex; flex-direction: column; }
+  main:has(.express-stage) .notice { max-height: 15dvh; margin: 0; overflow: auto; padding-block: 4px; font-size: .875rem; }
+  #view:has(.express-stage), .view-content:has(.express-stage) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body:has(.express-stage.expanded) .sidebar { display: none; }
+  .workspace:has(.express-stage.expanded) { margin: 0; height: 100dvh; }
   @media (max-width: 960px) {
-    .express .notebook-heading { display: flex; align-items: center; margin-bottom: 16px; }
-    .express-example { font-size: 1.0625rem; }
-    .express-clue { margin-top: 8px; }
-    .express-board { padding-block: 4px 24px; }
-    .express-answer { font-size: 1.625rem; margin: 16px 0 20px; }
-    .express-bank { margin-top: 16px; gap: 10px 8px; }
+    body:has(.express-stage) .sidebar { display: contents; }
+    body:has(.express-stage) .brand { display: none; }
+    .workspace:has(.express-stage) { height: calc(100dvh - var(--mobile-nav-height) - env(safe-area-inset-bottom)); }
+    .workspace:has(.express-stage) .express-deck { padding-bottom: 8px; }
+    .express-stage { --inset: var(--mobile-gutter); }
+    .express-heading { padding-top: calc(8px + env(safe-area-inset-top)); gap: 8px; }
+    .express-example { font-size: 1.125rem; }
+    .express-answer { font-size: 1.625rem; margin: 12px 0; }
+    .express-bank { margin-top: 12px; gap: 10px 8px; }
+    .express-board { padding-bottom: 8px; }
+    .express-stage.expanded .express-deck { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+    .express-route { margin-right: 4px; }
+  }
+  @media (max-height: 780px), (max-width: 600px) {
+    .express-rule { padding-top: 10px; }
+    .express-answer { margin: 10px 0; }
+    .express-bank { margin-top: 12px; }
+    .express-clue { font-size: 1.375rem; }
+    .express-deck { max-height: 61%; }
   }
   @media (max-width: 600px) {
-    .express { --ticket-inset: 16px; }
-    .express-route svg { width: 18px; height: 18px; }
-    .express-route span + span::before { margin: 0 2px; }
+    .express-heading { gap: 6px; }
+    .express-heading h1 { font-size: clamp(1.25rem, 5.65vw, 1.625rem); }
+    .express-route svg { width: 16px; height: 16px; }
+    .express-route span + span::before { margin: 0 2px; width: 4px; }
+    .express-camera { padding-inline: 0; }
+    .express-camera span { display: none; }
+    .express-heading button { background: #07112a77; }
     .express-answer { gap: 8px; }
+    .express-clue { font-size: 1.3125rem; margin-top: 0; }
+    .express-meta .button { padding-inline: 12px; }
+    .express-example { margin-top: 8px; line-height: 1.4; }
     .spelling .express-answer { font-size: clamp(1.125rem, 5.2vw, 1.5rem); gap: 4px; }
     .express-tile { min-width: 44px; min-height: 48px; font-size: 1.25rem; padding: 6px 12px; }
     .spelling .express-tile { font-size: 1.5rem; }
     .express-recap button { grid-template-columns: 20px 1fr 20px; gap: 8px 12px; padding-inline: 0; }
     .express-recap strong { grid-area: 1 / 2; }
     .express-recap button > span:nth-child(3) { grid-area: 2 / 2 / 3 / 4; }
-    .express-actions { gap: 12px; }
+    .express-actions { gap: 12px; margin-top: 12px; padding-top: 12px; }
     .express-actions .button { padding-inline: 12px; }
   }
-  @media (max-width: 380px) {
-    .express .notebook-heading h1 { font-size: 1.75rem; }
-    .express-route span + span::before { width: 4px; }
-    .express-route svg { width: 16px; height: 16px; }
+  @media (max-width: 375px) {
+    .express-heading { padding-inline: 8px; gap: 4px; }
+    .express-route span + span::before { width: 0; margin-inline: 1px; }
     .express-meta, .express-instruction { font-size: .875rem; }
-    .express-clue { font-size: 1.25rem; }
+    .express-clue { font-size: 1.1875rem; }
+    .express-example { font-size: 1.0625rem; }
+  }
+  @media (max-height: 560px) and (min-aspect-ratio: 6/5) {
+    .express-stage { display: grid; grid-template-columns: 45% minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
+    .express-heading { grid-column: 1 / -1; padding-block: max(4px, env(safe-area-inset-top)) 4px; }
+    .express-heading h1 { font-size: 1.375rem; }
+    .express-deck { max-height: none; min-height: 0; justify-content: center; background: linear-gradient(90deg,#07112aba,#07112af0); }
+    .express-deck::before { inset: 0 100% 0 auto; width: 8vw; height: auto; background: linear-gradient(90deg,transparent,#07112aba); }
+    .express-board { padding-inline: 12px max(12px, env(safe-area-inset-right)); }
+    .express-orbit { min-width: 0; }
+    .express-clue, .express-definition { font-size: 1.125rem; }
+    .express-example { font-size: 1rem; margin-top: 4px; }
+    .express-answer, .spelling .express-answer { font-size: 1.25rem; margin-block: 6px; }
+    .express-tile, .spelling .express-tile { min-width: 44px; min-height: 44px; padding: 4px 10px; font-size: 1.125rem; }
+    .express-bank { gap: 8px; margin-top: 8px; }
   }
 }
