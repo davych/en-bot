@@ -112,7 +112,7 @@ export function openScene(root, progress, stops) {
   }
 
   function travel(next, count, star) {
-    if (options.signal.aborted || (flight?.to ?? state.progress) === next) return;
+    if (options.signal.aborted || (state.stops === count && (flight?.to ?? state.progress) === next)) return;
     state.stops = count;
     const duration = clamp(440 + (next-state.progress)*6000, 540, 1850);
     flight = { start: performance.now(), from: state.progress, to: next, duration, star };

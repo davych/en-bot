@@ -6,6 +6,7 @@ import { filterButton, initFilters, closeFilters, isFilterOpen } from './filters
 import { openDialog, closeDialog, isDialogClosing } from './dialogs.js';
 import { readingText } from './reading.js';
 import { mountGame } from './game.js';
+import { shuffled } from './shuffle.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -290,18 +291,29 @@ function closeEntry({ immediate = false } = {}) {
 }
 
 function startPractice() {
-  deck = [...(practiceMode === 'all' ? entries : dueEntries())];
-  // Fisher–Yates keeps every card once in a round without a biased random sort.
-  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  deck = shuffled(practiceMode === 'all' ? entries : dueEntries());
   deckIndex = 0; revealed = false; practiceStarted = true;
+}
+
+function shuffleRemainingCards() {
+  if (ratingBusy || deckIndex + 1 >= deck.length) return;
+  const remaining = shuffled(deck.slice(deckIndex), deck[deckIndex]);
+  deck = [...deck.slice(0, deckIndex), ...remaining];
+  revealed = false;
+  render('card');
+  $('[data-action="shuffle"]')?.focus({ preventScroll: true });
 }
 
 function practice() {
   if (!practiceStarted) startPractice();
   const entry = deck[deckIndex];
+  const counter = entry ? `Card ${deckIndex + 1} of ${deck.length}` : `${dueEntries().length} ready to revisit`;
+  const mode = selectControl({ id: 'practice-mode', label: 'Practice', value: practiceMode, options: [{ value: 'due', label: 'Due & new cards' }, { value: 'all', label: 'All cards' }] });
+  const shuffle = deckIndex + 1 < deck.length ? '<button class="button secondary" data-action="shuffle" title="Shuffle remaining cards">Shuffle</button>' : '';
   const actions = `<div class="practice-actions"><button class="button quiet" data-action="export" ${progress.events.length ? '' : 'disabled'}>Export review history (${progress.events.length})</button><a class="button quiet" href="#notebook">Read your notes</a></div><p class="review-note">Ratings stay in this browser. Export your review history and give the file to an AI session in this repository to save it permanently. Review intervals are simple reminders: Again now, Hard in 1 day, Good in 3 days, Easy in 7 days.</p>`;
   return heading('Flashcards', 'Recall the meaning, then reveal the note.', '', 'practice')
-    + `<div class="practice-shell"><div class="practice-top"><span>${entry ? `Card ${deckIndex + 1} of ${deck.length}` : `${dueEntries().length} ready to revisit`}</span>${selectControl({ id: 'practice-mode', label: 'Practice', value: practiceMode, options: [{ value: 'due', label: 'Due & new cards' }, { value: 'all', label: 'All cards' }] })}</div>${entry ? `<section class="flashcard" aria-live="polite"><span class="muted">${escape(entry.kind.replaceAll('-', ' '))}</span><h2 class="term">${escape(entry.term)}</h2>${entry.pronunciation ? `<p class="pronunciation">${escape(entry.pronunciation)}</p>` : ''}${revealed ? `<div class="answer"><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples[0] ? `<blockquote>${escape(entry.examples[0])}</blockquote>` : ''}<button class="button quiet" data-entry="${escape(entry.id)}">Read the full note</button></div>` : '<p class="muted">What does it mean? Try using it in a sentence.</p><button class="button primary" data-action="reveal" style="margin-top:24px">Reveal the note</button>'}</section>${revealed ? '<div class="ratings" aria-label="How well did you remember?"><button data-rating="again">Again<small>Revisit now</small></button><button data-rating="hard">Hard<small>1 day</small></button><button data-rating="good">Good<small>3 days</small></button><button data-rating="easy">Easy<small>7 days</small></button></div>' : ''}` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>${!entries.length ? 'Your cards will grow with you.' : deck.length ? 'A little more familiar.' : 'All caught up for now.'}</h3><p>${!entries.length ? 'Save your first learning point in an AI session. Your words and phrases will become cards here automatically.' : deck.length ? `You revisited ${deck.length} learning ${deck.length === 1 ? 'point' : 'points'} in this round. Your ratings are recorded in this browser.` : 'Come back when your next cards are due, or practice all your words again.'}</p>${entries.length ? '<button class="button quiet" data-action="restart">Start another round</button>' : '<a class="button quiet" href="#notebook">Back to your notebook</a>'}</div>`}${actions}</div>`;
+    + `<div class="practice-shell"><div class="practice-top"><span>${counter}</span>${shuffle}${mode}</div>`
+    + `${entry ? `<section class="flashcard" aria-live="polite"><span class="muted">${escape(entry.kind.replaceAll('-', ' '))}</span><h2 class="term">${escape(entry.term)}</h2>${entry.pronunciation ? `<p class="pronunciation">${escape(entry.pronunciation)}</p>` : ''}${revealed ? `<div class="answer"><p class="definition preserve-lines">${escape(entry.definition)}</p>${entry.examples[0] ? `<blockquote>${escape(entry.examples[0])}</blockquote>` : ''}<button class="button quiet" data-entry="${escape(entry.id)}">Read the full note</button></div>` : '<p class="muted">What does it mean? Try using it in a sentence.</p><button class="button primary" data-action="reveal" style="margin-top:24px">Reveal the note</button>'}</section>${revealed ? '<div class="ratings" aria-label="How well did you remember?"><button data-rating="again">Again<small>Revisit now</small></button><button data-rating="hard">Hard<small>1 day</small></button><button data-rating="good">Good<small>3 days</small></button><button data-rating="easy">Easy<small>7 days</small></button></div>' : ''}` : `<div class="empty-notebook"><div class="empty-symbol">${bookIcon}</div><h3>${!entries.length ? 'Your cards will grow with you.' : deck.length ? 'A little more familiar.' : 'All caught up for now.'}</h3><p>${!entries.length ? 'Save your first learning point in an AI session. Your words and phrases will become cards here automatically.' : deck.length ? `You revisited ${deck.length} learning ${deck.length === 1 ? 'point' : 'points'} in this round. Your ratings are recorded in this browser.` : 'Come back when your next cards are due, or practice all your words again.'}</p>${entries.length ? '<button class="button quiet" data-action="restart">Start another round</button>' : '<a class="button quiet" href="#notebook">Back to your notebook</a>'}</div>`}${actions}</div>`;
 }
 
 function mergeStoredProgress() {
@@ -318,7 +330,7 @@ async function rate(result) {
   const entry = deck[deckIndex];
   if (ratingBusy || !entry || !revealed || !Object.hasOwn(intervals, result)) return;
   ratingBusy = true;
-  document.querySelectorAll('[data-rating]').forEach(button => { button.disabled = true; });
+  document.querySelectorAll('[data-rating], [data-action="shuffle"]').forEach(button => { button.disabled = true; });
   progress.events.push({ id: crypto.randomUUID(), entryId: entry.id, result, reviewedAt: new Date().toISOString() });
   if (storageAvailable) {
     try {
@@ -368,6 +380,7 @@ document.addEventListener('click', event => {
   if (action === 'retry') refresh(true);
   if (action === 'reveal') { revealed = true; render('reveal'); $('.ratings button')?.focus(); }
   if (action === 'restart') { startPractice(); render('card'); }
+  if (action === 'shuffle') shuffleRemainingCards();
   if (action === 'export') exportReviews();
   if (action === 'earlier-sessions') {
     const previousCount = $('#session-results').querySelectorAll('.session').length;

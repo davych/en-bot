@@ -25,12 +25,14 @@ The assistant checks your earlier notes, explains the expression in English, and
 | --- | --- | --- |
 | Reread a lesson | [My notebook](https://davych.github.io/en-bot/#notebook) | Dated notes with up to five learning points each. Search by text or pick a date. |
 | Look up an expression | [Vocabulary](https://davych.github.io/en-bot/#vocabulary) | Definitions, examples, pronunciation when available, and links to related expressions and earlier lessons. |
-| Check your recall | [Flashcards](https://davych.github.io/en-bot/#practice) | Reveal the explanation, then rate how well you remembered it. |
+| Check your recall | [Flashcards](https://davych.github.io/en-bot/#practice) | Reveal the note and rate your recall. **Shuffle** reorders only the cards you still have to rate. |
 | Practice spelling and word order | [Night Express](https://davych.github.io/en-bot/#game) | Up to five stops built from your saved words and phrases. |
 
 ## Night Express
 
 Read the definition, then tap the letters or words in order. **Each correct tile moves the train.** An example sentence with a gap gives you context when the saved expression appears in it verbatim.
+
+Each new journey draws from words and phrases you haven't seen in this cycle. **Shuffle** skips the current puzzle and deals fresh stops while keeping the stars you've earned. The counter includes skipped puzzles. Once you've seen the whole collection, the next journey starts a new cycle.
 
 Solve a stop without hints or mistakes to earn a star. At each stop, read the complete example or open the full note. At the end, you can replay just the stops where you needed help. Game scores leave your flashcard schedule unchanged.
 

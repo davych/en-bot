@@ -1,41 +1,54 @@
 import { readingText } from './reading.js';
+import { shuffled } from './shuffle.js';
 
 const stopsPerJourney = 5;
+const seenKey = 'en-bot:game:seen:v1';
 const playableKinds = new Set(['word', 'phrase', 'phrasal-verb', 'idiom']);
 const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1Z"/></svg>';
 const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg>';
 const bulb = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8ZM10 21h4"/></svg>';
+const shuffleIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg>';
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
 
 // Like the flashcard deck, the current journey survives switching notebook sections.
 let journey;
+let seen;
 
-function shuffled(items) {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
+function loadSeen() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(seenKey));
+    if (Array.isArray(saved)) return new Set(saved);
+  } catch {
+    // Private browsing or unreadable storage can still use a fresh in-memory cycle.
   }
-  return result;
+  return new Set();
 }
 
-function selectEntries(catalog, reviews, recentIds = []) {
-  const previous = new Set(journey?.stops.map(stop => stop.entry.id));
-  function priority(entry) {
-    if (previous.has(entry.id)) return 4;
-    const rating = reviews.get(entry.id)?.result;
-    if (rating === 'again' || rating === 'hard') return 0;
-    if (!rating && recentIds.includes(entry.id)) return 1;
-    return rating ? 3 : 2;
+function rememberStop(id) {
+  if (seen.has(id)) return;
+  seen.add(id);
+  try {
+    localStorage.setItem(seenKey, JSON.stringify([...seen]));
+  } catch {
+    // Keep rotating through the catalog for the lifetime of this tab.
   }
-  const ranked = shuffled(catalog).sort((a, b) => priority(a) - priority(b));
-  const words = ranked.filter(entry => entry.kind === 'word');
-  const phrases = ranked.filter(entry => entry.kind !== 'word');
-  const selected = [];
-  while (selected.length < stopsPerJourney && (words.length || phrases.length)) {
-    const [preferred, fallback] = selected.length % 2 === 0 ? [phrases, words] : [words, phrases];
-    selected.push(preferred.shift() || fallback.shift());
+}
+
+function selectEntries(catalog, { reviews, recentIds = [], count = stopsPerJourney }) {
+  const available = catalog.filter(entry => !seen.has(entry.id));
+  if (!available.length) {
+    const lastId = [...seen].at(-1);
+    seen.clear();
+    return shuffled(catalog, catalog.find(entry => entry.id === lastId)).slice(0, count);
   }
+  const pool = shuffled(available);
+  const selected = pool.slice(0, count);
+  if (!reviews) return selected;
+
+  // Reserve at most one spot for a difficult or newly collected expression.
+  const focus = pool.find(entry => ['again', 'hard'].includes(reviews.get(entry.id)?.result))
+    ?? pool.find(entry => !reviews.has(entry.id) && recentIds.includes(entry.id));
+  if (focus && !selected.includes(focus)) selected[Math.floor(Math.random() * selected.length)] = focus;
   return selected;
 }
 
@@ -62,9 +75,10 @@ function makeStop(entry, extras) {
   return { entry, pieces, tiles, spelling, used: [], perfect: true, ...makeClues(entry) };
 }
 
-function startJourney(catalog, selected) {
+function startJourney(catalog, selected, { completed = [], retry = false } = {}) {
   const extras = [...new Set(catalog.flatMap(entry => entry.term.split(/\s+/)).filter(word => /^[a-z]+$/.test(word)))];
-  journey = { stops: selected.map(entry => makeStop(entry, extras)), index: 0 };
+  const upcoming = selected.map(entry => makeStop(entry, extras));
+  journey = { stops: [...completed, ...upcoming], index: completed.length, retry };
 }
 
 const solved = stop => stop.used.length === stop.pieces.length;
@@ -83,7 +97,7 @@ function updateRoute(root) {
   }).join('');
 }
 
-function puzzle(stop, escape) {
+function puzzle(stop, escape, total) {
   const pieces = stop.pieces.map((piece, i) => {
     const placed = i < stop.used.length;
     return `<span class="express-slot" style="--length:${piece.length}">${placed ? escape(piece) : ''}</span>`;
@@ -91,8 +105,13 @@ function puzzle(stop, escape) {
   const tiles = stop.tiles.map((tile, i) =>
     `<button class="express-tile" data-tile="${i}" ${stop.used.includes(i) ? 'disabled' : ''}>${escape(tile)}</button>`
   ).join('');
+  const canShuffle = !journey.retry && seen.size < total;
   return `<div class="express-puzzle ${stop.spelling ? 'spelling' : ''}">
-    <div class="express-meta"><span>Stop ${journey.index + 1} of ${journey.stops.length} · ${escape(stop.entry.kind.replaceAll('-', ' '))}</span>
+    <div class="express-meta">
+      <span>Stop ${journey.index + 1} of ${journey.stops.length} · ${escape(stop.entry.kind.replaceAll('-', ' '))}
+        <small>${journey.retry ? 'Retry' : `${seen.size} of ${total} seen`}</small>
+      </span>
+      ${canShuffle ? `<button class="button quiet" data-play="shuffle" title="Skip this stop and shuffle the remaining stops">${shuffleIcon} Shuffle</button>` : ''}
       <button class="button quiet" data-play="hint" title="Place the next tile">${bulb} Hint</button>
     </div>
     <div class="express-clue" tabindex="-1">${readingText(stop.clue)}</div>
@@ -176,7 +195,14 @@ export function mountGame(root, { entries, reviews, recentIds, escape }) {
     root.innerHTML = '<div class="empty-notebook"><h1 id="express-title">Night Express</h1><h3>No stops yet.</h3><p>Save a word or phrase in your notebook to start a journey.</p><a class="button quiet" href="#notebook">Back to your notebook</a></div>';
     return;
   }
-  if (!journey) startJourney(catalog, selectEntries(catalog, reviews, recentIds));
+  const playableIds = new Set(catalog.map(entry => entry.id));
+  seen ??= loadSeen();
+  for (const id of seen) {
+    if (!playableIds.has(id)) seen.delete(id);
+  }
+  if (!journey || journey.stops.some(stop => !playableIds.has(stop.entry.id))) {
+    startJourney(catalog, selectEntries(catalog, { reviews, recentIds }));
+  }
   root.classList.add('express-stage');
   root.innerHTML = `<div class="express-scene" aria-hidden="true">
       <div class="express-valley"><div class="express-track"><img src="./web/night-train.svg" alt=""></div></div>
@@ -223,7 +249,8 @@ export function mountGame(root, { entries, reviews, recentIds, escape }) {
     if (!stop) board.innerHTML = results(escape);
     else if (solved(stop)) board.innerHTML = arrival(stop, escape);
     else {
-      board.innerHTML = puzzle(stop, escape);
+      if (!journey.retry) rememberStop(stop.entry.id);
+      board.innerHTML = puzzle(stop, escape, catalog.length);
       updateInstruction(board, stop);
     }
     board.scrollTop = 0;
@@ -238,9 +265,15 @@ export function mountGame(root, { entries, reviews, recentIds, escape }) {
     if (!button || button.disabled) return;
     const action = button.dataset.play;
     const stop = journey.stops[journey.index];
-    if (action === 'new') startJourney(catalog, selectEntries(catalog, reviews));
-    else if (action === 'retry') startJourney(catalog, journey.stops.filter(item => !item.perfect).map(item => item.entry));
-    else if (action === 'next') journey.index++;
+    if (action === 'new') startJourney(catalog, selectEntries(catalog, { reviews }));
+    else if (action === 'shuffle') {
+      const completed = journey.stops.slice(0, journey.index);
+      const selected = selectEntries(catalog, { count: stopsPerJourney - completed.length });
+      startJourney(catalog, selected, { completed });
+    } else if (action === 'retry') {
+      const missed = journey.stops.filter(item => !item.perfect).map(item => item.entry);
+      startJourney(catalog, missed, { retry: true });
+    } else if (action === 'next') journey.index++;
     else {
       const hint = action === 'hint';
       let tile = button;

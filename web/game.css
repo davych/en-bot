@@ -139,9 +139,11 @@
   }
   .express-puzzle, .express-arrival { margin: 0 auto; max-width: 920px; }
   .express-meta, .express-stamp, .express-instruction, .express-rule { font-size: .9375rem; color: var(--mist); }
-  .express-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+  .express-meta { display: flex; align-items: center; gap: 8px; text-align: left; line-height: 1.35; }
+  .express-meta > span { margin-right: auto; }
+  .express-meta small { display: block; font-size: .8125rem; }
   .express-meta .button { gap: 6px; font-size: inherit; padding: 8px 16px; min-height: 44px; background: var(--glass); border: 1px solid var(--frost); border-radius: 24px; }
-  .express-meta .button svg { color: var(--window-light); }
+  .express-meta [data-play="hint"] svg { color: var(--window-light); }
   .express .button.quiet:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px; }
   .express-clue, .express-definition {
     max-width: 52ch;
@@ -290,7 +292,6 @@
     .express-heading button { background: #07112a77; }
     .express-answer { gap: 8px; }
     .express-clue { font-size: 1.3125rem; margin-top: 0; }
-    .express-meta .button { padding-inline: 12px; }
     .express-example { margin-top: 8px; line-height: 1.4; }
     .spelling .express-answer { font-size: clamp(1.125rem, 5.2vw, 1.5rem); gap: 4px; }
     .express-tile { min-width: 44px; min-height: 48px; font-size: 1.25rem; padding: 6px 12px; }
@@ -300,6 +301,10 @@
     .express-recap button > span:nth-child(3) { grid-area: 2 / 2 / 3 / 4; }
     .express-actions { gap: 12px; margin-top: 12px; padding-top: 12px; }
     .express-actions .button { padding-inline: 12px; }
+  }
+  @media (max-width: 600px), (max-height: 560px) and (min-aspect-ratio: 6/5) {
+    .express-meta .button { padding-inline: 12px; }
+    .express-meta .button svg { display: none; }
   }
   @media (max-width: 375px) {
     .express-heading { padding-inline: 8px; gap: 4px; }

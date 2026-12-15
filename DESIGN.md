@@ -48,7 +48,9 @@ Phones keep the tiles within reach at the bottom in portrait. Short landscape sc
 
 The game loads the original models and shaders in `web/express/` on demand. It releases the graphics context on exit, stops rendering when idle or hidden, and retains the illustrated train if WebGL 2 is unavailable or the context is lost. The game needs no external assets or build step.
 
-After solving a stop, the learner can read the complete example or open the existing vocabulary dialog. At the end, the learner can replay just the stops that needed help. Switching tabs within the notebook preserves the journey until a page reload. Game results leave flashcard ratings and scheduling unchanged.
+Shuffle replaces the current puzzle and the remaining stops while preserving completed stops. Each puzzle counts as seen when it appears. The game draws from unseen entries until the cycle ends. Browser storage keeps the seen list across reloads when available. Switching tabs within the notebook preserves the journey until a page reload.
+
+After solving a stop, the learner can read the complete example or open the existing vocabulary dialog. At the end, the learner can replay just the stops that needed help. Replays leave the seen list unchanged. Game results leave flashcard ratings and scheduling unchanged.
 
 ## Phone reading
 
