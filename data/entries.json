@@ -2274,7 +2274,10 @@
       "examples": [
         "The deadline came up in the meeting.",
         "Something came up, so I need to reschedule.",
-        "The deadline is coming up."
+        "The deadline is coming up.",
+        "Something came up, so I arrived later than planned.",
+        "The meeting is coming up next week.",
+        "Your idea came up during our discussion."
       ],
       "notes": [
         "The past form is “came up.” When a topic is mentioned, the topic is the subject of “come up.” “Is coming up” often describes an event or deadline that is getting closer."
@@ -2292,7 +2295,7 @@
       "kind": "phrasal-verb",
       "partOfSpeech": "phrasal verb",
       "createdAt": "2026-12-14T09:43:59.997Z",
-      "updatedAt": "2026-12-14T09:43:59.997Z"
+      "updatedAt": "2026-12-15T02:04:25.653Z"
     },
     {
       "id": "bring-up",
@@ -2339,6 +2342,55 @@
       "partOfSpeech": "phrasal verb",
       "createdAt": "2026-12-14T09:43:59.997Z",
       "updatedAt": "2026-12-14T09:43:59.997Z"
+    },
+    {
+      "id": "later-than",
+      "term": "later than",
+      "kind": "phrase",
+      "partOfSpeech": "comparative phrase",
+      "definition": "After a particular time or after the time of another event.",
+      "examples": [
+        "The meeting started later than 3 p.m.",
+        "I arrived later than planned."
+      ],
+      "notes": [
+        "Use later than to compare when something happens with a time, event, or plan."
+      ],
+      "tags": [
+        "time",
+        "comparison"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "no-later-than",
+        "afterwards",
+        "afterward"
+      ],
+      "createdAt": "2026-12-15T02:04:25.653Z",
+      "updatedAt": "2026-12-15T02:04:25.653Z"
+    },
+    {
+      "id": "no-later-than",
+      "term": "no later than",
+      "kind": "phrase",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "At or before a stated time or deadline.",
+      "examples": [
+        "Please send the report no later than Friday."
+      ],
+      "notes": [
+        "The stated deadline is included."
+      ],
+      "tags": [
+        "time",
+        "deadlines"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "later-than"
+      ],
+      "createdAt": "2026-12-15T02:04:25.653Z",
+      "updatedAt": "2026-12-15T02:04:25.653Z"
     }
   ]
 }
