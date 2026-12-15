@@ -1183,6 +1183,27 @@
           "text": "**In terms of + noun or -ing form** names the aspect you’re discussing or comparing.\n\n- In terms of reliability, the newer model performed better.\n- In terms of reducing costs, this plan is more effective.\n\nKeep **terms** plural.\n\n**In that sense** refers back to a point you’ve already made: “The newer model has fewer failures. In that sense, it’s more reliable.”"
         }
       ]
+    },
+    {
+      "id": "2026-12-15-withdraw-checkpoint-suspended",
+      "date": "2026-12-15",
+      "title": "Withdrawal, progress checks, and suspended status",
+      "summary": "Learned the meanings and common uses of withdraw, checkpoint, and suspended.",
+      "entryIds": [
+        "withdraw",
+        "checkpoint",
+        "suspended"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "### **Withdraw,** checkpoint, Suspended"
+        },
+        {
+          "role": "assistant",
+          "text": "**withdraw** /wɪðˈdrɔː/ *(verb)* means to take or remove something, especially money or an application, or to leave an activity or situation. Common patterns include **withdraw money from an account** and **withdraw from a competition**. Examples: “She withdrew $100 from her account.” “He withdrew from the race before the final round.”\n\n**checkpoint** /ˈtʃek.pɔɪnt/ *(countable noun)* is a place where people or vehicles are checked, or a point in a process where progress or status is reviewed. In project work, it usually means a planned review point. Examples: “We had to show our passports at the checkpoint.” “Let’s use Friday’s meeting as a checkpoint for the project.”\n\n**suspended** /səˈspen.dɪd/ *(adjective; also a past participle)* describes something temporarily stopped or someone prevented from continuing. It can also mean hanging freely from above. Examples: “The account was suspended after several failed login attempts.” “Train service was suspended because of the storm.” “A lamp was suspended above the table.” For the stopped-status meaning, it commonly appears after **be**: “The service was suspended.”"
+        }
+      ]
     }
   ]
 }

@@ -2438,6 +2438,76 @@
       "relatedIds": [],
       "createdAt": "2026-12-15T06:38:52Z",
       "updatedAt": "2026-12-15T06:38:52Z"
+    },
+    {
+      "id": "withdraw",
+      "term": "withdraw",
+      "kind": "word",
+      "pronunciation": "/wɪðˈdrɔː/",
+      "partOfSpeech": "verb",
+      "definition": "To take or remove something, especially money or an application, or to leave an activity or situation.",
+      "examples": [
+        "She withdrew $100 from her account.",
+        "He withdrew from the race before the final round."
+      ],
+      "notes": [
+        "Common patterns: withdraw money from an account; withdraw from a competition, discussion, or situation."
+      ],
+      "tags": [
+        "actions",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-15T08:41:03.000Z",
+      "updatedAt": "2026-12-15T08:41:03.000Z"
+    },
+    {
+      "id": "checkpoint",
+      "term": "checkpoint",
+      "kind": "word",
+      "pronunciation": "/ˈtʃek.pɔɪnt/",
+      "partOfSpeech": "countable noun",
+      "definition": "A place where people or vehicles are stopped and checked, or a point in a process where progress or status is reviewed.",
+      "examples": [
+        "We had to show our passports at the checkpoint.",
+        "Let's use Friday's meeting as a checkpoint for the project."
+      ],
+      "notes": [
+        "In work or project contexts, it usually means a planned review point rather than a physical place."
+      ],
+      "tags": [
+        "travel",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-15T08:41:03.000Z",
+      "updatedAt": "2026-12-15T08:41:03.000Z"
+    },
+    {
+      "id": "suspended",
+      "term": "suspended",
+      "kind": "word",
+      "pronunciation": "/səˈspen.dɪd/",
+      "partOfSpeech": "adjective; past participle",
+      "definition": "Temporarily stopped or prevented from continuing; it can also describe something hanging freely from above.",
+      "examples": [
+        "The account was suspended after several failed login attempts.",
+        "Train service was suspended because of the storm.",
+        "A lamp was suspended above the table."
+      ],
+      "notes": [
+        "For a stopped service or restricted account, it commonly appears after be: 'The service was suspended.'"
+      ],
+      "tags": [
+        "status",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-15T08:41:03.000Z",
+      "updatedAt": "2026-12-15T08:41:03.000Z"
     }
   ]
 }
