@@ -2391,6 +2391,28 @@
       ],
       "createdAt": "2026-12-15T02:04:25.653Z",
       "updatedAt": "2026-12-15T02:04:25.653Z"
+    },
+    {
+      "id": "finish-out",
+      "term": "finish out",
+      "kind": "phrasal-verb",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To complete the remainder of a defined period or commitment that is already underway, especially by continuing until its end.",
+      "examples": [
+        "She decided to finish out the school year before moving.",
+        "He'll finish out his contract in June."
+      ],
+      "notes": [
+        "Pattern: finish out + a period or commitment. Common objects include a season, year, term, contract, or shift. The phrase often highlights completing the rest of a defined span."
+      ],
+      "tags": [
+        "time",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-15T06:34:16Z",
+      "updatedAt": "2026-12-15T06:34:16Z"
     }
   ]
 }
