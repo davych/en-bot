@@ -1144,6 +1144,25 @@
           "text": "**Finish out** is a phrasal verb meaning to complete the remaining part of a period or commitment that is already underway, often by staying with it until its end.\n\nPattern: **finish out + a period or commitment**.\n\n- She decided to finish out the school year before moving.\n- He'll finish out his contract in June.\n\nIt is especially natural with a season, year, term, contract, or shift."
         }
       ]
+    },
+    {
+      "id": "2026-12-15-in-short",
+      "date": "2026-12-15",
+      "title": "Using in short to summarize",
+      "summary": "Learned to use in short to introduce the main point or conclusion briefly.",
+      "entryIds": [
+        "in-short"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "in short"
+        },
+        {
+          "role": "assistant",
+          "text": "**In short** is a discourse marker used to introduce the main point or conclusion briefly, usually after a longer explanation.\n\n- We tested three designs, but none was reliable. **In short,** we need a new approach.\n- The train is cheaper and faster. **In short,** it's the better choice.\n\nIt often begins the summary sentence and is followed by a comma."
+        }
+      ]
     }
   ]
 }

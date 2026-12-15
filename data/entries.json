@@ -2413,6 +2413,28 @@
       "relatedIds": [],
       "createdAt": "2026-12-15T06:34:16Z",
       "updatedAt": "2026-12-15T06:34:16Z"
+    },
+    {
+      "id": "in-short",
+      "term": "in short",
+      "kind": "phrase",
+      "partOfSpeech": "discourse marker",
+      "definition": "Used to introduce a brief statement of the main point or conclusion after a longer explanation.",
+      "examples": [
+        "We tested three designs, but none was reliable. In short, we need a new approach.",
+        "The train is cheaper and faster. In short, it's the better choice."
+      ],
+      "notes": [
+        "Often begins the summary sentence and is followed by a comma."
+      ],
+      "tags": [
+        "discussion",
+        "writing"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-15T06:38:52Z",
+      "updatedAt": "2026-12-15T06:38:52Z"
     }
   ]
 }
