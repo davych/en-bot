@@ -2588,7 +2588,8 @@
       "definition": "Used to say that something is true for both of the options or situations being discussed.",
       "examples": [
         "We can meet online or in person. Either way, we’ll need an agenda.",
-        "“Monday or Tuesday?” “I’m fine either way.”"
+        "“Monday or Tuesday?” “I’m fine either way.”",
+        "The event can be indoors or outdoors. Either way, it starts at noon."
       ],
       "notes": [
         "It can introduce a sentence or appear at the end of a clause.",
@@ -2600,10 +2601,60 @@
       ],
       "origin": "user",
       "relatedIds": [
-        "whatever-side"
+        "whatever-side",
+        "regardless",
+        "regardless-of"
       ],
       "createdAt": "2026-12-21T03:03:23.623Z",
-      "updatedAt": "2026-12-21T03:03:23.623Z"
+      "updatedAt": "2026-12-21T03:05:44.484Z"
+    },
+    {
+      "id": "regardless",
+      "term": "regardless",
+      "kind": "word",
+      "pronunciation": "/rɪˈɡɑːrd.ləs/ (US)",
+      "partOfSpeech": "adverb",
+      "definition": "Used to say that a circumstance does not change what happens or what someone decides to do.",
+      "examples": [
+        "It might rain, but we’ll hold the event regardless."
+      ],
+      "notes": [
+        "When the circumstance is already clear, use regardless on its own, often at the end of a clause."
+      ],
+      "tags": [
+        "decisions",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "regardless-of",
+        "either-way"
+      ],
+      "createdAt": "2026-12-21T03:05:44.484Z",
+      "updatedAt": "2026-12-21T03:05:44.484Z"
+    },
+    {
+      "id": "regardless-of",
+      "term": "regardless of",
+      "kind": "phrase",
+      "partOfSpeech": "prepositional phrase",
+      "definition": "Used before the factor that has no effect on a decision, result, or situation.",
+      "examples": [
+        "The event is open to everyone, regardless of age."
+      ],
+      "notes": [],
+      "tags": [
+        "decisions",
+        "conditions"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "regardless",
+        "either-way",
+        "whatever-side"
+      ],
+      "createdAt": "2026-12-21T03:05:44.484Z",
+      "updatedAt": "2026-12-21T03:05:44.484Z"
     }
   ]
 }

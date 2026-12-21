@@ -1244,6 +1244,27 @@
           "text": "**Either way** (/ˈiːðər weɪ/ or /ˈaɪðər weɪ/) is an adverbial phrase. Use it when something is true for both of the options or situations you’re talking about.\n\n*We can meet online or in person. Either way, we’ll need an agenda.*\n\nIn conversation, **I’m fine either way** means both options work for you. *“Monday or Tuesday?” “I’m fine either way.”*"
         }
       ]
+    },
+    {
+      "id": "2026-12-21-regardless",
+      "date": "2026-12-21",
+      "title": "Regardless and regardless of",
+      "summary": "Learned how to use regardless on its own, name a factor with regardless of, and connect both patterns to either way.",
+      "entryIds": [
+        "regardless",
+        "regardless-of",
+        "either-way"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "regardless"
+        },
+        {
+          "role": "assistant",
+          "text": "**Regardless** /rɪˈɡɑːrd.ləs/ (US) is an adverb. Use it when a circumstance doesn’t change what happens or what you decide to do. When the circumstance is clear, **regardless** can stand on its own.\n\n*It might rain, but we’ll hold the event regardless.*\n\nUse **regardless of** to name the factor that makes no difference. *The event is open to everyone, regardless of age.*\n\nYour earlier phrase **either way** points back to two possibilities and says the same thing is true in both. *The event can be indoors or outdoors. Either way, it starts at noon.*"
+        }
+      ]
     }
   ]
 }
