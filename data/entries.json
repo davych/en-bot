@@ -3046,6 +3046,31 @@
       ],
       "createdAt": "2026-12-21T03:19:17.212Z",
       "updatedAt": "2026-12-21T03:19:17.212Z"
+    },
+    {
+      "id": "over-the-weekend",
+      "term": "over the weekend",
+      "kind": "phrase",
+      "pronunciation": "/ˌoʊ.vɚ ðə ˈwiːk.end/ (US)",
+      "partOfSpeech": "prepositional phrase used as a time expression",
+      "definition": "During a particular weekend.",
+      "examples": [
+        "I finished the report over the weekend.",
+        "I’ll work on the backport over the weekend."
+      ],
+      "notes": [
+        "The verb tense and context tell you whether the weekend is past or upcoming.",
+        "The phrase can describe a single event or an activity spread across the weekend."
+      ],
+      "tags": [
+        "time",
+        "prepositions",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-21T05:44:41.309Z",
+      "updatedAt": "2026-12-21T05:44:41.309Z"
     }
   ]
 }
