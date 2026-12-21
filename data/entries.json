@@ -2655,6 +2655,101 @@
       ],
       "createdAt": "2026-12-21T03:05:44.484Z",
       "updatedAt": "2026-12-21T03:05:44.484Z"
+    },
+    {
+      "id": "rather-easily",
+      "term": "rather easily",
+      "kind": "phrase",
+      "pronunciation": "/ˈræð.ɚ ˈiː.zə.li/ (US)",
+      "partOfSpeech": "adverb phrase",
+      "definition": "With fairly little difficulty, sometimes with the suggestion that it took less effort than expected.",
+      "examples": [
+        "I thought the lid would be stuck. It came off rather easily."
+      ],
+      "notes": [
+        "Rather modifies easily. The phrase can come after the action it describes."
+      ],
+      "tags": [
+        "degree",
+        "effort"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "rather",
+        "easily"
+      ],
+      "createdAt": "2026-12-21T03:08:00.016Z",
+      "updatedAt": "2026-12-21T03:08:00.016Z"
+    },
+    {
+      "id": "rather",
+      "term": "rather",
+      "kind": "word",
+      "partOfSpeech": "degree adverb",
+      "definition": "To a noticeable degree. In rather easily, it tells you how easy the action was.",
+      "examples": [
+        "I needed a jacket because the room was rather cold.",
+        "The lid came off rather easily."
+      ],
+      "notes": [
+        "In this sense, rather can come before an adjective or an adverb."
+      ],
+      "tags": [
+        "degree"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "rather-easily",
+        "easily"
+      ],
+      "createdAt": "2026-12-21T03:08:00.016Z",
+      "updatedAt": "2026-12-21T03:08:00.016Z"
+    },
+    {
+      "id": "easily",
+      "term": "easily",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "definition": "Without much difficulty or effort.",
+      "examples": [
+        "She solved it easily."
+      ],
+      "notes": [
+        "To form easily from easy, change the final y to i and add -ly."
+      ],
+      "tags": [
+        "effort",
+        "spelling"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "easy",
+        "rather-easily"
+      ],
+      "createdAt": "2026-12-21T03:08:00.016Z",
+      "updatedAt": "2026-12-21T03:08:00.016Z"
+    },
+    {
+      "id": "easy",
+      "term": "easy",
+      "kind": "word",
+      "partOfSpeech": "adjective",
+      "definition": "Requiring little effort or causing little difficulty.",
+      "examples": [
+        "The puzzle was easy."
+      ],
+      "notes": [
+        "Use easy to describe the task. Use easily to describe how someone does it."
+      ],
+      "tags": [
+        "effort"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "easily"
+      ],
+      "createdAt": "2026-12-21T03:08:00.016Z",
+      "updatedAt": "2026-12-21T03:08:00.016Z"
     }
   ]
 }

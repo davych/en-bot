@@ -1265,6 +1265,28 @@
           "text": "**Regardless** /rɪˈɡɑːrd.ləs/ (US) is an adverb. Use it when a circumstance doesn’t change what happens or what you decide to do. When the circumstance is clear, **regardless** can stand on its own.\n\n*It might rain, but we’ll hold the event regardless.*\n\nUse **regardless of** to name the factor that makes no difference. *The event is open to everyone, regardless of age.*\n\nYour earlier phrase **either way** points back to two possibilities and says the same thing is true in both. *The event can be indoors or outdoors. Either way, it starts at noon.*"
         }
       ]
+    },
+    {
+      "id": "2026-12-21-rather-easily",
+      "date": "2026-12-21",
+      "title": "Rather easily",
+      "summary": "Corrected the spelling of rather easily and learned how rather, easy, and easily work in the phrase and related examples.",
+      "entryIds": [
+        "rather-easily",
+        "rather",
+        "easily",
+        "easy"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "Rather easyliy"
+        },
+        {
+          "role": "assistant",
+          "text": "Write **rather easily** /ˈræð.ɚ ˈiː.zə.li/ (US). It’s an adverb phrase meaning **with fairly little difficulty**. It can suggest that something took less effort than expected. Here, **rather** tells you the degree of ease.\n\n*I thought the lid would be stuck. It came off rather easily.*\n\n**Easy** is an adjective that describes the task (*The puzzle was easy*). **Easily** is an adverb that describes how it was done (*She solved it easily*). To form **easily**, change the **y** in **easy** to **i** and add **-ly**."
+        }
+      ]
     }
   ]
 }
