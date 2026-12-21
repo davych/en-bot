@@ -1370,10 +1370,16 @@
         "We’re playing against last year’s champions.",
         "She leaned her bike against the fence.",
         "Regular backups protect against permanent data loss.",
-        "We benchmarked the new app against the old one on the same phone."
+        "We benchmarked the new app against the old one on the same phone.",
+        "I’m against changing the deadline.",
+        "We play against the defending champions on Friday.",
+        "He pressed his ear against the door.",
+        "A good case protects your phone against scratches.",
+        "Using your phone during the exam is against the rules."
       ],
       "notes": [
-        "When comparing performance, “against” introduces the standard or item used for comparison."
+        "When comparing performance, “against” introduces the standard or item used for comparison.",
+        "Against can also describe something that conflicts with a rule."
       ],
       "tags": [
         "prepositions",
@@ -1385,10 +1391,11 @@
       "relatedIds": [
         "against-plus-ing",
         "to-be-honest",
-        "benchmark"
+        "benchmark",
+        "against-the-rules"
       ],
       "createdAt": "2026-12-01T01:49:43.287Z",
-      "updatedAt": "2026-12-11T02:24:53.226Z"
+      "updatedAt": "2026-12-21T03:10:32.828Z"
     },
     {
       "id": "against-plus-ing",
@@ -1396,7 +1403,8 @@
       "kind": "grammar",
       "definition": "Use the -ing form when a verb comes directly after the preposition against.",
       "examples": [
-        "I’m against raising the price."
+        "I’m against raising the price.",
+        "I’m against changing the deadline."
       ],
       "notes": [],
       "tags": [
@@ -1408,7 +1416,7 @@
         "against"
       ],
       "createdAt": "2026-12-01T01:49:43.287Z",
-      "updatedAt": "2026-12-01T01:49:43.287Z"
+      "updatedAt": "2026-12-21T03:10:32.828Z"
     },
     {
       "id": "blindly",
@@ -2822,6 +2830,27 @@
       ],
       "createdAt": "2026-12-21T03:09:17.218Z",
       "updatedAt": "2026-12-21T03:09:17.218Z"
+    },
+    {
+      "id": "against-the-rules",
+      "term": "against the rules",
+      "kind": "phrase",
+      "partOfSpeech": "prepositional phrase",
+      "definition": "Forbidden by the rules that apply in a particular situation.",
+      "examples": [
+        "Using your phone during the exam is against the rules."
+      ],
+      "notes": [],
+      "tags": [
+        "rules",
+        "prepositions"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "against"
+      ],
+      "createdAt": "2026-12-21T03:10:32.828Z",
+      "updatedAt": "2026-12-21T03:10:32.828Z"
     }
   ]
 }

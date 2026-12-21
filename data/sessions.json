@@ -1310,6 +1310,28 @@
           "text": "**Rather** /ˈræð.ɚ/ (US), /ˈrɑː.ðə/ (UK) has several common uses.\n\n1. **Rather** before an adjective or adverb describes a noticeable degree. *The instructions were rather confusing.* This is the same use as in **rather easily**.\n\n2. **Would rather + base verb** expresses a preference. *I’d rather stay home tonight.*\n\n3. **Rather than** introduces the alternative you pass over. *I took the stairs rather than the elevator.*\n\n4. **Or rather** corrects or makes what you just said more precise. *Let’s meet at six. Or rather, six thirty.*"
         }
       ]
+    },
+    {
+      "id": "2026-12-21-against",
+      "date": "2026-12-21",
+      "title": "Revisiting against",
+      "summary": "Reviewed five uses of against and the -ing pattern, then learned how to say that something is against the rules.",
+      "entryIds": [
+        "against",
+        "against-plus-ing",
+        "benchmark",
+        "against-the-rules"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "against"
+        },
+        {
+          "role": "assistant",
+          "text": "**Against** /əˈɡenst/ is a preposition. Here are five uses from your earlier notes.\n\n- **Opposition.** *I’m against changing the deadline.* If a verb comes directly after **against**, use the **-ing** form.\n- **Competition.** *We play against the defending champions on Friday.*\n- **Contact with a surface.** *He pressed his ear against the door.*\n- **Protection from harm or damage.** *A good case protects your phone against scratches.*\n- **Comparison.** *We benchmarked the new app against the old one on the same phone.* In your **benchmark** example, the old app is the point of comparison.\n\n**Against the rules** means the rules forbid something. *Using your phone during the exam is against the rules.*"
+        }
+      ]
     }
   ]
 }
