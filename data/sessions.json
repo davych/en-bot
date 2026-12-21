@@ -1374,6 +1374,26 @@
           "text": "**Pursue** /pɚˈsuː/ (US) is a transitive verb. It often means **to work toward a goal** or **to keep working on an idea or plan**.\n\n- **Pursue a career in** a field means to work toward building a career in it. *She moved to Toronto to pursue a career in design.*\n- You can also pursue an idea to see where it leads. *The team decided to pursue the idea further.*\n\n**Pursue** can also mean **chase**. *The dog pursued the rabbit across the field.*\n\nUse **pursue + direct object**. In the examples, **a career**, **the idea**, and **the rabbit** are the things being pursued."
         }
       ]
+    },
+    {
+      "id": "2026-12-21-backport",
+      "date": "2026-12-21",
+      "title": "Backporting a software change",
+      "summary": "Learned backport as a verb and a noun and how to name the source and target versions.",
+      "entryIds": [
+        "backport",
+        "backport-a-change-to-an-older-version"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "**backport**"
+        },
+        {
+          "role": "assistant",
+          "text": "**Backport** /ˈbæk.pɔːrt/ (US) is a software engineering term. As a verb, it means **to bring a fix or feature from a newer version into an older one**. The change may need to be adapted to work with the older code. [Red Hat](https://www.redhat.com/en/blog/what-backporting-and-how-does-it-apply-rhel-and-other-red-hat-products), [Ubuntu](https://ubuntu.com/project/docs/how-ubuntu-is-made/processes/backports/)\n\nUse **backport a change to an older version**. Add **from** if you want to name the source version. *The team backported the export fix from version 3.0 to version 2.8.*\n\nAs a countable noun, **a backport** is the change adapted for the older version. *Version 2.8.4 includes a backport of the fix.* [Red Hat](https://www.redhat.com/en/blog/rhel-behind-scenes-simple-backport)"
+        }
+      ]
     }
   ]
 }
