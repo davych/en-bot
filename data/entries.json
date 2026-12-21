@@ -2508,6 +2508,76 @@
       "relatedIds": [],
       "createdAt": "2026-12-15T08:41:03.000Z",
       "updatedAt": "2026-12-15T08:41:03.000Z"
+    },
+    {
+      "id": "grader",
+      "term": "grader",
+      "kind": "word",
+      "pronunciation": "/ˈɡreɪ.dɚ/ (US)",
+      "partOfSpeech": "countable noun",
+      "definition": "A person or program that checks work and assigns a score. In road construction, a grader is a machine that levels dirt or gravel.",
+      "examples": [
+        "The grader took one point off for a missing answer.",
+        "The grader smoothed the gravel before the road reopened."
+      ],
+      "notes": [
+        "In North American English, an ordinal such as fifth can come before grader to identify a student by school year."
+      ],
+      "tags": [
+        "education",
+        "construction"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "fifth-grader",
+        "road-grader"
+      ],
+      "createdAt": "2026-12-21T02:58:30.751Z",
+      "updatedAt": "2026-12-21T02:58:30.751Z"
+    },
+    {
+      "id": "fifth-grader",
+      "term": "fifth grader",
+      "kind": "phrase",
+      "partOfSpeech": "countable noun phrase",
+      "definition": "A student in fifth grade.",
+      "examples": [
+        "My daughter is a fifth grader this year."
+      ],
+      "notes": [
+        "This is a North American English pattern. The same pattern works with other school-year numbers.",
+        "The hyphenated spelling fifth-grader is also used."
+      ],
+      "tags": [
+        "education",
+        "north-american-english"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "grader"
+      ],
+      "createdAt": "2026-12-21T02:58:30.751Z",
+      "updatedAt": "2026-12-21T02:58:30.751Z"
+    },
+    {
+      "id": "road-grader",
+      "term": "road grader",
+      "kind": "phrase",
+      "partOfSpeech": "countable noun phrase",
+      "definition": "A machine that levels and smooths dirt or gravel when building or maintaining roads.",
+      "examples": [
+        "The crew used a road grader to smooth the gravel."
+      ],
+      "notes": [],
+      "tags": [
+        "construction"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "grader"
+      ],
+      "createdAt": "2026-12-21T02:58:30.751Z",
+      "updatedAt": "2026-12-21T02:58:30.751Z"
     }
   ]
 }

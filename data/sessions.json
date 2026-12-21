@@ -1204,6 +1204,27 @@
           "text": "**withdraw** /wɪðˈdrɔː/ *(verb)* means to take or remove something, especially money or an application, or to leave an activity or situation. Common patterns include **withdraw money from an account** and **withdraw from a competition**. Examples: “She withdrew $100 from her account.” “He withdrew from the race before the final round.”\n\n**checkpoint** /ˈtʃek.pɔɪnt/ *(countable noun)* is a place where people or vehicles are checked, or a point in a process where progress or status is reviewed. In project work, it usually means a planned review point. Examples: “We had to show our passports at the checkpoint.” “Let’s use Friday’s meeting as a checkpoint for the project.”\n\n**suspended** /səˈspen.dɪd/ *(adjective; also a past participle)* describes something temporarily stopped or someone prevented from continuing. It can also mean hanging freely from above. Examples: “The account was suspended after several failed login attempts.” “Train service was suspended because of the storm.” “A lamp was suspended above the table.” For the stopped-status meaning, it commonly appears after **be**: “The service was suspended.”"
         }
       ]
+    },
+    {
+      "id": "2026-12-21-grader",
+      "date": "2026-12-21",
+      "title": "Grader in school and road construction",
+      "summary": "Learned how grader refers to someone or something that scores work, a student in a specified grade, or a road-leveling machine.",
+      "entryIds": [
+        "grader",
+        "fifth-grader",
+        "road-grader"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "Grader"
+        },
+        {
+          "role": "assistant",
+          "text": "**Grader** /ˈɡreɪ.dɚ/ (US), pronounced **GRAY-duhr**, is a countable noun.\n\n1. A **grader** is a person or program that checks work and assigns a score. *The grader took one point off for a missing answer.* [Oxford Learner’s Dictionaries](https://www.oxfordlearnersdictionaries.com/definition/english/grader), [Collins](https://www.collinsdictionary.com/dictionary/english/grader)\n\n2. In North American English, a **fifth grader** is a student in fifth grade. The number before **grader** tells you the student’s school year. *My daughter is a fifth grader this year.* [Oxford Learner’s Dictionaries](https://www.oxfordlearnersdictionaries.com/definition/english/grader)\n\n3. A **road grader** is a machine that levels dirt or gravel. *The crew used a road grader to smooth the gravel.* [Collins](https://www.collinsdictionary.com/dictionary/english/grader)"
+        }
+      ]
     }
   ]
 }
