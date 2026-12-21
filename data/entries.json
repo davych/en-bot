@@ -2578,6 +2578,32 @@
       ],
       "createdAt": "2026-12-21T02:58:30.751Z",
       "updatedAt": "2026-12-21T02:58:30.751Z"
+    },
+    {
+      "id": "either-way",
+      "term": "either way",
+      "kind": "phrase",
+      "pronunciation": "/ˈiːðər weɪ/ or /ˈaɪðər weɪ/",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "Used to say that something is true for both of the options or situations being discussed.",
+      "examples": [
+        "We can meet online or in person. Either way, we’ll need an agenda.",
+        "“Monday or Tuesday?” “I’m fine either way.”"
+      ],
+      "notes": [
+        "It can introduce a sentence or appear at the end of a clause.",
+        "In conversation, “I’m fine either way” means both options are acceptable to the speaker."
+      ],
+      "tags": [
+        "choices",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "whatever-side"
+      ],
+      "createdAt": "2026-12-21T03:03:23.623Z",
+      "updatedAt": "2026-12-21T03:03:23.623Z"
     }
   ]
 }
