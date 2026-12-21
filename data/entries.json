@@ -2851,6 +2851,81 @@
       ],
       "createdAt": "2026-12-21T03:10:32.828Z",
       "updatedAt": "2026-12-21T03:10:32.828Z"
+    },
+    {
+      "id": "afford",
+      "term": "afford",
+      "kind": "word",
+      "pronunciation": "/əˈfɔːrd/ (US)",
+      "partOfSpeech": "verb",
+      "definition": "To have enough money or time for something. In more formal English, to provide something.",
+      "examples": [
+        "Can we afford a bigger apartment?",
+        "I can’t afford to replace my laptop right now.",
+        "The balcony affords a clear view of the harbor."
+      ],
+      "notes": [
+        "In the money or time sense, afford often follows can, could, or a negative form of either verb."
+      ],
+      "tags": [
+        "money",
+        "time",
+        "verb forms"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "afford-noun-or-to-verb",
+        "cant-afford-to"
+      ],
+      "createdAt": "2026-12-21T03:11:51.317Z",
+      "updatedAt": "2026-12-21T03:11:51.317Z"
+    },
+    {
+      "id": "afford-noun-or-to-verb",
+      "term": "afford + noun / afford + to + verb",
+      "kind": "grammar",
+      "partOfSpeech": "verb pattern",
+      "definition": "Use a noun after afford to name the thing, or use to plus the base form of a verb to name the action.",
+      "examples": [
+        "Can we afford a bigger apartment?",
+        "I can’t afford to replace my laptop right now."
+      ],
+      "notes": [],
+      "tags": [
+        "verb forms",
+        "money"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "afford",
+        "cant-afford-to"
+      ],
+      "createdAt": "2026-12-21T03:11:51.317Z",
+      "updatedAt": "2026-12-21T03:11:51.317Z"
+    },
+    {
+      "id": "cant-afford-to",
+      "term": "can’t afford to",
+      "kind": "usage",
+      "partOfSpeech": "verb pattern",
+      "definition": "Used to say that doing something would have consequences that are too serious to risk.",
+      "examples": [
+        "We can’t afford to miss the deadline."
+      ],
+      "notes": [
+        "The consequence can be lost time, a missed opportunity, or another setback."
+      ],
+      "tags": [
+        "decisions",
+        "consequences"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "afford",
+        "afford-noun-or-to-verb"
+      ],
+      "createdAt": "2026-12-21T03:11:51.317Z",
+      "updatedAt": "2026-12-21T03:11:51.317Z"
     }
   ]
 }
