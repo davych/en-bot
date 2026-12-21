@@ -2689,7 +2689,8 @@
       "definition": "To a noticeable degree. In rather easily, it tells you how easy the action was.",
       "examples": [
         "I needed a jacket because the room was rather cold.",
-        "The lid came off rather easily."
+        "The lid came off rather easily.",
+        "The instructions were rather confusing."
       ],
       "notes": [
         "In this sense, rather can come before an adjective or an adverb."
@@ -2700,10 +2701,14 @@
       "origin": "assistant",
       "relatedIds": [
         "rather-easily",
-        "easily"
+        "easily",
+        "would-rather",
+        "rather-than",
+        "or-rather"
       ],
       "createdAt": "2026-12-21T03:08:00.016Z",
-      "updatedAt": "2026-12-21T03:08:00.016Z"
+      "updatedAt": "2026-12-21T03:09:17.218Z",
+      "pronunciation": "/ˈræð.ɚ/ (US), /ˈrɑː.ðə/ (UK)"
     },
     {
       "id": "easily",
@@ -2750,6 +2755,73 @@
       ],
       "createdAt": "2026-12-21T03:08:00.016Z",
       "updatedAt": "2026-12-21T03:08:00.016Z"
+    },
+    {
+      "id": "would-rather",
+      "term": "would rather",
+      "kind": "grammar",
+      "partOfSpeech": "verb pattern",
+      "definition": "Expresses what someone would prefer to do.",
+      "examples": [
+        "I’d rather stay home tonight."
+      ],
+      "notes": [
+        "When the same person has the preference and does the action, follow would rather with the base form of the verb."
+      ],
+      "tags": [
+        "preferences",
+        "conversation"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "rather",
+        "rather-than"
+      ],
+      "createdAt": "2026-12-21T03:09:17.218Z",
+      "updatedAt": "2026-12-21T03:09:17.218Z"
+    },
+    {
+      "id": "rather-than",
+      "term": "rather than",
+      "kind": "phrase",
+      "partOfSpeech": "linking phrase",
+      "definition": "Introduces the alternative that someone does not choose or that does not apply.",
+      "examples": [
+        "I took the stairs rather than the elevator."
+      ],
+      "notes": [],
+      "tags": [
+        "choices",
+        "preferences"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "rather",
+        "would-rather"
+      ],
+      "createdAt": "2026-12-21T03:09:17.218Z",
+      "updatedAt": "2026-12-21T03:09:17.218Z"
+    },
+    {
+      "id": "or-rather",
+      "term": "or rather",
+      "kind": "phrase",
+      "partOfSpeech": "discourse marker",
+      "definition": "Introduces a correction or a more precise version of what was just said.",
+      "examples": [
+        "Let’s meet at six. Or rather, six thirty."
+      ],
+      "notes": [],
+      "tags": [
+        "conversation",
+        "clarification"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "rather"
+      ],
+      "createdAt": "2026-12-21T03:09:17.218Z",
+      "updatedAt": "2026-12-21T03:09:17.218Z"
     }
   ]
 }
