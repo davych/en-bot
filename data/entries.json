@@ -2926,6 +2926,78 @@
       ],
       "createdAt": "2026-12-21T03:11:51.317Z",
       "updatedAt": "2026-12-21T03:11:51.317Z"
+    },
+    {
+      "id": "pursue",
+      "term": "pursue",
+      "kind": "word",
+      "pronunciation": "/pɚˈsuː/ (US)",
+      "partOfSpeech": "transitive verb",
+      "definition": "To work toward a goal, continue working on an idea or plan, or chase someone or something.",
+      "examples": [
+        "She moved to Toronto to pursue a career in design.",
+        "The team decided to pursue the idea further.",
+        "The dog pursued the rabbit across the field."
+      ],
+      "notes": [],
+      "tags": [
+        "goals",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "pursue-a-career-in",
+        "pursue-plus-direct-object"
+      ],
+      "createdAt": "2026-12-21T03:14:42.603Z",
+      "updatedAt": "2026-12-21T03:14:42.603Z"
+    },
+    {
+      "id": "pursue-a-career-in",
+      "term": "pursue a career in",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "To work toward building a career in a specified field.",
+      "examples": [
+        "She moved to Toronto to pursue a career in design."
+      ],
+      "notes": [
+        "Name the field after in."
+      ],
+      "tags": [
+        "career",
+        "goals"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "pursue",
+        "pursue-plus-direct-object"
+      ],
+      "createdAt": "2026-12-21T03:14:42.603Z",
+      "updatedAt": "2026-12-21T03:14:42.603Z"
+    },
+    {
+      "id": "pursue-plus-direct-object",
+      "term": "pursue + direct object",
+      "kind": "grammar",
+      "partOfSpeech": "verb pattern",
+      "definition": "Place the noun or pronoun that names what you are pursuing directly after pursue.",
+      "examples": [
+        "The team decided to pursue the idea further.",
+        "The dog pursued the rabbit across the field."
+      ],
+      "notes": [],
+      "tags": [
+        "verb forms",
+        "goals"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "pursue",
+        "pursue-a-career-in"
+      ],
+      "createdAt": "2026-12-21T03:14:42.603Z",
+      "updatedAt": "2026-12-21T03:14:42.603Z"
     }
   ]
 }
