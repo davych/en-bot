@@ -3297,6 +3297,34 @@
       "relatedIds": [],
       "createdAt": "2026-12-22T08:31:45.000Z",
       "updatedAt": "2026-12-22T08:31:45.000Z"
+    },
+    {
+      "id": "capability",
+      "term": "capability",
+      "kind": "word",
+      "pronunciation": "/ˌkeɪ.pəˈbɪl.ə.ti/",
+      "partOfSpeech": "noun",
+      "definition": "The ability or power to do something; also, a particular skill or feature that someone or something has.",
+      "examples": [
+        "The app has the capability to work offline.",
+        "Offline access is one of the app’s new capabilities."
+      ],
+      "notes": [
+        "Use “the capability to + verb” to describe an action someone or something can do.",
+        "The plural “capabilities” often refers to a set of skills or features.",
+        "Common in work and technology."
+      ],
+      "tags": [
+        "work",
+        "technology",
+        "skills"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "bandwidth"
+      ],
+      "createdAt": "2026-12-22T09:58:45.247Z",
+      "updatedAt": "2026-12-22T09:58:45.247Z"
     }
   ]
 }
