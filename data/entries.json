@@ -3325,6 +3325,62 @@
       ],
       "createdAt": "2026-12-22T09:58:45.247Z",
       "updatedAt": "2026-12-22T09:58:45.247Z"
+    },
+    {
+      "id": "start-over",
+      "term": "start over",
+      "kind": "phrasal-verb",
+      "pronunciation": "/stɑrt ˈoʊvɚ/",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To begin again from the beginning, usually because an earlier attempt did not work.",
+      "examples": [
+        "The draft was lost, so we had to start over.",
+        "Let’s start over with a new outline."
+      ],
+      "notes": [
+        "Can be followed by “with + noun” to name the new material or approach.",
+        "Often used after a mistake or failed attempt."
+      ],
+      "tags": [
+        "work",
+        "process"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "wrap-up"
+      ],
+      "createdAt": "2026-12-22T10:00:45.011Z",
+      "updatedAt": "2026-12-22T10:00:45.011Z"
+    },
+    {
+      "id": "wrap-up",
+      "term": "wrap up",
+      "kind": "phrasal-verb",
+      "pronunciation": "/ræp ˈʌp/",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To finish the last parts of an activity or bring it to an end.",
+      "examples": [
+        "Let’s wrap up the meeting in five minutes.",
+        "The meeting wrapped up at five.",
+        "Let’s wrap it up."
+      ],
+      "notes": [
+        "Can take an object, as in “wrap up the meeting,” or stand alone, as in “the meeting wrapped up.”",
+        "With a pronoun object, put it between the verb and particle: “wrap it up.”",
+        "More general than “finish out,” which focuses on completing the remainder of a defined period."
+      ],
+      "tags": [
+        "work",
+        "meetings",
+        "completion"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "start-over",
+        "finish-out"
+      ],
+      "createdAt": "2026-12-22T10:00:45.011Z",
+      "updatedAt": "2026-12-22T10:00:45.011Z"
     }
   ]
 }
