@@ -1413,6 +1413,26 @@
           "text": "**Over the weekend** /ˌoʊ.vɚ ðə ˈwiːk.end/ (US) is a time phrase meaning **during a particular weekend**. It can describe a single event or an activity spread across the weekend.\n\n- *I finished the report over the weekend.*\n- *I’ll work on the backport over the weekend.*\n\nThe verb tense and context tell you which weekend you mean. The first example looks back, and the second talks about an upcoming weekend."
         }
       ]
+    },
+    {
+      "id": "2026-12-22-day-to-day",
+      "date": "2026-12-22",
+      "title": "Day to day and day-to-day",
+      "summary": "Learned the daily time phrase and the hyphenated adjective for routine activities.",
+      "entryIds": [
+        "day-to-day-adverb",
+        "day-to-day-adjective"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "day to day"
+        },
+        {
+          "role": "assistant",
+          "text": "**Day to day** /ˌdeɪ tə ˈdeɪ/ is an adverbial phrase meaning **on a daily basis**. With **from**, it can mean **as one day follows another**: *My workload changes from day to day.* You can also say, *I deal with customer requests day to day.*\n\n**Day-to-day** is an adjective for ordinary, routine activities. Use hyphens before a noun: *She handles the day-to-day operations of the shop.* *What are your day-to-day responsibilities?*"
+        }
+      ]
     }
   ]
 }

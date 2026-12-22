@@ -3071,6 +3071,57 @@
       "relatedIds": [],
       "createdAt": "2026-12-21T05:44:41.309Z",
       "updatedAt": "2026-12-21T05:44:41.309Z"
+    },
+    {
+      "id": "day-to-day-adverb",
+      "term": "day to day",
+      "kind": "phrase",
+      "pronunciation": "/ˌdeɪ tə ˈdeɪ/",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "On a daily basis; with 'from,' as one day follows another.",
+      "examples": [
+        "I deal with customer requests day to day.",
+        "My workload changes from day to day."
+      ],
+      "notes": [
+        "Without hyphens, this phrase describes how often something happens or how things vary across days.",
+        "'From day to day' commonly emphasizes changes between one day and the next."
+      ],
+      "tags": [
+        "time",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "day-to-day-adjective"
+      ],
+      "createdAt": "2026-12-22T03:09:14.000Z",
+      "updatedAt": "2026-12-22T03:09:14.000Z"
+    },
+    {
+      "id": "day-to-day-adjective",
+      "term": "day-to-day",
+      "kind": "phrase",
+      "pronunciation": "/ˌdeɪ tə ˈdeɪ/",
+      "partOfSpeech": "adjective",
+      "definition": "Relating to the ordinary, routine activities of daily life or work.",
+      "examples": [
+        "She handles the day-to-day operations of the shop.",
+        "What are your day-to-day responsibilities?"
+      ],
+      "notes": [
+        "Use hyphens when the expression is an adjective before a noun, such as 'day-to-day operations'."
+      ],
+      "tags": [
+        "time",
+        "work"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "day-to-day-adverb"
+      ],
+      "createdAt": "2026-12-22T03:09:14.000Z",
+      "updatedAt": "2026-12-22T03:09:14.000Z"
     }
   ]
 }
