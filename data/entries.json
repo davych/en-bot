@@ -1978,9 +1978,12 @@
       "partOfSpeech": "adjective",
       "definition": "Showing good judgment when making a choice or giving advice.",
       "examples": [
-        "It was wise to pilot the app with ten people before launching it."
+        "It was wise to pilot the app with ten people before launching it.",
+        "It was wise to agree on the goal before building the feature."
       ],
-      "notes": [],
+      "notes": [
+        "Use it before a noun, as in 'a wise choice,' or in 'it is wise to + verb'."
+      ],
       "tags": [
         "decisions"
       ],
@@ -1989,7 +1992,7 @@
         "pilot"
       ],
       "createdAt": "2026-12-10T07:30:31.792Z",
-      "updatedAt": "2026-12-10T07:30:31.792Z"
+      "updatedAt": "2026-12-22T08:31:45.000Z"
     },
     {
       "id": "readiness",
@@ -3147,6 +3150,153 @@
       "relatedIds": [],
       "createdAt": "2026-12-22T04:38:25.000Z",
       "updatedAt": "2026-12-22T04:38:25.000Z"
+    },
+    {
+      "id": "apart-from",
+      "term": "apart from",
+      "kind": "phrase",
+      "pronunciation": "/əˈpɑrt frəm/",
+      "partOfSpeech": "prepositional phrase",
+      "definition": "Except for something, or in addition to something; the context determines which meaning is intended.",
+      "examples": [
+        "Apart from one typo, the report is ready.",
+        "Apart from English, she also studies Spanish."
+      ],
+      "notes": [
+        "In the first example, the typo is an exception; in the second, English is one subject in addition to Spanish.",
+        "The word 'also' can help make the addition meaning clear."
+      ],
+      "tags": [
+        "conversation",
+        "comparison"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "other-than-that"
+      ],
+      "createdAt": "2026-12-22T08:31:45.000Z",
+      "updatedAt": "2026-12-22T08:31:45.000Z"
+    },
+    {
+      "id": "at-once",
+      "term": "at once",
+      "kind": "phrase",
+      "pronunciation": "/ət ˈwʌns/",
+      "partOfSpeech": "adverbial phrase",
+      "definition": "Immediately, or at the same time.",
+      "examples": [
+        "Please send the file at once.",
+        "Both alarms went off at once."
+      ],
+      "notes": [
+        "The first example asks for immediate action; the second describes simultaneous events.",
+        "In a command, the immediate sense can sound firm."
+      ],
+      "tags": [
+        "time",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "right-away"
+      ],
+      "createdAt": "2026-12-22T08:31:45.000Z",
+      "updatedAt": "2026-12-22T08:31:45.000Z"
+    },
+    {
+      "id": "make-up",
+      "term": "make up",
+      "kind": "phrasal-verb",
+      "pronunciation": "/meɪk ˈʌp/",
+      "partOfSpeech": "phrasal verb",
+      "definition": "To invent something, to form a part or amount of a whole, or to become friendly again after an argument.",
+      "examples": [
+        "She made up an excuse for being late.",
+        "Support requests make up half of our workload.",
+        "She made up with her sister after their argument."
+      ],
+      "notes": [
+        "Use 'make up an excuse or story' for invention, 'make up a percentage or part' for composition, and 'make up with someone' for reconciliation."
+      ],
+      "tags": [
+        "conversation",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-22T08:31:45.000Z",
+      "updatedAt": "2026-12-22T08:31:45.000Z"
+    },
+    {
+      "id": "elaborate-on",
+      "term": "elaborate on",
+      "kind": "phrase",
+      "pronunciation": "/ɪˈlæbəreɪt ɑn/",
+      "partOfSpeech": "verb phrase",
+      "definition": "To give more details about a subject or statement.",
+      "examples": [
+        "Could you elaborate on the proposed timeline?"
+      ],
+      "notes": [
+        "Use 'elaborate on + topic'; this is a polite way to ask someone to explain further."
+      ],
+      "tags": [
+        "discussion",
+        "work"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-22T08:31:45.000Z",
+      "updatedAt": "2026-12-22T08:31:45.000Z"
+    },
+    {
+      "id": "aware",
+      "term": "aware",
+      "kind": "word",
+      "pronunciation": "/əˈwɛr/",
+      "partOfSpeech": "adjective",
+      "definition": "Knowing about or realizing a fact or situation.",
+      "examples": [
+        "I'm aware of the delay.",
+        "Are you aware that the deadline moved?"
+      ],
+      "notes": [
+        "Common patterns are 'be aware of + noun or pronoun' and 'be aware that + clause'.",
+        "The earlier phrase 'aware of that' uses the first pattern."
+      ],
+      "tags": [
+        "understanding",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "aware-of-that"
+      ],
+      "createdAt": "2026-12-22T08:31:45.000Z",
+      "updatedAt": "2026-12-22T08:31:45.000Z"
+    },
+    {
+      "id": "ultimate",
+      "term": "ultimate",
+      "kind": "word",
+      "pronunciation": "/ˈʌltəmət/",
+      "partOfSpeech": "adjective",
+      "definition": "Final, or most important in a series or process.",
+      "examples": [
+        "Our ultimate goal is to make the app easier to use.",
+        "The ultimate outcome is still unclear."
+      ],
+      "notes": [
+        "An 'ultimate goal' is the main long-term aim; an 'ultimate outcome' is the final result."
+      ],
+      "tags": [
+        "goals",
+        "decisions"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-22T08:31:45.000Z",
+      "updatedAt": "2026-12-22T08:31:45.000Z"
     }
   ]
 }

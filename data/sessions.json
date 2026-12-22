@@ -1452,6 +1452,54 @@
           "text": "**Back in the day** /ˌbæk ɪn ðə ˈdeɪ/ is an informal idiom meaning **in an earlier period**, usually quite some time ago. It can suggest fond memories, but it does not refer to one particular day.\n\n*Back in the day, we had to print maps before road trips.*\n*My father played in a band back in the day.*"
         }
       ]
+    },
+    {
+      "id": "2026-12-22-seven-expressions",
+      "date": "2026-12-22",
+      "title": "Seven expressions for plans and conversation",
+      "summary": "Learned seven submitted expressions, their common meanings and patterns, and revisited the earlier phrase 'aware of that'.",
+      "entryIds": [
+        "apart-from",
+        "at-once",
+        "wise",
+        "make-up",
+        "elaborate-on",
+        "aware",
+        "aware-of-that",
+        "ultimate"
+      ],
+      "notes": [
+        {
+          "id": "2026-12-22-seven-expressions-note-1",
+          "title": "Exceptions, timing, judgment, and making up",
+          "entryIds": [
+            "apart-from",
+            "at-once",
+            "wise",
+            "make-up"
+          ]
+        },
+        {
+          "id": "2026-12-22-seven-expressions-note-2",
+          "title": "Explaining, awareness, and goals",
+          "entryIds": [
+            "elaborate-on",
+            "aware",
+            "aware-of-that",
+            "ultimate"
+          ]
+        }
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "apart from， at once ， wise， make up， elaborate on， aware， ultimate，"
+        },
+        {
+          "role": "assistant",
+          "text": "1. **Apart from** /əˈpɑrt frəm/ (prepositional phrase) means **except for** or **in addition to**. *Apart from one typo, the report is ready.* *Apart from English, she also studies Spanish.* Context tells you which meaning applies.\n\n2. **At once** /ət ˈwʌns/ (adverbial phrase) means **immediately** or **at the same time**. *Please send the file at once.* *Both alarms went off at once.* The immediate sense can sound firm in a command.\n\n3. **Wise** /waɪz/ (adjective) means **showing good judgment**. You met it earlier in a sentence about piloting an app. *It was wise to agree on the goal before building the feature.* You can also say *a wise choice*.\n\n4. **Make up** /meɪk ˈʌp/ (phrasal verb) has several common meanings: **invent** (*She made up an excuse for being late*); **form part of a whole** (*Support requests make up half of our workload*); or **become friendly again** (*She made up with her sister after their argument*).\n\n5. **Elaborate on** /ɪˈlæbəreɪt ɑn/ (verb phrase) means **give more detail about** a topic. *Could you elaborate on the proposed timeline?* Use **elaborate on + topic**.\n\n6. **Aware** /əˈwɛr/ (adjective) means **knowing about or realizing** something. Use **be aware of + noun or pronoun** (*I'm aware of the delay*) or **be aware that + clause** (*Are you aware that the deadline moved?*). Your earlier phrase **aware of that** uses the first pattern.\n\n7. **Ultimate** /ˈʌltəmət/ (adjective) can mean **most important** or **final**. *Our ultimate goal is to make the app easier to use.* *The ultimate outcome is still unclear.*"
+        }
+      ]
     }
   ]
 }
