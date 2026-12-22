@@ -3122,6 +3122,31 @@
       ],
       "createdAt": "2026-12-22T03:09:14.000Z",
       "updatedAt": "2026-12-22T03:09:14.000Z"
+    },
+    {
+      "id": "back-in-the-day",
+      "term": "back in the day",
+      "kind": "idiom",
+      "pronunciation": "/ˌbæk ɪn ðə ˈdeɪ/",
+      "partOfSpeech": "adverbial idiom",
+      "definition": "In an earlier period, usually a fairly long time ago.",
+      "examples": [
+        "Back in the day, we had to print maps before road trips.",
+        "My father played in a band back in the day."
+      ],
+      "notes": [
+        "Informal; it can suggest fond memories of the past, though it need not always be nostalgic.",
+        "It refers to a past period, not one particular day.",
+        "It can appear at the beginning or end of a sentence."
+      ],
+      "tags": [
+        "time",
+        "conversation"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-22T04:38:25.000Z",
+      "updatedAt": "2026-12-22T04:38:25.000Z"
     }
   ]
 }

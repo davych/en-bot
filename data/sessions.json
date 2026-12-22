@@ -1433,6 +1433,25 @@
           "text": "**Day to day** /ˌdeɪ tə ˈdeɪ/ is an adverbial phrase meaning **on a daily basis**. With **from**, it can mean **as one day follows another**: *My workload changes from day to day.* You can also say, *I deal with customer requests day to day.*\n\n**Day-to-day** is an adjective for ordinary, routine activities. Use hyphens before a noun: *She handles the day-to-day operations of the shop.* *What are your day-to-day responsibilities?*"
         }
       ]
+    },
+    {
+      "id": "2026-12-22-back-in-the-day",
+      "date": "2026-12-22",
+      "title": "Back in the day",
+      "summary": "Learned the informal idiom for an earlier period and its possible fond tone.",
+      "entryIds": [
+        "back-in-the-day"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "**Back in the day**"
+        },
+        {
+          "role": "assistant",
+          "text": "**Back in the day** /ˌbæk ɪn ðə ˈdeɪ/ is an informal idiom meaning **in an earlier period**, usually quite some time ago. It can suggest fond memories, but it does not refer to one particular day.\n\n*Back in the day, we had to print maps before road trips.*\n*My father played in a band back in the day.*"
+        }
+      ]
     }
   ]
 }
