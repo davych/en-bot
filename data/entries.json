@@ -2,6 +2,33 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "honorable",
+      "term": "honorable",
+      "kind": "word",
+      "partOfSpeech": "adjective",
+      "pronunciation": "AmE /ˈɑːnərəbəl/, BrE /ˈɒnərəbəl/",
+      "definition": "1) Having high moral standards and acting in a principled way. 2) Deserving respect or admiration (for example, an honorable defeat). 3) Used as a formal title before a name (\"The Honorable\").",
+      "examples": [
+        "She is known as an honorable leader who keeps her promises.",
+        "It was an honorable defeat: the team played well against a stronger opponent.",
+        "The Honorable Maria Chen will address the committee at 10 a.m."
+      ],
+      "notes": [
+        "BrE spelling: honourable.",
+        "Honorable describes integrity or worthiness of respect; respectful describes polite behavior or manners.",
+        "The title “The Honorable” is a formal register and is used in official contexts before a person’s name."
+      ],
+      "tags": [
+        "morality",
+        "respect",
+        "formal"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
       "id": "accommodate",
       "term": "accommodate",
       "kind": "word",
