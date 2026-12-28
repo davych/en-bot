@@ -2,6 +2,32 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "accommodate",
+      "term": "accommodate",
+      "kind": "word",
+      "partOfSpeech": "verb",
+      "pronunciation": "/əˈkɑː.mə.deɪt/",
+      "definition": "To provide space for someone or something; to adjust to meet someone's needs or a new situation.",
+      "examples": [
+        "We can accommodate your request to move the deadline to Friday.",
+        "The new schedule accommodates team members in different time zones."
+      ],
+      "notes": [
+        "Common patterns: accommodate someone; accommodate a request.",
+        "Spelling note: accommodate has double “c” and double “m”.",
+        "Accommodate typically takes a direct object (accommodate + object)."
+      ],
+      "tags": [
+        "work",
+        "requests",
+        "change"
+      ],
+      "origin": "user",
+      "relatedIds": [],
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
       "id": "count-on-you",
       "term": "count on you",
       "kind": "phrasal-verb",
