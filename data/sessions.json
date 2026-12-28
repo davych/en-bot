@@ -1542,6 +1542,25 @@
       ]
     },
     {
+      "id": "2026-12-28-honorable",
+      "date": "2026-12-28",
+      "title": "Honorable",
+      "summary": "Learned how to use honorable, including pronunciation, three core meanings, the BrE spelling honourable, and how it differs from respectful.",
+      "entryIds": [
+        "honorable"
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "Honorable"
+        },
+        {
+          "role": "assistant",
+          "text": "**Honorable** /ˈɑː.nɚ.ə.bəl/ (US), /ˈɒn.ər.ə.bəl/ (UK) is an adjective. It describes someone or something that deserves respect because it is morally good, fair, or shows integrity.\n\n**Meaning 1 — morally good; showing integrity.**\n- *It was an honorable decision to admit the mistake.*\n- *She acted in an honorable way, even under pressure.*\n\n**Meaning 2 — fair; following accepted rules (often in competition or conflict).**\n- *They agreed to an honorable compromise.*\n- *He fought an honorable campaign.*\n\n**Meaning 3 — deserving respect or credit, even if not fully successful.**\n- *The team made an honorable effort, but they lost.*\n- *It was an honorable mention in the contest.*\n\n**Spelling note (BrE).** In British English, the usual spelling is **honourable** (with **ou**). The meaning is the same.\n\n**Honorable vs respectful.** **Honorable** is about a person’s character, actions, or principles (what deserves respect). **Respectful** describes behavior that shows respect to someone (how you act). *An honorable judge* (integrity) vs *a respectful audience* (polite behavior)."
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-accommodate",
       "date": "2026-12-28",
       "title": "Accommodate",
