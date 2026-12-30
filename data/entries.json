@@ -223,10 +223,15 @@
       "examples": [
         "Can you spot the mistake?",
         "This is a good spot for a picnic.",
-        "There is a spot of ink on my shirt."
+        "There is a spot of ink on my shirt.",
+        "I spotted a mistake in the report.",
+        "She spotted her friend across the street.",
+        "We have spotted a problem with the login page."
       ],
       "notes": [
-        "The verb often suggests noticing something that is not immediately obvious."
+        "The verb often suggests noticing something that is not immediately obvious.",
+        "Past tense and past participle: spotted. Double the final t before adding -ed.",
+        "Spotted is pronounced US /ˈspɑː.tɪd/, UK /ˈspɒt.ɪd/: two syllables, because the -ed follows /t/."
       ],
       "tags": [
         "observation",
@@ -234,11 +239,12 @@
       ],
       "relatedIds": [
         "find-out",
-        "aware-of-that"
+        "aware-of-that",
+        "spotted"
       ],
       "origin": "user",
       "createdAt": "2026-11-27T12:51:13.529Z",
-      "updatedAt": "2026-11-27T12:51:13.529Z"
+      "updatedAt": "2026-12-30T03:30:52Z"
     },
     {
       "id": "move-that-away",
@@ -3665,6 +3671,37 @@
       ],
       "createdAt": "2026-12-30T03:29:12Z",
       "updatedAt": "2026-12-30T03:29:12Z"
+    },
+    {
+      "id": "spotted",
+      "term": "spotted",
+      "kind": "word",
+      "partOfSpeech": "past tense and past participle; adjective",
+      "pronunciation": "US /ˈspɑː.tɪd/; UK /ˈspɒt.ɪd/",
+      "definition": "As a form of spot, noticed or saw someone or something, often something not immediately obvious. As an adjective, covered with spots.",
+      "examples": [
+        "I spotted a mistake in the report.",
+        "She spotted her friend across the street.",
+        "We have spotted a problem with the login page.",
+        "She wore a spotted dress."
+      ],
+      "notes": [
+        "Base verb: spot; past tense and past participle: spotted. Double the final t before adding -ed.",
+        "Two syllables: SPOT-id. The -ed ending is /ɪd/ after /t/.",
+        "The verb meaning is common in everyday and workplace English; the adjective meaning depends on context."
+      ],
+      "tags": [
+        "observation",
+        "work",
+        "appearance",
+        "verb forms"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "spot"
+      ],
+      "createdAt": "2026-12-30T03:30:52Z",
+      "updatedAt": "2026-12-30T03:30:52Z"
     }
   ]
 }
