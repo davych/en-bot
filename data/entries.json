@@ -3612,6 +3612,59 @@
       ],
       "createdAt": "2026-12-30T03:26:41Z",
       "updatedAt": "2026-12-30T03:26:41Z"
+    },
+    {
+      "id": "properly",
+      "term": "properly",
+      "kind": "word",
+      "partOfSpeech": "adverb",
+      "pronunciation": "US /ˈprɑː.pɚ.li/; UK /ˈprɒp.ə.li/",
+      "definition": "In a correct, suitable, or satisfactory way.",
+      "examples": [
+        "Make sure the app works properly before releasing it.",
+        "I didn’t sleep properly last night.",
+        "Please explain the problem properly."
+      ],
+      "notes": [
+        "Often comes after the verb or its object: works properly; explain the problem properly.",
+        "Not properly means that something is not done correctly or adequately.",
+        "Properly is an adverb describing how something happens or is done; proper is an adjective describing a noun."
+      ],
+      "tags": [
+        "work",
+        "everyday",
+        "usage"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "proper"
+      ],
+      "createdAt": "2026-12-30T03:29:12Z",
+      "updatedAt": "2026-12-30T03:29:12Z"
+    },
+    {
+      "id": "proper",
+      "term": "proper",
+      "kind": "word",
+      "partOfSpeech": "adjective",
+      "pronunciation": "US /ˈprɑː.pɚ/; UK /ˈprɒp.ə/",
+      "definition": "Correct or suitable for a particular purpose or situation.",
+      "examples": [
+        "We need proper documentation."
+      ],
+      "notes": [
+        "Proper describes a noun; properly describes how something happens or is done."
+      ],
+      "tags": [
+        "work",
+        "usage"
+      ],
+      "origin": "assistant",
+      "relatedIds": [
+        "properly"
+      ],
+      "createdAt": "2026-12-30T03:29:12Z",
+      "updatedAt": "2026-12-30T03:29:12Z"
     }
   ]
 }
