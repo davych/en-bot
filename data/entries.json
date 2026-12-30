@@ -3434,9 +3434,184 @@
       ],
       "createdAt": "2026-12-22T10:00:45.011Z",
       "updatedAt": "2026-12-22T10:00:45.011Z"
+    },
+    {
+      "id": "reserved",
+      "term": "reserved",
+      "kind": "word",
+      "partOfSpeech": "adjective; past tense and past participle",
+      "pronunciation": "US /rɪˈzɝːvd/; UK /rɪˈzɜːvd/",
+      "definition": "Quiet and not readily showing feelings; also kept for a particular person or purpose. As a verb form, it can describe something booked or a right retained.",
+      "examples": [
+        "She’s reserved at first, but she’s friendly once you get to know her.",
+        "He’s reserved in meetings and rarely interrupts.",
+        "This table is reserved for 7 p.m.",
+        "All the front-row seats are reserved."
+      ],
+      "notes": [
+        "Reserved does not necessarily mean shy or unfriendly.",
+        "Correction: “I’ll keep my opinion reserved” is not idiomatic for postponing a decision; use “I’ll reserve judgment until I see the full report.”",
+        "In formal/legal contexts reserved may refer to retained rights."
+      ],
+      "tags": [
+        "personality",
+        "bookings"
+      ],
+      "origin": "user",
+      "relatedIds": [
+        "reserved-for",
+        "reserved-seat",
+        "reserved-table",
+        "reserved-parking",
+        "reserved-about",
+        "reserve-judgment",
+        "reserve-the-right-to"
+      ],
+      "createdAt": "2026-12-30T03:26:41Z",
+      "updatedAt": "2026-12-30T03:26:41Z"
+    },
+    {
+      "id": "reserved-for",
+      "term": "reserved for",
+      "kind": "phrase",
+      "partOfSpeech": "adjective/past-participle pattern",
+      "definition": "Kept exclusively for the person, group, purpose, or time named after for.",
+      "examples": [
+        "This parking space is reserved for residents.",
+        "This table is reserved for 7 p.m."
+      ],
+      "notes": [],
+      "tags": [],
+      "origin": "assistant",
+      "relatedIds": [
+        "reserved",
+        "reserved-seat",
+        "reserved-table",
+        "reserved-parking"
+      ],
+      "createdAt": "2026-12-30T03:26:41Z",
+      "updatedAt": "2026-12-30T03:26:41Z"
+    },
+    {
+      "id": "reserved-seat",
+      "term": "reserved seat",
+      "kind": "phrase",
+      "partOfSpeech": "countable noun phrase",
+      "definition": "A seat kept for a particular person or booked in advance.",
+      "examples": [
+        "I bought a ticket with a reserved seat."
+      ],
+      "notes": [],
+      "tags": [],
+      "origin": "assistant",
+      "relatedIds": [
+        "reserved",
+        "reserved-for"
+      ],
+      "createdAt": "2026-12-30T03:26:41Z",
+      "updatedAt": "2026-12-30T03:26:41Z"
+    },
+    {
+      "id": "reserved-table",
+      "term": "reserved table",
+      "kind": "phrase",
+      "partOfSpeech": "countable noun phrase",
+      "definition": "A table kept for someone who has made a booking.",
+      "examples": [
+        "The waiter showed us to our reserved table."
+      ],
+      "notes": [],
+      "tags": [],
+      "origin": "assistant",
+      "relatedIds": [
+        "reserved",
+        "reserved-for"
+      ],
+      "createdAt": "2026-12-30T03:26:41Z",
+      "updatedAt": "2026-12-30T03:26:41Z"
+    },
+    {
+      "id": "reserved-parking",
+      "term": "reserved parking",
+      "kind": "phrase",
+      "partOfSpeech": "noun phrase",
+      "definition": "Parking spaces kept for particular people or vehicles rather than general use.",
+      "examples": [
+        "The building provides reserved parking for residents."
+      ],
+      "notes": [],
+      "tags": [],
+      "origin": "assistant",
+      "relatedIds": [
+        "reserved",
+        "reserved-for"
+      ],
+      "createdAt": "2026-12-30T03:26:41Z",
+      "updatedAt": "2026-12-30T03:26:41Z"
+    },
+    {
+      "id": "reserved-about",
+      "term": "reserved about",
+      "kind": "phrase",
+      "partOfSpeech": "adjective pattern",
+      "definition": "Not very open or willing to share feelings or information concerning something.",
+      "examples": [
+        "She’s reserved about sharing personal details."
+      ],
+      "notes": [
+        "Use be reserved about + noun or -ing form."
+      ],
+      "tags": [],
+      "origin": "assistant",
+      "relatedIds": [
+        "reserved"
+      ],
+      "createdAt": "2026-12-30T03:26:41Z",
+      "updatedAt": "2026-12-30T03:26:41Z"
+    },
+    {
+      "id": "reserve-judgment",
+      "term": "reserve judgment",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "To wait before forming or expressing a definite opinion, usually until more information is available.",
+      "examples": [
+        "I’ll reserve judgment until I see the full report."
+      ],
+      "notes": [
+        "Natural correction to the earlier “I’ll keep my opinion reserved.”",
+        "British spelling: reserve judgement."
+      ],
+      "tags": [],
+      "origin": "assistant",
+      "relatedIds": [
+        "reserved",
+        "reserve-the-right-to"
+      ],
+      "createdAt": "2026-12-30T03:26:41Z",
+      "updatedAt": "2026-12-30T03:26:41Z"
+    },
+    {
+      "id": "reserve-the-right-to",
+      "term": "reserve the right to",
+      "kind": "phrase",
+      "partOfSpeech": "verb phrase",
+      "definition": "To retain the authority or entitlement to take the action named next.",
+      "examples": [
+        "The company reserves the right to change the plan."
+      ],
+      "notes": [
+        "Formal; common in legal notices.",
+        "Follow to with the base form of a verb."
+      ],
+      "tags": [],
+      "origin": "assistant",
+      "relatedIds": [
+        "reserved",
+        "reserve-judgment"
+      ],
+      "createdAt": "2026-12-30T03:26:41Z",
+      "updatedAt": "2026-12-30T03:26:41Z"
     }
   ]
 }
-# Please provide the current execution timestamp in ISO 8601 format.
-# I cannot access a live clock in this session and will not guess the time.
-# Once provided, I can append the eight entries without changing existing entries.
