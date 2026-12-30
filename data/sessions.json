@@ -1578,6 +1578,62 @@
           "text": "**Accommodate** /əˈkɑː.mə.deɪt/ is a verb. It can mean to make room for people or to adjust a plan to meet a need.\n\n- The meeting room can **accommodate** 30 people.\n- We can **accommodate your request** to move the deadline to Friday.\n\nUse **accommodate + direct object**, as in **accommodate a request** or **accommodate someone’s needs**. Spelling: double **c** and double **m**."
         }
       ]
+    },
+    {
+      "id": "2026-12-30-reserved",
+      "date": "2026-12-30",
+      "title": "Reserved: personality, bookings, and judgment",
+      "summary": "Learned reserved and connected booking phrases, and corrected an unnatural expression about delaying judgment.",
+      "entryIds": [
+        "reserved",
+        "reserved-for",
+        "reserved-seat",
+        "reserved-table",
+        "reserved-parking",
+        "reserved-about",
+        "reserve-judgment",
+        "reserve-the-right-to"
+      ],
+      "notes": [
+        {
+          "id": "2026-12-30-reserved-note-1",
+          "title": "Reserved and bookings",
+          "entryIds": [
+            "reserved",
+            "reserved-for",
+            "reserved-seat",
+            "reserved-table",
+            "reserved-parking"
+          ]
+        },
+        {
+          "id": "2026-12-30-reserved-note-2",
+          "title": "Openness, judgment, and retained rights",
+          "entryIds": [
+            "reserved-about",
+            "reserve-judgment",
+            "reserve-the-right-to"
+          ]
+        }
+      ],
+      "exchanges": [
+        {
+          "role": "user",
+          "text": "reserved"
+        },
+        {
+          "role": "assistant",
+          "text": "“Reserved” can mean a few different things, depending on the context.\n\n## 1) **reserved (adj.)** = shy / quiet / not showing feelings easily\n- **Meaning:** not very talkative; not emotionally expressive\n- **Common context:** describing personality (often neutral to slightly formal)\n- **Examples:**\n  - She’s **reserved** at first, but she’s friendly once you get to know her.\n  - He’s **reserved** in meetings and rarely interrupts.\n- **Pronunciation:** /rɪˈzɝːvd/ (US), /rɪˈzɜːvd/ (UK)\n\n## 2) **reserved (adj.)** = saved for someone / booked in advance\n- **Meaning:** kept for a particular person or purpose; not available to others\n- **Common context:** seats, tables, rooms, tickets\n- **Examples:**\n  - This table is **reserved** for 7 p.m.\n  - All the front-row seats are **reserved**.\n\n## 3) **reserved (adj.)** = withheld / kept back (often in formal writing)\n- **Meaning:** not given now; kept for later decision or special cases\n- **Examples:**\n  - The right to change the plan is **reserved** by the company. (formal/legal)\n  - I’ll keep my opinion **reserved** until I see the full report. (more formal)\n\n## Common collocations\n- **reserved seat / reserved table / reserved parking**\n- **be reserved about** something (careful, not fully open)\n  - She’s **reserved about** sharing personal details.\n\nIf you tell me the sentence you saw (“reserved” in what context?), I’ll explain which meaning fits best and how to use it naturally."
+        },
+        {
+          "role": "user",
+          "text": "Please write this lesson into my project."
+        },
+        {
+          "role": "assistant",
+          "text": "Correction: reserved describes someone quiet or not readily showing feelings, but does not necessarily mean shy or unfriendly. For postponing a decision, my earlier example “I’ll keep my opinion reserved” was unnatural. Say “I’ll reserve judgment until I see the full report.” Reserve judgment means to wait before forming or expressing a definite opinion. In legal writing, “The company reserves the right to change the plan” means it retains that entitlement; follow to with the base form of a verb. Reserved for means kept exclusively for an intended person, group, purpose, or time: “This parking space is reserved for residents.” A reserved seat is a seat booked or kept for a particular person: “I bought a ticket with a reserved seat.” A reserved table is a table kept for a booking: “The waiter showed us to our reserved table.” Reserved parking is parking kept for particular users: “The building provides reserved parking for residents.” Reserved about describes not being very open concerning something: “She’s reserved about sharing personal details.”"
+        }
+      ]
     }
   ]
 }
